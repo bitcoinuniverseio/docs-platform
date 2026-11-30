@@ -131,6 +131,8 @@ const browser = await chromium.launch(launchOptions);
 const failures = [];
 let renders = 0;
 
+const CONCURRENCY = Math.max(1, Number(args.get("concurrency") ?? process.env.A11Y_CONCURRENCY ?? 4));
+
 for (const colorScheme of SCHEMES) {
   for (const width of WIDTHS) {
     const context = await browser.newContext({
@@ -140,61 +142,71 @@ for (const colorScheme of SCHEMES) {
     });
     context.setDefaultTimeout(NAV_TIMEOUT);
     context.setDefaultNavigationTimeout(NAV_TIMEOUT);
-    const page = await context.newPage();
-    for (const route of routes) {
-      let response;
-      try {
-        response = await openPage(page, `${BASE}${route}`);
-      } catch (error) {
-        if (error?.name !== "TimeoutError") throw error;
-        failures.push(`${colorScheme} ${width} ${route}: did not finish loading within ${NAV_TIMEOUT}ms after ${NAV_ATTEMPTS} attempts`);
-        continue;
-      }
-      if (response === null || !response.ok()) {
-        failures.push(`${colorScheme} ${width} ${route}: ${response?.status() ?? "no response"}`);
-        continue;
-      }
-      await page.addScriptTag({ path: AXE_PATH });
-      const result = await page.evaluate(async () =>
-        await window.axe.run(document, { resultTypes: ["violations"] }));
-      renders += 1;
-      for (const v of result.violations) {
-        const targets = v.nodes
-          .map((node) => node.target.join(' '))
-          .join(', ');
-        failures.push(`${colorScheme} ${width} ${route}: ${v.id} (${v.impact}) on ${v.nodes.length} element(s)\n      ${v.help}\n      ${targets}`);
-      }
-      const overflow = await page.evaluate(() =>
-        document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      // One pixel of slack for subpixel rounding, and no more.
-      if (overflow > 1) {
-        failures.push(`${colorScheme} ${width} ${route}: scrolls sideways by ${overflow}px`);
-      }
 
-      // Systemic table padding regression guard: verify computed padding on
-      // every visible th and td so text never touches a table border again.
-      const minX = width >= 768 ? 11.5 : 8;
-      const minY = width >= 768 ? 7.5 : 6;
-      const badCells = await page.evaluate(({ minX, minY }) => {
-        const issues = [];
-        for (const cell of document.querySelectorAll('table th, table td')) {
-          const rect = cell.getBoundingClientRect();
-          if (rect.width === 0 || rect.height === 0) continue;
-          const cs = getComputedStyle(cell);
-          const l = parseFloat(cs.paddingLeft);
-          const r = parseFloat(cs.paddingRight);
-          const t = parseFloat(cs.paddingTop);
-          const b = parseFloat(cs.paddingBottom);
-          if (l < minX || r < minX || t < minY || b < minY) {
-            issues.push(`padding=${t.toFixed(1)}/${r.toFixed(1)}/${b.toFixed(1)}/${l.toFixed(1)} on "${(cell.textContent ?? '').trim().slice(0, 30)}"`);
-          }
+    let nextIndex = 0;
+    const workerCount = Math.min(CONCURRENCY, routes.length);
+    const workers = Array.from({ length: workerCount }, async () => {
+      const page = await context.newPage();
+      while (true) {
+        const idx = nextIndex;
+        nextIndex += 1;
+        if (idx >= routes.length) break;
+        const route = routes[idx];
+        let response;
+        try {
+          response = await openPage(page, `${BASE}${route}`);
+        } catch (error) {
+          if (error?.name !== "TimeoutError") throw error;
+          failures.push(`${colorScheme} ${width} ${route}: did not finish loading within ${NAV_TIMEOUT}ms after ${NAV_ATTEMPTS} attempts`);
+          continue;
         }
-        return issues.slice(0, 5);
-      }, { minX, minY });
-      if (badCells.length > 0) {
-        failures.push(`${colorScheme} ${width} ${route}: insufficient table cell padding (${badCells.join('; ')})`);
+        if (response === null || !response.ok()) {
+          failures.push(`${colorScheme} ${width} ${route}: ${response?.status() ?? "no response"}`);
+          continue;
+        }
+        await page.addScriptTag({ path: AXE_PATH });
+        const result = await page.evaluate(async () =>
+          await window.axe.run(document, { resultTypes: ["violations"] }));
+        renders += 1;
+        for (const v of result.violations) {
+          const targets = v.nodes
+            .map((node) => node.target.join(' '))
+            .join(', ');
+          failures.push(`${colorScheme} ${width} ${route}: ${v.id} (${v.impact}) on ${v.nodes.length} element(s)\n      ${v.help}\n      ${targets}`);
+        }
+        const overflow = await page.evaluate(() =>
+          document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        if (overflow > 1) {
+          failures.push(`${colorScheme} ${width} ${route}: scrolls sideways by ${overflow}px`);
+        }
+
+        // Systemic table padding regression guard: verify computed padding on
+        // every visible th and td so text never touches a table border again.
+        const minX = width >= 768 ? 11.5 : 8;
+        const minY = width >= 768 ? 7.5 : 6;
+        const badCells = await page.evaluate(({ minX, minY }) => {
+          const issues = [];
+          for (const cell of document.querySelectorAll('table th, table td')) {
+            const rect = cell.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) continue;
+            const cs = getComputedStyle(cell);
+            const l = parseFloat(cs.paddingLeft);
+            const r = parseFloat(cs.paddingRight);
+            const t = parseFloat(cs.paddingTop);
+            const b = parseFloat(cs.paddingBottom);
+            if (l < minX || r < minX || t < minY || b < minY) {
+              issues.push(`padding=${t.toFixed(1)}/${r.toFixed(1)}/${b.toFixed(1)}/${l.toFixed(1)} on "${(cell.textContent ?? '').trim().slice(0, 30)}"`);
+            }
+          }
+          return issues.slice(0, 5);
+        }, { minX, minY });
+        if (badCells.length > 0) {
+          failures.push(`${colorScheme} ${width} ${route}: insufficient table cell padding (${badCells.join('; ')})`);
+        }
       }
-    }
+      await page.close();
+    });
+    await Promise.all(workers);
     await context.close();
   }
 }
