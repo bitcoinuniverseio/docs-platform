@@ -42,6 +42,12 @@ RewriteRule ^universe-wallet-api/?$ /developers/wallet-provider-api/ [R=301,L]
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 
+  # Social preview PNGs must remain readable by cross-origin link preview
+  # scrapers and embeds while every other asset keeps same-origin CORP.
+  <FilesMatch "^(?:social-card\.png|.*\.[0-9a-f]{12}\.png)$">
+    Header always set Cross-Origin-Resource-Policy "cross-origin"
+  </FilesMatch>
+
   # HTML and the release marker must always be revalidated, otherwise a
   # deployment would not be visible to a returning reader.
   <FilesMatch "\.(html|xml|json|txt)$|^RELEASE$">
