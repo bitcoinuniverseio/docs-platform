@@ -1,6 +1,6 @@
 # Bitcoin Universe Docs: ecosystem-wide content refresh, design overhaul and new product documentation
 
-Status: Pending
+Status: Active
 Priority: P1
 Created: 2026-11-30
 Owning repository: bitcoinuniverseio/docs-platform
