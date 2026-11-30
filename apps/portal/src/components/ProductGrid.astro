@@ -1,0 +1,70 @@
+---
+// Registry-backed responsive product tiles. Used on both the portal homepage
+// and the product catalog so product listings never drift from products.json.
+import { products, protocolsForProduct, getChain } from '@universe/ecosystem-registry';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  showAllDetails?: boolean;
+}
+
+const { showAllDetails = true } = Astro.props;
+
+const items = products.map((product) => ({
+  product,
+  protocolCount: protocolsForProduct(product.id).length,
+  chainNames: product.chains.map((c) => getChain(c)?.name ?? c),
+}));
+
+function badgeClass(availability?: string) {
+  if (availability === 'available') return 'bu-badge bu-badge--live';
+  if (availability === 'read-only') return 'bu-badge bu-badge--info';
+  return 'bu-badge';
+}
+
+function badgeLabel(availability?: string) {
+  if (availability === 'available') return 'Live';
+  if (availability === 'read-only') return 'Read only';
+  return 'Active';
+}
+---
+
+<div class="bu-grid">
+  {
+    items.map(({ product, protocolCount, chainNames }) => (
+      <article class="bu-card">
+        <p class="bu-card__eyebrow">
+          <span>{product.category ?? 'Product'}</span>
+          <span class={badgeClass(product.availability)}>{badgeLabel(product.availability)}</span>
+        </p>
+        <h3 class="bu-card__title">
+          <a href={withBase(`/products/${product.id}/`)}>{product.name}</a>
+        </h3>
+        <p class="bu-card__desc">{product.tagline}</p>
+        {showAllDetails && (
+          <div class="bu-card__meta">
+            {chainNames.map((name) => (
+              <span class="bu-badge bu-badge--info">{name}</span>
+            ))}
+            {protocolCount > 0 && (
+              <span class="bu-badge">{protocolCount} protocols</span>
+            )}
+          </div>
+        )}
+        <div class="bu-card__actions">
+          <a href={withBase(`/products/${product.id}/`)}>Read docs</a>
+          {product.liveUrl && (
+            <a
+              class="bu-card__secondary"
+              href={product.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open app
+            </a>
+          )}
+        </div>
+      </article>
+    ))
+  }
+</div>

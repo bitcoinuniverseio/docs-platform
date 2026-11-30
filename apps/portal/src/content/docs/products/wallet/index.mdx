@@ -1,0 +1,64 @@
+---
+title: Universe Wallet
+description: Choose between Universe Web Wallet, Universe Bitcoin Wallet (Chrome MV3 extension), and Universe Shielded Wallet, with verified release evidence and task guides.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Universe Wallet** is the Bitcoin Universe self-custody wallet family. Keys are generated on your device, encrypted with your password, and never transmitted to Universe servers. Bitcoin Universe cannot move your funds, reverse a transaction, or recover a lost seed phrase.
+
+<div class="product-cta-row">
+  <a class="sl-link-button primary" href="https://wallet.bitcoinuniverse.io/" target="_blank" rel="noopener noreferrer">Open Web Wallet</a>
+  <a class="sl-link-button secondary" href="https://chromewebstore.google.com/detail/universe-bitcoin-wallet/fjalkkkbjffhgdoheannkodafhemfdba" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+  <a class="sl-link-button minimal" href="https://bitcoinuniverseio.github.io/docs-wallet/" target="_blank" rel="noopener noreferrer">Full docs-wallet reference</a>
+</div>
+
+<dl class="bu-facts">
+  <div>
+    <dt>Web Wallet (live)</dt>
+    <dd><a href="https://wallet.bitcoinuniverse.io/" target="_blank" rel="noopener noreferrer">wallet.bitcoinuniverse.io</a> (release <code>1b957026</code>, 2026-11-30)</dd>
+  </div>
+  <div>
+    <dt>Chrome Extension</dt>
+    <dd>Item <code>fjalkkkbjffhgdoheannkodafhemfdba</code> (public live: <code>1.0.13</code>; <code>2.0.1</code> pending CWS review)</dd>
+  </div>
+  <div>
+    <dt>Mobile access</dt>
+    <dd>Mobile web via Safari/browser at <code>wallet.bitcoinuniverse.io</code> (no standalone native iOS/Android app)</dd>
+  </div>
+  <div>
+    <dt>Release telemetry</dt>
+    <dd><a href="https://wallet.bitcoinuniverse.io/release.json" target="_blank" rel="noopener noreferrer">wallet.bitcoinuniverse.io/release.json</a></dd>
+  </div>
+</dl>
+
+## Choose the right wallet surface
+
+| Surface | Best for | Install required? | Current public state | Guide |
+| --- | --- | --- | --- | --- |
+| **Universe Web Wallet** | Fast extension-free access on desktop or mobile Safari, integrated directly with `bitcoinuniverse.io` | No (runs at `wallet.bitcoinuniverse.io`) | **Live** on Bitcoin mainnet (`1b957026`) | [Web Wallet guide](/products/wallet/web-wallet/) |
+| **Universe Bitcoin Wallet (Chrome)** | Desktop Chromium users wanting a dedicated MV3 browser extension with `window.tapwallet` provider injection | Yes (Chrome Web Store) | **Live** at `1.0.13`; `2.0.1` submitted and pending store review | [Chrome Extension guide](/products/wallet/chrome-extension/) |
+| **Universe Shielded Wallet** | Setting up an isolated recovery phrase for future qualified shielded note protocols | No (`wallet.bitcoinuniverse.io/?mode=shielded`) | **Not usable for payments yet** (0 qualified profiles) | [Shielded Wallet guide](/products/wallet/shielded-wallet/) |
+
+<Aside type="note" title="No standalone native mobile app">
+Bitcoin Universe does not ship a standalone iOS App Store or Google Play wallet app. On iPhone, iPad, or Android, open [https://wallet.bitcoinuniverse.io/](https://wallet.bitcoinuniverse.io/) directly in your browser (Safari or Chrome) or launch it from **Connect Wallet** on `bitcoinuniverse.io`. Never install unofficial mobile apps claiming to be Universe Wallet.
+</Aside>
+
+## What every Universe Wallet surface shares
+
+- **Self-custody only:** Private keys are encrypted locally on your device. Universe never holds custody of keys or recovery phrases.
+- **Connection is not spending permission:** Connecting a wallet to Core, Inscribe, or Bitmap Universe reveals your chosen address only. Every signature or transaction opens its own explicit approval review.
+- **First-party data boundary:** Production blockchain reads target Universe-operated infrastructure (`api.bitcoinuniverse.io`). Unavailable indexers are labeled as unavailable rather than displayed as a zero balance.
+- **Honest availability boundaries:** Code present in a development branch is never advertised as live production support. Check the [Version and availability matrix](/products/wallet/versions/) before relying on a capability.
+
+## Explore the Wallet guides
+
+- **[Universe Web Wallet](/products/wallet/web-wallet/):** Local encrypted browser vault (`uww-vault/1`), hot-wallet eviction risks, exact-origin broker (`uww-broker/1`), mobile Safari behavior, and supported Bitcoin mainnet operations.
+- **[Universe Bitcoin Wallet (Chrome Extension)](/products/wallet/chrome-extension/):** Official Chrome Web Store installation, UTXO asset protection, readable PSBT approvals, fees and coin control, watch-only/hardware boundaries, and safe upgrade behavior.
+- **[Universe Shielded Wallet](/products/wallet/shielded-wallet/):** Separate recovery boundary, why `sbrc20` and `bitshield_bsh` are currently blocked, and what prerequisites must pass before shielded payments open.
+- **[Security, recovery and troubleshooting](/products/wallet/security-and-recovery/):** Emergency checklist, seed backup rules, browser storage eviction recovery, stuck or refused sends, and official support channels.
+- **[Version and availability matrix](/products/wallet/versions/):** Exact breakdown of live Chrome Web Store `1.0.13`, pending `2.0.1` submission, committed `2.0.0` source baseline (`0 of 43` protocols authorized), and live Web Wallet `1b957026`.
+
+## Companion interactive tools in docs-wallet
+
+The dedicated wallet documentation site at [bitcoinuniverseio.github.io/docs-wallet/](https://bitcoinuniverseio.github.io/docs-wallet/) also hosts the Screen Atlas, safe interactive simulator, Transaction Safety Lab, Answer Center, and accessibility handbook. When reading `docs-wallet`, always verify which version a page targets against the [Version and availability matrix](/products/wallet/versions/).

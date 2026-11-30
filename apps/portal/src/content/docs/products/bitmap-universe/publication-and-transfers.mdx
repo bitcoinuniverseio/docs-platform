@@ -1,0 +1,44 @@
+---
+title: Publication, revisions and transfers
+description: How bounded .bmu uploads, immutable revisions, active head rollback, ownership transfer continuity, and private source boundaries work once mainnet publication is enabled.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Purpose:** Explain the hosted `.bmu` publication pipeline, immutable revision model, and what happens to a Bitmap World when the underlying Bitcoin `<height>.bitmap` inscription transfers to a new owner.
+
+<Aside type="caution" title="Mainnet publication is currently gated off">
+As verified on live `https://bitmap.bitcoinuniverse.io/bitmap-universe/v1/ready` (`5fa9a7ab`, 2026-11-30), `officialPublication`, `privateDrafts`, `packageAdmission`, and `ownerTools` are **disabled** (`ownershipGate: not_met`). This page documents the verified protocol and server architecture; do not attempt production uploads until live readiness confirms the ownership gate and publication are enabled.
+</Aside>
+
+## Bounded upload, integrity checks, and immutable revisions
+
+When package admission is enabled for an authorized environment, publication follows an explicit content-addressed sequence:
+
+1. **Ownership proof and session:** The verified current holder proves address control with a fresh BIP-322 challenge tied to the district's active ownership epoch and `expectedRevision`.
+2. **Chunked upload:** Studio uploads `.bmu` blobs in **4 MiB chunks** within a **1 GiB per-Bitmap quota** (`POST /bitmaps/:height/packages/sessions`, `POST .../blobs`, `PUT .../blobs/:sha256`).
+3. **Server-side admission validation:** The server recomputes every SHA-256 hash, validates the `.bmu` v1 manifest (`<= 64 KiB`), checks triangle/texture/extension budgets, verifies no prompt `.txt` files or forbidden Blender script datablocks exist, and computes `revisionId = sha256(manifest.json)`.
+4. **Immutable revision and active head:** Finalizing creates an immutable revision record. Publishing moves the district's **active head** to that `revisionId`.
+5. **Rollback:** Because every revision is immutable, the current verified owner can roll back the active head to a prior verified revision without re-uploading (`POST /bitmaps/:height/packages/rollback`).
+
+## Public runtime versus private drafts and retained source
+
+| Artifact | Who can read it | Notes |
+| --- | --- | --- |
+| **Active public runtime & preview** (`/packages/runtime`, `/packages/preview`) | Public (everyone) | Served to any visitor opening the district world in a browser. |
+| **Private drafts** | Verified current owner only | Unreleased revisions kept private until explicitly promoted to active head. |
+| **Retained Blender source** (`/revisions/:rev/source`) | Verified current owner only | Allows the verified district owner to download and continue editing the packed `.blend` source. |
+| **Private AI prompts and local journals** | Never uploaded | Rejected during package admission so private prompts and local Life SQLite files never leak across transfers. |
+
+## Hosted publication versus optional on-chain actions
+
+Publishing a `.bmu` revision to Bitmap Universe is a **hosted publication step** authorized by an off-chain BIP-322 ownership signature; it does not automatically broadcast a Bitcoin transaction or spend BTC. Any future optional on-chain inscription or anchoring step is separate and requires its own explicit wallet transaction approval.
+
+## Transfer and ownership lifecycle
+
+Bitmap district ownership follows the first valid `<height>.bitmap` Bitcoin inscription:
+
+- **Stable world identity:** When the inscription transfers to a new Bitcoin address, the district keeps its stable `worldId`, active public runtime, and immutable revision history.
+- **Immediate access revocation:** As soon as the paired indexers observe the transfer (or a chain reorg changes the holder), the **ownership epoch** advances, immediately revoking all prior owner upload sessions, Studio pairings, and source-download access.
+- **Successor publication:** The new verified holder can authenticate with a fresh BIP-322 proof, inspect or download retained revision source, publish a new revision, or roll back the active head.
+- **Private data boundary:** Because private prompts and local simulation journals are never accepted into `.bmu` archives, a predecessor's private workspace notes are never exposed to a successor.

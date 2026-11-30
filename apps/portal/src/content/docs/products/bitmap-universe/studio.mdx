@@ -1,0 +1,51 @@
+---
+title: Bitmap Universe Studio
+description: Local desktop workspace for authoring 3D Bitmap Worlds in Blender 5.0.1 with bring-your-own AI clients, local Studio MCP tools, and verified installer availability.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Purpose:** Understand **Bitmap Universe Studio** (`@bmu/studio`, `v0.1.0`), how it connects local Blender 5.0.1 and your own AI coding client to author 3D Bitmap Worlds, and its current installer and pairing availability.
+
+## What Bitmap Universe Studio is
+
+Bitmap Universe Studio is a **local desktop workspace** built with Tauri 2, Rust, and a React interface. All 3D scene authoring, Blender compilation, preview rendering, and AI assistant calls run on **your own computer**:
+
+- **Zero server-generated worlds:** Bitmap Universe servers never generate 3D scenes on your behalf.
+- **Bring your own AI client:** Studio detects locally installed **Codex CLI** (`codex exec --sandbox workspace-write`), **Claude Code** (`claude --print --permission-mode acceptEdits --strict-mcp-config`), or compatible local Gemini workflows using **your own subscription credentials**. Universe does not relay or fund inference.
+- **Blender 5.0.1 integration:** Detects your local Blender installation, runs a 64x64 Workbench and GLB verification check (`--test-blender`), and opens `source/world.blend` with **Python script auto-execution disabled** for safety.
+
+## Local Studio MCP (`--mcp`) and typed scene editing
+
+Studio exposes a local **Model Context Protocol (MCP)** server over newline-delimited JSON-RPC on `stdio` (no listening network port, no shell execution tool, and no arbitrary Blender Python script execution):
+
+| MCP tool | Purpose |
+| --- | --- |
+| `bitmap_geometry_read` | Read authentic `mondrian-v1` district and parcel geometry for a target Bitcoin block |
+| `project_inspect` | Inspect local workspace files, asset sizes, and build metadata |
+| `blender_detect` | Locate and verify the local Blender binary |
+| `blender_run_test_scene` | Run the deterministic Blender + GLB export health test |
+| `project_create` | Initialize a clean local `.bmu` world project directory |
+| `build_validate_local` | Validate manifests, geometry budgets, textures, and archive integrity locally |
+| `world_build_start` | Launch the headless World Build Compiler to produce a `.bmu` package and preview |
+| `job_status` / `job_cancel` | Monitor or cancel running local build jobs |
+
+Typed scene operations (`scene_edit`, `scene_inspect`) support up to 200 structured operations (`upsert_material`, `upsert_object`, `upsert_light`, `upsert_terrain`, `upsert_road`, `scatter`, `set_spawn`, `set_metadata`, `remove_object`, `remove_material`) scoped exclusively to `bmu_id` objects inside the `"BMU Managed"` Blender collection.
+
+## OS support, requirements, and installer availability
+
+Checked against live `https://bitmap.bitcoinuniverse.io/bitmap-universe/v1/releases/manifest` on **2026-11-30**:
+
+| Platform | Studio `v0.1.0` status | Notes |
+| --- | --- | --- |
+| **Linux (x86_64)** | **Build locally from source** | AppImage / `.deb` targets exist in the codebase; signed public download artifacts are not yet published. |
+| **macOS (Apple Silicon / Intel)** | **Build locally from source** | Signed public `.dmg` distribution is not yet published. |
+| **Windows** | **Build locally from source** | Signed public installer is not yet published. |
+
+**Local workstation requirements:** Modern 64-bit desktop OS, Blender 5.0.1 (or verified compatible Blender 4/5 release), Node 24 LTS, Rust toolchain (when compiling Studio from source), and GPU/WebGL2 support for smooth 3D previews.
+
+## Local tooling versus gated pairing and publication
+
+<Aside type="caution" title="Studio pairing is disabled in production today">
+You can build, edit, preview, and locally validate `.bmu` worlds on your own computer today. However, **hosted Studio pairing** (`POST /bitmap-universe/v1/studio/pairings`, OS keychain bearer token under `io.bitcoinuniverse.studio`, max 30-day session) and **mainnet publication** remain disabled in production (`studioPairing: disabled`, `officialPublication: disabled`) until the mainnet ownership gate is met.
+</Aside>

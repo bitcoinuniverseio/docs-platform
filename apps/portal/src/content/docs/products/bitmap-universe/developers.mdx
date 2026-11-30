@@ -1,0 +1,47 @@
+---
+title: Developer and agent reference
+description: Public /bitmap-universe/v1 HTTP endpoints, readiness and status response contracts, agent discovery paths, and error semantics for Bitmap Universe.
+---
+
+**Purpose:** Provide integrators and read-only agents with verified public HTTP interfaces and discovery documents hosted at **[https://bitmap.bitcoinuniverse.io](https://bitmap.bitcoinuniverse.io/)**.
+
+## Agent discovery endpoints
+
+Bitmap Universe publishes sanitized discovery files at the root origin. Missing `.json`, `.md`, or `.txt` paths return HTTP `404` rather than an SPA HTML fallback:
+
+| Path | What it serves |
+| --- | --- |
+| `/agents` | Human-readable agent guide web page |
+| `/AGENTS.md` | Agent guide in Markdown |
+| `/llms.txt` | Concise index of public agent documents |
+| `/bitmap-universe/v1/openapi.json` | OpenAPI 3.1 contract for opted-in public and agent routes (`/openapi.json` redirects here) |
+| `/bitmap-universe/v1/agents/manifest` | Machine-readable capabilities, auth requirements, and rate limits (`/.well-known/bitmap-universe-agents.json`) |
+| `/api/docs` | Redirects to `/agents` |
+
+## Public read-only HTTP endpoints (`/bitmap-universe/v1`)
+
+| Endpoint | Purpose | Example live state (2026-11-30) |
+| --- | --- | --- |
+| `GET /bitmap-universe/v1/live` | Process liveness probe | `200 OK` |
+| `GET /bitmap-universe/v1/ready` | Release commit, schema version, indexer status, capability flags, and `ownershipGate` | `status: "ready"`, `schemaVersion: 25`, `exploration: "enabled"`, `ownershipGate: "not_met"` |
+| `GET /bitmap-universe/v1/status` | Bitcoin mainnet tip height/hash, `sourceHealthy`, and AI capability states | `network: "mainnet"`, `sourceHealthy: true`, all server LLMs `disabled` |
+| `GET /bitmap-universe/v1/releases/manifest` | Current public Studio (`v0.1.0`) and Bitmap Scout (`v0.2.2`) distribution manifest | Studio desktop downloads `coming_soon`; Scout `package_ready_not_submitted` |
+| `GET /bitmap-universe/v1/blocks/recent` | Recent Bitcoin mainnet blocks | Public read-only |
+| `GET /bitmap-universe/v1/blocks/:height` | Single block metadata | Public read-only |
+| `GET /bitmap-universe/v1/bitmaps/:height` | District summary, publication state, and metadata | Public read-only |
+| `GET /bitmap-universe/v1/bitmaps/:height/geometry` | Deterministic `mondrian-v1` parcel layout for the block | Returns `200` when cached or `202` while computing |
+| `GET /bitmap-universe/v1/worlds` | Public published worlds catalog | Returns `{"results": []}` while mainnet publication is gated |
+
+## Safe read-only verification example
+
+```bash
+curl -sS https://bitmap.bitcoinuniverse.io/bitmap-universe/v1/ready | jq '{status, release: .release.commit, ownershipGate, capabilities}'
+```
+
+## Status and error semantics
+
+- **`202 Accepted` (pending geometry):** Dense block geometry is being prepared; apply bounded exponential backoff before retrying.
+- **`403 feature_disabled`:** Requested feature (such as sub-parcel ownership or gated publication) is intentionally disabled on this deployment.
+- **`410 gone_local_first`:** Legacy server-side world generation, editing, or simulation endpoint retired in favor of local Bitmap Universe Studio.
+- **`429 Too Many Requests`:** Rate limit reached; obey retry headers rather than looping tightly.
+- **Mutations (when enabled):** Require explicit `x-bmu-client: web`, an allowed `Origin`, and an authenticated `bmu_session` cookie. Never attempt to call undocumented or internal administrative routes.

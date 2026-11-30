@@ -41,13 +41,39 @@ export const GET: APIRoute = ({ site }) => {
   lines.push(`- [Choose your path](${SITE}/start/choose-your-path/)`);
   lines.push('');
 
-  lines.push('## Products');
+  lines.push('## Products and first-party portal sections');
   lines.push('');
   for (const product of products) {
+    const live = product.liveUrl ? ` Live: ${product.liveUrl}` : '';
     lines.push(
-      `- [${product.name}](${SITE}/products/${product.id}/): ${product.tagline} Documentation: ${product.documentationSite}`,
+      `- [${product.name}](${SITE}/products/${product.id}/): ${product.tagline}${live} Documentation: ${product.documentationSite}`,
     );
   }
+  lines.push('');
+  lines.push('### Wallet guides');
+  lines.push(`- [Universe Web Wallet](${SITE}/products/wallet/web-wallet/)`);
+  lines.push(`- [Universe Bitcoin Wallet Chrome Extension](${SITE}/products/wallet/chrome-extension/)`);
+  lines.push(`- [Universe Shielded Wallet](${SITE}/products/wallet/shielded-wallet/)`);
+  lines.push(`- [Wallet Security and Recovery](${SITE}/products/wallet/security-and-recovery/)`);
+  lines.push(`- [Wallet Version and Availability Matrix](${SITE}/products/wallet/versions/)`);
+  lines.push('');
+  lines.push('### Bitmap Universe guides');
+  lines.push(`- [Bitmap Universe Overview](${SITE}/products/bitmap-universe/)`);
+  lines.push(`- [Explore Districts and Parcels](${SITE}/products/bitmap-universe/explore/)`);
+  lines.push(`- [Worlds Gallery and Genesis Observatory](${SITE}/products/bitmap-universe/worlds-gallery/)`);
+  lines.push(`- [Wallet and Ownership Proofs](${SITE}/products/bitmap-universe/wallet-and-ownership/)`);
+  lines.push(`- [Bitmap Universe Studio](${SITE}/products/bitmap-universe/studio/)`);
+  lines.push(`- [Creating .bmu Worlds](${SITE}/products/bitmap-universe/creating-worlds/)`);
+  lines.push(`- [Publication, Revisions and Transfers](${SITE}/products/bitmap-universe/publication-and-transfers/)`);
+  lines.push(`- [Local Life and Evolution](${SITE}/products/bitmap-universe/life-and-evolution/)`);
+  lines.push(`- [Bitmap Scout for Chrome](${SITE}/products/bitmap-universe/scout/)`);
+  lines.push(`- [Bitmap Universe Developer and Agent Reference](${SITE}/products/bitmap-universe/developers/)`);
+  lines.push(`- [Bitmap Universe Troubleshooting](${SITE}/products/bitmap-universe/troubleshooting/)`);
+  lines.push('');
+  lines.push('### Zordinals guides');
+  lines.push(`- [Zordinals Overview and zordinals.run](${SITE}/products/zordinals/)`);
+  lines.push(`- [Zordinals, ZRunes, ZRC-20 and Collections](${SITE}/products/zordinals/protocols/)`);
+  lines.push(`- [ZordiScan, ZKMap and Shielded Boundaries](${SITE}/products/zordinals/explorer-and-shielded/)`);
   lines.push('');
 
   lines.push('## Chains');

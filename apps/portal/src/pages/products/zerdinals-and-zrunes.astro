@@ -1,0 +1,54 @@
+---
+// Permanent fallback redirect page for the legacy /products/zerdinals-and-zrunes/
+// route. Production Apache serves an HTTP 301 via .htaccess; this page ensures
+// static previews and project-base builds also land cleanly on /products/zordinals/
+// while preserving any hash fragment or query string.
+import { withBase } from '../../lib/paths';
+
+const target = withBase('/products/zordinals/');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Moved to Zordinals | Bitcoin Universe Docs</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://docs.bitcoinuniverse.io/products/zordinals/" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <script is:inline define:vars={{ target }}>
+      const next = target + window.location.search + window.location.hash;
+      window.location.replace(next);
+    </script>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+        background: #0b0c0e;
+        color: #f2f4f6;
+        margin: 0;
+        padding: 3rem 1.5rem;
+        line-height: 1.6;
+      }
+      main {
+        max-width: 40rem;
+        margin: 0 auto;
+      }
+      a {
+        color: #ffb454;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Zordinals documentation has moved</h1>
+      <p>
+        Zerdinals and Z-Runes is now documented under the current product brand{' '}
+        <strong>Zordinals</strong> (live at <a href="https://zordinals.run/">zordinals.run</a>).
+      </p>
+      <p>
+        <a href={target}>Continue to Zordinals documentation</a>
+      </p>
+    </main>
+  </body>
+</html>

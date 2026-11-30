@@ -1,0 +1,43 @@
+---
+title: Wallet and ownership proofs
+description: How signatureless read-only wallet connection works in Bitmap Universe, how BIP-322 proofs verify address control, and why mainnet district ownership requires paired indexers.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Purpose:** Understand what connecting a wallet to [Bitmap Universe](https://bitmap.bitcoinuniverse.io/) does (and does not do), how cryptographic ownership verification works, and what happens during reorgs or indexer outages.
+
+## Read-only connection: zero signature required to explore
+
+Normal exploration in Bitmap Universe never requires a wallet at all. If you choose to click **Connect Wallet** so the interface can highlight your address:
+
+- **Connect only. No signature. No transaction. No funds move.**
+- Connecting reads your selected Bitcoin address only. Never sign a message or PSBT just to browse districts, inspect parcels, or tour demo worlds.
+- Supported wallet interfaces include **Universe Wallet** (`window.tapwallet`), Xverse, UniSat, Leather, OKX, and Magic Eden.
+
+## Wallet control versus verified current district ownership
+
+Proving you control a Bitcoin address is only half of verifying district ownership. Bitmap Universe enforces a two-part ownership gate for any privileged owner action:
+
+1. **Cryptographic address control (BIP-322 / BIP-137):**
+   - The server issues a single-use challenge via `POST /bitmap-universe/v1/ownership/challenges` with a **5-minute expiry** bound to the exact origin, network, action, and nonce.
+   - Your wallet signs that challenge and submits it to `POST /bitmap-universe/v1/ownership/verify`.
+   - Supported signature formats: **BIP-322 simple** for P2TR (`bc1p...`) and P2WPKH (`bc1q...`), **BIP-322 full** for P2SH-P2WPKH (`3...`), and legacy **BIP-137** (`1...`).
+   - Verified proofs carry a **maximum 24-hour expiry**.
+2. **Verified current on-chain district holder:**
+   - `index-bitmap` establishes the **first valid inscription** that claimed `<height>.bitmap`.
+   - `index-ordinals` establishes the **current unspent satpoint and controlling address** for that exact inscription at the current Bitcoin Core tip.
+   - Both indexers must agree with Bitcoin Core tip and bind the session to an **ownership epoch** and `expectedRevision`.
+
+## Expiry, reorg, and outage behavior
+
+| Event | What Bitmap Universe does |
+| --- | --- |
+| **Challenge expires (>5 minutes)** | Rejected cleanly; request a fresh challenge and sign again. |
+| **Proof expires (>24 hours)** | Privileged owner session expires; re-verify address control before publishing or rolling back. |
+| **Bitmap inscription transfers or chain reorg occurs** | Ownership epoch advances automatically, immediately revoking prior owner upload sessions and Studio pairings for that district. |
+| **`index-bitmap` or `index-ordinals` unavailable or lagging** | Ownership lookup returns an honest `unavailable` state and privileged writes fail closed. Never falls back to third-party APIs. |
+
+<Aside type="caution" title="Current production ownership gate: not_met">
+Live readiness at `https://bitmap.bitcoinuniverse.io/bitmap-universe/v1/ready` currently reports `ownershipGate: "not_met"` with `districtClaims`, `currentOwnership`, `officialPublication`, and `studioPairing` disabled while mainnet `index-bitmap` and `index-ordinals` complete readiness qualification. Read-only exploration and Genesis Observatory remain fully available.
+</Aside>

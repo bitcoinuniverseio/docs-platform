@@ -1,82 +1,133 @@
 /*
  * Bitcoin Universe documentation design system.
  *
- * One recognizable identity across every documentation surface: quiet paper
- * surfaces, a single Bitcoin-amber mark, square geometry, hairline edges, no
- * shadows. Light is the primary experience; dark is a first-class sibling
- * built to the same WCAG 2.2 AA contrast floor, not an inversion.
- *
- * Structural rules (table scrolling, focus, reduced motion) are shared with
- * the Zerdinals docs implementation, which proved them against axe with every
- * rule enabled at 375 and 1440 in both themes.
+ * Unified visual identity aligned with Bitcoin Universe Core: warm archival
+ * paper in light mode, deep graphite in dark mode, restrained Bitcoin amber
+ * for brand marks and focus, steel-blue for informational accents, hairline
+ * geometry, and WCAG 2.2 AA contrast across both themes.
  */
 
 :root {
-  --sl-font: 'Geist Variable', system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
-  --sl-font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --sl-font: 'Geist Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --sl-font-mono: 'Geist Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
-  /* Square geometry everywhere. */
+  /* Crisp restrained geometry aligned with Universe documentation surfaces. */
   --sl-border-radius: 0;
+  --bu-radius-card: 6px;
+  --bu-radius-pill: 4px;
+
+  /* Shared table rhythm: explicit logical padding everywhere so text never
+     touches a border on any viewport or column edge. */
+  --bu-table-pad-x: 0.9rem;
+  --bu-table-pad-y: 0.65rem;
+  --bu-table-pad-x-sm: 0.65rem;
+  --bu-table-pad-y-sm: 0.55rem;
+
+  /* Semantic accents (light defaults overridden in dark). */
+  --bu-amber: #c2410c;
+  --bu-amber-text: #9a3412;
+  --bu-amber-soft: rgba(194, 65, 12, 0.09);
+  --bu-amber-border: rgba(194, 65, 12, 0.36);
+  --bu-steel: #33567e;
+  --bu-steel-soft: rgba(51, 86, 126, 0.09);
+  --bu-steel-border: rgba(51, 86, 126, 0.32);
+  --bu-green: #0b6440;
+  --bu-green-soft: rgba(15, 122, 77, 0.1);
+  --bu-green-border: rgba(15, 122, 77, 0.35);
+  --bu-warn: #744b00;
+  --bu-warn-soft: rgba(138, 90, 0, 0.1);
+  --bu-warn-border: rgba(138, 90, 0, 0.35);
+  --bu-danger: #ab0f32;
+  --bu-danger-soft: rgba(196, 23, 60, 0.09);
+  --bu-danger-border: rgba(196, 23, 60, 0.35);
 }
 
-/* Light: paper ground, amber reserved for marks and focus; text amber is the
-   darkened variant so contrast holds on paper. */
+/* Light: warm paper ground, crisp white panels, darkened Bitcoin amber for AA contrast. */
 :root[data-theme='light'] {
-  --sl-color-accent-low: #fdeed6;
-  --sl-color-accent: #8a5300;
-  --sl-color-accent-high: #5c3700;
-  --sl-color-white: #14161a;
-  --sl-color-gray-1: #22252b;
-  --sl-color-gray-2: #494e57;
-  --sl-color-gray-3: #5d636d;
-  --sl-color-gray-4: #858b96;
-  --sl-color-gray-5: #d6dae0;
+  --sl-color-accent-low: #fdecd8;
+  --sl-color-accent: #9a3412;
+  --sl-color-accent-high: #6c240a;
+  --sl-color-white: #16181c;
+  --sl-color-gray-1: #23262c;
+  --sl-color-gray-2: #3f444d;
+  --sl-color-gray-3: #565c66;
+  --sl-color-gray-4: #7a818c;
+  --sl-color-gray-5: #d6d9df;
   --sl-color-gray-6: #ffffff;
-  --sl-color-gray-7: #eceef1;
-  --sl-color-black: #f6f7f9;
+  --sl-color-gray-7: #f1f0ec;
+  --sl-color-black: #faf9f7;
 
-  --sl-color-bg: #f6f7f9;
-  --sl-color-bg-nav: #f6f7f9;
-  --sl-color-bg-sidebar: #f6f7f9;
-  --sl-color-bg-inline-code: #eceef1;
-  --sl-color-hairline: #d6dae0;
-  --sl-color-hairline-light: #d6dae0;
-  --sl-color-hairline-shade: #d6dae0;
+  --sl-color-bg: #faf9f7;
+  --sl-color-bg-nav: #faf9f7;
+  --sl-color-bg-sidebar: #f5f4f0;
+  --sl-color-bg-inline-code: #eeede8;
+  --sl-color-hairline: #d6d9df;
+  --sl-color-hairline-light: #e2e4e8;
+  --sl-color-hairline-shade: #c7cbd3;
 
-  --sl-color-text: #494e57;
-  --sl-color-text-accent: #8a5300;
-  --sl-color-text-invert: #f6f7f9;
+  --sl-color-text: #3a3d42;
+  --sl-color-text-accent: #9a3412;
+  --sl-color-text-invert: #faf9f7;
+
+  --bu-surface-card: #ffffff;
+  --bu-surface-subtle: #f5f4f0;
+  --bu-surface-table-head: #efeee9;
+  --bu-surface-table-hover: #f7f6f2;
+  --bu-border-strong: #c2c7d0;
 }
 
-/* Dark: warm graphite ground, amber mark. */
+/* Dark: deep Universe graphite ground, luminous amber text, steel-blue secondary accents. */
 :root[data-theme='dark'] {
-  --sl-color-accent-low: #3a2600;
-  --sl-color-accent: #8a5300;
-  --sl-color-accent-high: #ffb84d;
-  --sl-color-white: #f5f6f8;
-  --sl-color-gray-1: #e1e4e9;
-  --sl-color-gray-2: #aab1bc;
-  --sl-color-gray-3: #7e8794;
-  --sl-color-gray-4: #464d59;
-  --sl-color-gray-5: #262b33;
-  --sl-color-gray-6: #13161b;
-  --sl-color-gray-7: #0f1216;
-  --sl-color-black: #0c0e11;
+  --sl-color-accent-low: #3a2308;
+  --sl-color-accent: #c2410c;
+  --sl-color-accent-high: #ffb454;
+  --sl-color-white: #f2f4f6;
+  --sl-color-gray-1: #dfe3e8;
+  --sl-color-gray-2: #b4bcc7;
+  --sl-color-gray-3: #8a94a2;
+  --sl-color-gray-4: #4b5360;
+  --sl-color-gray-5: #272c35;
+  --sl-color-gray-6: #131518;
+  --sl-color-gray-7: #181b1f;
+  --sl-color-black: #0b0c0e;
 
-  --sl-color-bg: #0c0e11;
-  --sl-color-bg-nav: #0c0e11;
-  --sl-color-bg-sidebar: #0c0e11;
+  --sl-color-bg: #0b0c0e;
+  --sl-color-bg-nav: #0b0c0e;
+  --sl-color-bg-sidebar: #0e1013;
   --sl-color-bg-inline-code: #181c22;
-  --sl-color-hairline: #262b33;
-  --sl-color-hairline-light: #262b33;
-  --sl-color-hairline-shade: #262b33;
+  --sl-color-hairline: #272c35;
+  --sl-color-hairline-light: #20242c;
+  --sl-color-hairline-shade: #343b47;
 
-  --sl-color-text: #aab1bc;
-  --sl-color-text-accent: #ffb84d;
-  --sl-color-text-invert: #0c0e11;
+  --sl-color-text: #c2c9d2;
+  --sl-color-text-accent: #ffb454;
+  --sl-color-text-invert: #0b0c0e;
+
+  --bu-surface-card: #131518;
+  --bu-surface-subtle: #181b1f;
+  --bu-surface-table-head: #181c22;
+  --bu-surface-table-hover: #151920;
+  --bu-border-strong: #373f4c;
+
+  --bu-amber: #f7931a;
+  --bu-amber-text: #ffb454;
+  --bu-amber-soft: rgba(247, 147, 26, 0.14);
+  --bu-amber-border: rgba(247, 147, 26, 0.42);
+  --bu-steel: #9db4d3;
+  --bu-steel-soft: rgba(157, 180, 211, 0.12);
+  --bu-steel-border: rgba(157, 180, 211, 0.35);
+  --bu-green: #6ee7b7;
+  --bu-green-soft: rgba(52, 211, 153, 0.13);
+  --bu-green-border: rgba(52, 211, 153, 0.38);
+  --bu-warn: #fcd34d;
+  --bu-warn-soft: rgba(251, 191, 36, 0.13);
+  --bu-warn-border: rgba(251, 191, 36, 0.38);
+  --bu-danger: #fda4af;
+  --bu-danger-soft: rgba(244, 63, 94, 0.14);
+  --bu-danger-border: rgba(244, 63, 94, 0.4);
 }
 
-/* Square geometry: no rounded panels, no shadows. */
+/* Crisp hairline geometry without heavy drop shadows. */
 .sl-markdown-content code,
 .sl-markdown-content pre,
 .starlight-aside,
@@ -91,116 +142,553 @@ kbd,
 site-search button[data-open-modal],
 starlight-menu-button button,
 starlight-theme-select select {
-  border-radius: 0 !important;
+  border-radius: var(--bu-radius-pill) !important;
   box-shadow: none !important;
 }
 
-/* Title weight without a second display face: keep the font budget small. */
+/* Header & brand mark presentation. */
+.site-title {
+  gap: 0.6rem;
+}
 .site-title span {
-  font-weight: 650;
+  font-weight: 680;
   letter-spacing: -0.02em;
   color: var(--sl-color-white);
 }
+
+/* Headings and reading rhythm. */
 .sl-markdown-content h1,
 h1[data-page-title],
 .hero h1 {
-  font-weight: 680;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--sl-color-white);
 }
-
-/* Body text rhythm: prose leading 1.55, bounded measure. */
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
+  display: flex;
+  width: 100%;
+  margin-top: 2.25rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--sl-color-hairline-light);
+}
+.sl-markdown-content h2 {
+  margin-top: 0;
+  letter-spacing: -0.015em;
+}
+.sl-markdown-content > h2 {
+  margin-top: 2.25rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--sl-color-hairline-light);
+}
+.sl-markdown-content h3 {
+  margin-top: 1.6rem;
+  letter-spacing: -0.01em;
+}
 .sl-markdown-content {
-  line-height: 1.55;
+  line-height: 1.62;
 }
 .sl-markdown-content :is(p, li) {
-  max-width: 72ch;
+  max-width: 74ch;
 }
-
-/* Chain literals: full-width scroll containers rather than wrapped hashes. */
+.sl-markdown-content ul li + li,
+.sl-markdown-content ol li + li {
+  margin-top: 0.35rem;
+}
+.sl-markdown-content code:not(pre code) {
+  padding: 0.12em 0.4em;
+  border: 1px solid var(--sl-color-hairline-light);
+  font-size: 0.875em;
+}
 .sl-markdown-content pre {
   border: 1px solid var(--sl-color-hairline);
 }
 
-/* Tables: hairline grid, no zebra tint. Wide tables scroll inside their own
-   focusable region instead of the page. */
-.sl-markdown-content .table-scroll {
-  overflow-x: auto;
-  max-width: 100%;
+/* Primary action buttons match Core's high-contrast Bitcoin orange fill. */
+.sl-link-button.primary {
+  background-color: #c2410c;
+  border-color: #c2410c;
+  color: #ffffff;
+  font-weight: 600;
 }
-.sl-markdown-content .table-scroll:focus-visible {
+.sl-link-button.primary:hover {
+  background-color: #9a3412;
+  border-color: #9a3412;
+  color: #ffffff;
+}
+:root[data-theme='dark'] .sl-link-button.primary:hover {
+  background-color: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   P0 SYSTEMIC TABLE & RESPONSIVE LAYOUT SYSTEM
+   Applies uniformly to Markdown tables, MDX tables, Astro catalog tables,
+   capability matrices, API reference tables, and live status tables.
+   Explicitly overrides Starlight's first-child/last-child 0px padding reset
+   so no text or link ever touches a border on any column or viewport.
+   ========================================================================== */
+.sl-markdown-content .table-scroll,
+.sl-markdown-content .scroll-x,
+.sl-markdown-content .portal-product-table,
+.bu-table-wrap {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-inline-size: 100%;
+  margin-block: 1.25rem 1.75rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: var(--bu-radius-card);
+  background: var(--bu-surface-card);
+}
+
+.sl-markdown-content .table-scroll:focus-visible,
+.sl-markdown-content .scroll-x:focus-visible,
+.bu-table-wrap:focus-visible {
   outline: 2px solid var(--sl-color-text-accent);
   outline-offset: 2px;
 }
-.sl-markdown-content table {
+
+.sl-markdown-content table,
+.bu-table-wrap table {
   border-collapse: collapse;
+  border-spacing: 0;
   display: table;
   overflow: visible;
-  width: max-content;
-  min-width: 100%;
+  inline-size: 100%;
+  min-inline-size: 100%;
+  margin: 0 !important;
+  font-size: 0.925rem;
+  line-height: 1.5;
 }
-.sl-markdown-content :is(th, td) {
-  border: 1px solid var(--sl-color-hairline);
-}
-.sl-markdown-content tr:nth-child(2n) {
+
+.sl-markdown-content :is(thead, tbody, tfoot) tr,
+.bu-table-wrap :is(thead, tbody, tfoot) tr {
   background: transparent;
 }
 
-/* The portal product directory is compact enough to wrap in its reading
-   column. Keep this one table fully readable instead of requiring a sideways
-   scroll just to compare a product with its destination. */
-.sl-markdown-content .portal-product-table {
-  max-inline-size: 100%;
-}
-.sl-markdown-content .portal-product-table table {
-  inline-size: 100%;
-  min-inline-size: 0;
-  table-layout: fixed;
-}
-.sl-markdown-content .portal-product-table th:first-child {
-  inline-size: 29%;
-}
-.sl-markdown-content .portal-product-table th:nth-child(2) {
-  inline-size: 45%;
-}
-.sl-markdown-content .portal-product-table :is(th, td) {
-  overflow-wrap: anywhere;
-  vertical-align: top;
+.sl-markdown-content tbody tr:hover,
+.bu-table-wrap tbody tr:hover {
+  background: var(--bu-surface-table-hover);
 }
 
-/* Asides: square, hairline, label in tracking caps. State hues hold AA in
-   both themes and states never rely on color alone. */
+.sl-markdown-content tr:nth-child(2n),
+.bu-table-wrap tr:nth-child(2n) {
+  background: transparent;
+}
+
+/* Override Starlight's default zero inline-edge padding on first/last cells. */
+.sl-markdown-content table :is(th, td),
+.sl-markdown-content table :is(th, td):first-child,
+.sl-markdown-content table :is(th, td):last-child,
+.sl-markdown-content .table-scroll :is(th, td),
+.sl-markdown-content .table-scroll :is(th, td):first-child,
+.sl-markdown-content .table-scroll :is(th, td):last-child,
+.sl-markdown-content .scroll-x :is(th, td),
+.sl-markdown-content .scroll-x :is(th, td):first-child,
+.sl-markdown-content .scroll-x :is(th, td):last-child,
+.sl-markdown-content .portal-product-table :is(th, td),
+.sl-markdown-content .portal-product-table :is(th, td):first-child,
+.sl-markdown-content .portal-product-table :is(th, td):last-child,
+.bu-table-wrap table :is(th, td),
+.bu-table-wrap table :is(th, td):first-child,
+.bu-table-wrap table :is(th, td):last-child {
+  padding-inline: var(--bu-table-pad-x) !important;
+  padding-block: var(--bu-table-pad-y) !important;
+  border: 1px solid var(--sl-color-hairline);
+  vertical-align: top;
+  text-align: start;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}
+
+/* Remove redundant outer double-borders where the scroll wrapper provides the frame. */
+.sl-markdown-content :is(.table-scroll, .scroll-x, .portal-product-table) table tr:first-child :is(th, td),
+.bu-table-wrap table tr:first-child :is(th, td) {
+  border-top: 0;
+}
+.sl-markdown-content :is(.table-scroll, .scroll-x, .portal-product-table) table tbody tr:last-child :is(th, td),
+.bu-table-wrap table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.sl-markdown-content :is(.table-scroll, .scroll-x, .portal-product-table) table :is(th, td):first-child,
+.bu-table-wrap table :is(th, td):first-child {
+  border-inline-start: 0;
+}
+.sl-markdown-content :is(.table-scroll, .scroll-x, .portal-product-table) table :is(th, td):last-child,
+.bu-table-wrap table :is(th, td):last-child {
+  border-inline-end: 0;
+}
+
+.sl-markdown-content thead th,
+.bu-table-wrap thead th {
+  background: var(--bu-surface-table-head);
+  color: var(--sl-color-white);
+  font-weight: 650;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--bu-border-strong);
+}
+
+.sl-markdown-content tbody th[scope='row'],
+.bu-table-wrap tbody th[scope='row'] {
+  color: var(--sl-color-white);
+  font-weight: 600;
+}
+
+.sl-markdown-content table code,
+.bu-table-wrap table code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 0.84em;
+}
+
+.sl-markdown-content table a,
+.bu-table-wrap table a {
+  overflow-wrap: break-word;
+}
+
+.sl-markdown-content table :is(th, td).num,
+.bu-table-wrap table :is(th, td).num {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.sl-markdown-content table caption,
+.bu-table-wrap table caption {
+  caption-side: top;
+  text-align: start;
+  padding-inline: var(--bu-table-pad-x);
+  padding-block: 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sl-color-gray-2);
+  border-bottom: 1px solid var(--sl-color-hairline);
+  background: var(--bu-surface-subtle);
+}
+
+/* Compact discovery tables wrap naturally inside the reading column instead of
+   demanding sideways scrolling on desktop. */
+.sl-markdown-content .portal-product-table table,
+.bu-table-compact table {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* Wide technical tables (5+ columns or long URLs/paths) scroll smoothly inside
+   their labeled region without squeezing columns unreadable. */
+.bu-table-wide table {
+  min-inline-size: 36rem;
+}
+
+@media (max-width: 48rem) {
+  .sl-markdown-content table :is(th, td),
+  .sl-markdown-content table :is(th, td):first-child,
+  .sl-markdown-content table :is(th, td):last-child,
+  .sl-markdown-content .table-scroll :is(th, td),
+  .sl-markdown-content .table-scroll :is(th, td):first-child,
+  .sl-markdown-content .table-scroll :is(th, td):last-child,
+  .sl-markdown-content .scroll-x :is(th, td),
+  .sl-markdown-content .scroll-x :is(th, td):first-child,
+  .sl-markdown-content .scroll-x :is(th, td):last-child,
+  .sl-markdown-content .portal-product-table :is(th, td),
+  .sl-markdown-content .portal-product-table :is(th, td):first-child,
+  .sl-markdown-content .portal-product-table :is(th, td):last-child,
+  .bu-table-wrap table :is(th, td),
+  .bu-table-wrap table :is(th, td):first-child,
+  .bu-table-wrap table :is(th, td):last-child {
+    padding-inline: var(--bu-table-pad-x-sm) !important;
+    padding-block: var(--bu-table-pad-y-sm) !important;
+  }
+  .sl-markdown-content table,
+  .bu-table-wrap table {
+    font-size: 0.875rem;
+  }
+}
+
+/* ==========================================================================
+   SHARED UNIVERSE DOCUMENTATION COMPONENTS
+   ========================================================================== */
+.bu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  border-radius: var(--bu-radius-pill);
+  border: 1px solid var(--sl-color-hairline);
+  background: var(--bu-surface-subtle);
+  color: var(--sl-color-gray-1);
+  white-space: nowrap;
+}
+.bu-badge--live {
+  border-color: var(--bu-green-border);
+  background: var(--bu-green-soft);
+  color: var(--bu-green);
+}
+.bu-badge--gated,
+.bu-badge--review {
+  border-color: var(--bu-warn-border);
+  background: var(--bu-warn-soft);
+  color: var(--bu-warn);
+}
+.bu-badge--info {
+  border-color: var(--bu-steel-border);
+  background: var(--bu-steel-soft);
+  color: var(--bu-steel);
+}
+.bu-badge--amber {
+  border-color: var(--bu-amber-border);
+  background: var(--bu-amber-soft);
+  color: var(--bu-amber-text);
+}
+.bu-badge--blocked {
+  border-color: var(--bu-danger-border);
+  background: var(--bu-danger-soft);
+  color: var(--bu-danger);
+}
+
+.bu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.25rem 2rem;
+}
+.bu-grid--paths {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.bu-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: var(--bu-radius-card);
+  background: var(--bu-surface-card);
+  margin: 0 !important;
+  transition: border-color 150ms ease;
+}
+.bu-card:hover {
+  border-color: var(--bu-amber-border);
+}
+.bu-card__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sl-color-gray-3);
+  margin: 0 !important;
+}
+.bu-card__title {
+  margin: 0 !important;
+  font-size: 1.08rem;
+  font-weight: 680;
+  line-height: 1.3;
+  color: var(--sl-color-white);
+}
+.bu-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+.bu-card__title a:hover {
+  color: var(--sl-color-text-accent);
+  text-decoration: underline;
+}
+.bu-card__desc {
+  margin: 0 !important;
+  font-size: 0.91rem;
+  line-height: 1.55;
+  color: var(--sl-color-text);
+  flex: 1;
+}
+.bu-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 !important;
+}
+.bu-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 0.55rem;
+  margin-top: 0.25rem !important;
+  border-top: 1px solid var(--sl-color-hairline-light);
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+.bu-card__actions a {
+  text-decoration: none;
+  color: var(--sl-color-text-accent);
+}
+.bu-card__actions a:hover {
+  text-decoration: underline;
+}
+.bu-card__actions .bu-card__secondary {
+  color: var(--bu-steel);
+}
+
+/* Screenshot / diagram figures with provenance captions. */
+.bu-figure {
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: var(--bu-radius-card);
+  overflow: hidden;
+  background: var(--bu-surface-card);
+}
+.bu-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+.bu-figure figcaption {
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--sl-color-gray-2);
+  background: var(--bu-surface-subtle);
+}
+
+/* Facts strip on product, chain, and protocol pages. */
+.bu-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.85rem 1.5rem;
+  margin: 1.5rem 0 2rem;
+  padding: 1.05rem 1.25rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: var(--bu-radius-card);
+  background: var(--bu-surface-card);
+}
+.bu-facts div {
+  margin: 0;
+}
+.bu-facts dt {
+  font-size: var(--sl-text-xs);
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sl-color-gray-3);
+  margin: 0;
+}
+.bu-facts dd {
+  margin: 0.22rem 0 0;
+  color: var(--sl-color-white);
+  overflow-wrap: anywhere;
+}
+
+/* Asides: crisp hairline border with AA-compliant label contrast in both themes. */
 .starlight-aside {
-  border-inline-start-width: 2px;
+  border: 1px solid var(--sl-color-hairline);
+  border-inline-start-width: 3px;
 }
 .starlight-aside__title {
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   font-size: var(--sl-text-xs);
 }
 :root[data-theme='dark'] .starlight-aside--caution {
-  --sl-color-asides-text-accent: #ffd37c;
-  border-color: #ffd37c;
+  --sl-color-asides-text-accent: #fcd34d;
+  border-inline-start-color: #fcd34d;
 }
 :root[data-theme='dark'] .starlight-aside--danger {
-  --sl-color-asides-text-accent: #ff7a72;
-  border-color: #ff7a72;
+  --sl-color-asides-text-accent: #fda4af;
+  border-inline-start-color: #fda4af;
 }
 :root[data-theme='dark'] .starlight-aside--note {
-  --sl-color-asides-text-accent: #7cc4ff;
-  border-color: #7cc4ff;
+  --sl-color-asides-text-accent: #9db4d3;
+  border-inline-start-color: #9db4d3;
 }
 :root[data-theme='dark'] .starlight-aside--tip {
-  --sl-color-asides-text-accent: #ffb84d;
-  border-color: #ffb84d;
+  --sl-color-asides-text-accent: #ffb454;
+  border-inline-start-color: #ffb454;
 }
 
-/* Focus: visible 2px focus ring everywhere. */
+/* Responsive product catalog toggle: visual cards on mobile, optional table on desktop. */
+.bu-desktop-only {
+  display: block;
+}
+@media (max-width: 48rem) {
+  .bu-desktop-only {
+    display: none;
+  }
+}
+
+/* Prominent home search box and CTA row. */
+.bu-home-search {
+  margin: 0 auto 2.25rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: var(--bu-radius-card);
+  background: var(--bu-surface-card);
+}
+.bu-home-search__label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--sl-color-white);
+  margin-bottom: 0.65rem;
+}
+.bu-home-search__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.bu-home-search__row input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  padding: 0.65rem 0.9rem;
+  font-size: 1rem;
+  color: var(--sl-color-white);
+  background: var(--sl-color-bg);
+  border: 1px solid var(--bu-border-strong);
+}
+.bu-home-search__row button {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #ffffff;
+  background: #c2410c;
+  border: 1px solid #c2410c;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.bu-home-search__row button:hover {
+  background: #9a3412;
+  border-color: #9a3412;
+}
+:root[data-theme='dark'] .bu-home-search__row button:hover {
+  background: #ea580c;
+  border-color: #ea580c;
+}
+.product-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+/* Focus: clear 2px high-contrast focus ring everywhere. */
 :focus-visible {
   outline: 2px solid var(--sl-color-text-accent);
   outline-offset: 2px;
 }
 
-/* Reduced motion: nothing animates for decoration. */
+/* Reduced motion: disable transitions and animations. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -25,7 +25,7 @@ const SITE_ORIGIN_PREFIX = `${SITE_URL}${BASE_PATH}`;
 const RENDERER_VERSION = 'bu-docs-portal-v1';
 const SITE_NAME = 'Bitcoin Universe Docs';
 const DEFAULT_DESCRIPTION =
-  'Documentation for every Bitcoin Universe product, protocol, API, and indexer: Core, Wallet, Inscribe, StampDEX, Zerdinals, Forked Felines, Drops, and the protocols they run on.';
+  'Documentation for Bitcoin Universe products, wallets, Bitmap Universe, Zordinals, protocols, APIs, and indexers.';
 const SANS =
   'Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Liberation Sans, DejaVu Sans, Noto Sans, PingFang SC, Noto Sans CJK SC, sans-serif';
 const MONO =
@@ -153,9 +153,9 @@ function classifyRoute(route, title, description) {
       accentBorder: '#5C3A14',
       panelHeader: 'Ecosystem Map',
       rows: [
-        { label: 'Core Surfaces', value: 'Core, Wallet, Inscribe, DEX' },
-        { label: 'Protocols', value: 'Ordinals, Runes, BRC-20, SRC' },
-        { label: 'Developers', value: 'OpenAPI & Provider Specs' },
+        { label: 'Core Surfaces', value: 'Core, Wallets, Bitmap, Inscribe' },
+        { label: 'Protocols', value: 'Ordinals, Runes, Zordinals, SRC' },
+        { label: 'Developers', value: 'OpenAPI, MCP & Provider Specs' },
         { label: 'Portal', value: 'First-Party Documentation', highlight: true },
       ],
       footerHost: host,
@@ -165,13 +165,61 @@ function classifyRoute(route, title, description) {
 
   if (cleanRoute.startsWith('/products/')) {
     const isWallet = cleanRoute.includes('/wallet');
+    const isBitmap = cleanRoute.includes('/bitmap-universe');
+    const isZordinals = cleanRoute.includes('/zordinals');
     const isInscribe = cleanRoute.includes('/inscribe');
     const isStampdex = cleanRoute.includes('/stampdex');
-    const accent = isWallet ? '#2EE6A6' : isInscribe ? '#FFB13D' : isStampdex ? '#F59E0B' : '#F7931A';
-    const accentSoft = isWallet ? '#0B241D' : isInscribe ? '#291E0F' : '#24180C';
-    const accentBorder = isWallet ? '#1B5E49' : isInscribe ? '#63461E' : '#5C3A14';
+    const accent = isWallet
+      ? '#2EE6A6'
+      : isBitmap
+        ? '#34D399'
+        : isZordinals
+          ? '#FBBF24'
+          : isInscribe
+            ? '#FFB13D'
+            : isStampdex
+              ? '#F59E0B'
+              : '#F7931A';
+    const accentSoft = isWallet
+      ? '#0B241D'
+      : isBitmap
+        ? '#0C241B'
+        : isZordinals
+          ? '#261E0B'
+          : isInscribe
+            ? '#291E0F'
+            : '#24180C';
+    const accentBorder = isWallet
+      ? '#1B5E49'
+      : isBitmap
+        ? '#1B5E43'
+        : isZordinals
+          ? '#5E4917'
+          : isInscribe
+            ? '#63461E'
+            : '#5C3A14';
+    const chainLabel = isZordinals
+      ? 'Zcash & Bitcoin'
+      : isWallet
+        ? 'Bitcoin, Dogecoin, Zcash'
+        : isBitmap
+          ? 'Bitcoin Districts & 3D Worlds'
+          : 'Bitcoin Universe First-Party';
+    const surfaceLabel = isWallet
+      ? 'Web, Chrome & Shielded'
+      : isBitmap
+        ? 'Explore, Worlds, Studio, Scout'
+        : isZordinals
+          ? 'zordinals.run & ZordiScan'
+          : 'Self-Custody & Open Specs';
     return {
-      eyebrow: 'Product Catalog',
+      eyebrow: isWallet
+        ? 'Universe Wallet'
+        : isBitmap
+          ? 'Bitmap Universe'
+          : isZordinals
+            ? 'Zordinals on Zcash'
+            : 'Product Catalog',
       headline: title,
       description,
       accent,
@@ -179,10 +227,10 @@ function classifyRoute(route, title, description) {
       accentBorder,
       panelHeader: 'Product Guide',
       rows: [
-        { label: 'Ecosystem', value: 'Bitcoin Universe First-Party' },
-        { label: 'Architecture', value: 'Self-Custody & Open Specs' },
+        { label: 'Scope', value: chainLabel },
+        { label: 'Surface', value: surfaceLabel },
         { label: 'Documentation', value: 'Guides, Safety & Interfaces' },
-        { label: 'Source', value: 'Maintained Product Reference', highlight: true },
+        { label: 'Source', value: 'Release-Verified Reference', highlight: true },
       ],
       footerHost: host,
       footerPath: cleanRoute,

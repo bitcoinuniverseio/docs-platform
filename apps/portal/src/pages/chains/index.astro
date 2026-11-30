@@ -20,8 +20,8 @@ const rows = chains.map((chain) => ({
   }}
 >
   <p class="lede">
-    Three chains, each with its own block target, its own fee market, and its own reasons to wait
-    before treating something as settled. Protocol behaviour is not portable between them.
+    {chains.length} chains, each with its own block target, fee market, and confirmation rules.
+    Protocol behaviour is not portable between them.
   </p>
 
   {
@@ -31,7 +31,7 @@ const rows = chains.map((chain) => ({
           {chain.name} <span class="ticker">{chain.ticker}</span>
         </h2>
         <p>{chain.note}</p>
-        <dl class="facts">
+        <dl class="bu-facts">
           <div>
             <dt>Networks</dt>
             <dd>{chain.networks.join(', ')}</dd>
@@ -72,11 +72,10 @@ const rows = chains.map((chain) => ({
 
   <h2 id="why-this-page-exists">Why this page exists</h2>
   <p>
-    A confirmation count means something different on each of these chains. Six confirmations on
-    Bitcoin represents roughly an hour of work; six on Dogecoin represents roughly six minutes. When
-    a guide anywhere in this estate says "wait for confirmation", it means the policy recorded for
-    that protocol on that chain, which you can read in each{' '}
-    <a href={withBase("/protocols/")}>Atlas dossier</a>.
+    A confirmation count means something different on each chain. Six confirmations on Bitcoin
+    represents roughly an hour of work; six on Dogecoin represents roughly six minutes. When a guide
+    anywhere in this documentation says "wait for confirmation", it means the policy recorded for
+    that protocol on that chain in each <a href={withBase('/protocols/')}>Atlas dossier</a>.
   </p>
 </StarlightPage>
 
@@ -89,29 +88,5 @@ const rows = chains.map((chain) => ({
     font-size: var(--sl-text-sm);
     color: var(--sl-color-gray-3);
     font-weight: 400;
-  }
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-    gap: 0.75rem 1.5rem;
-    margin: 1rem 0 1.5rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: 0.5rem;
-    background: var(--sl-color-gray-6);
-  }
-  .facts div {
-    margin: 0;
-  }
-  .facts dt {
-    font-size: var(--sl-text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--sl-color-gray-3);
-    margin: 0;
-  }
-  .facts dd {
-    margin: 0.15rem 0 0;
-    color: var(--sl-color-white);
   }
 </style>

@@ -1,36 +1,44 @@
 ---
 title: Wallet provider API
-description: The JavaScript provider Universe Wallet injects into pages, what it is called, the rules for using it safely, and where the full reference lives.
+description: How web applications integrate with Universe Wallet via the Chrome extension provider (window.tapwallet) and the Universe Web Wallet exact-origin broker (uww-broker/1).
 ---
 
-Universe Wallet injects a JavaScript provider object into every page, so a web application can ask to see an account, request a signature, or broadcast a transaction. This page tells you what the provider is and the rules that come before any code. The complete reference, method by method, lives with the wallet documentation.
+Bitcoin Universe supports two self-custody wallet integration surfaces:
 
-**[Read the full provider API reference](https://github.com/bitcoinuniverseio/docs-wallet/blob/main/developers/provider-api.md)** in [docs-wallet](https://github.com/bitcoinuniverseio/docs-wallet), which owns it.
+1. **Universe Bitcoin Wallet (Chrome MV3 extension):** Injects `window.tapwallet` (and `window.universe`) into pages so web applications can request account connection, signatures, and PSBT signing.
+2. **Universe Web Wallet (`https://wallet.bitcoinuniverse.io/`):** Extension-free browser wallet using an exact-origin, opener-bound `MessageChannel` broker (`uww-broker/1`) through `/bridge.html` for authorized Universe origins (`https://bitcoinuniverse.io`, `https://www.bitcoinuniverse.io`, `https://test.bitcoinuniverse.io`).
 
-## What you are talking to
+**[Read the full extension provider reference](https://bitcoinuniverseio.github.io/docs-wallet/)** in [docs-wallet](https://github.com/bitcoinuniverseio/docs-wallet), or review the [Universe Wallet guides](/products/wallet/) on this portal.
 
-With the extension installed, pages get a `window.tapwallet` object. That name is exact: the provider is called `tapwallet`, so detect it by that name.
+## Detecting the Chrome extension provider
+
+When the Universe Bitcoin Wallet extension is installed, pages receive `window.tapwallet`:
 
 ```js
 if (typeof window.tapwallet !== 'undefined') {
-  console.log('Universe Wallet is available');
+  console.log('Universe Bitcoin Wallet extension is available');
 }
 ```
 
-Every method returns a promise, and a request the user rejects makes that promise reject. Treat rejection as a normal outcome rather than an error condition.
+Every method returns a promise. When a user rejects a request, the promise rejects cleanly; treat rejection as a normal user choice rather than an application crash.
 
-## Three rules before any code
+## Exact-origin Web Wallet broker (`uww-broker/1`)
 
-1. **Request a connection only in response to a direct user action**, such as a click on a button you control. Never request one on page load.
-2. **Never ask a user for a recovery phrase or private key.** No integration needs either, and no legitimate flow collects them. A page asking for one is an attack, whoever appears to be asking.
-3. **Signing happens inside the wallet, not in your page.** Your application submits a request; the user reads it in Universe Wallet and approves or rejects it there.
+Universe Web Wallet never injects a global script into arbitrary sites. Authorized Universe web origins communicate with `https://wallet.bitcoinuniverse.io/bridge.html` over an exact-origin `MessageChannel` with sequenced, expiring requests:
 
-Connecting means asking to see the user's selected account address. It never authorizes spending: every later transaction or message opens its own approval in the wallet, and idle connections expire on their own.
+- On desktop browsers, signing requests open in a dedicated wallet window bound to the opener origin.
+- On mobile Safari and mobile browsers, flows use same-tab continuation and `recoverRequest` (`recoverRequest:uww-broker-request/1`) backed by IndexedDB metadata so an interrupted return restores the saved signature or txid without double-signing or re-broadcasting.
 
-## What the reference covers
+## Four rules before writing integration code
 
-The full reference in docs-wallet documents the connection lifecycle, the account, network, balance, and inscription read methods, the send, inscribe, sign, and broadcast methods including PSBT signing, and the `accountsChanged` and `networkChanged` events, each with parameters, return types, and a worked example. It also links the pages that describe what the user sees on their side of each request, which is the part most integrations get wrong.
+1. **Request connection only on an explicit user click.** Never trigger a connection prompt on page load.
+2. **Separate read-only connection from signing.** Connecting shares the selected address only. It never authorizes spending or signing; every transaction or message opens its own review screen inside the wallet.
+3. **Never ask for a recovery phrase or private key.** No legitimate web integration ever collects key material.
+4. **Check authorization and failure states honestly.** In builds where a protocol is not release-authorized (such as the committed `2.0.0` baseline with 0 of 43 protocols authorized), the provider refuses signature requests before approval opens. Surface the refusal clearly instead of retrying in a loop.
 
-## Availability
+## Related references
 
-What the wallet will actually do for a given protocol depends on the release you are integrating against, not on the presence of a method. The wallet documentation states which operations are authorized in the current release; read it before assuming a protocol action will succeed. Availability language across this documentation follows the [shared status terminology](/status/).
+- [Universe Web Wallet guide](/products/wallet/web-wallet/)
+- [Universe Bitcoin Wallet (Chrome extension) guide](/products/wallet/chrome-extension/)
+- [Wallet version and availability matrix](/products/wallet/versions/)
+- [Bitmap Universe wallet and BIP-322 ownership proofs](/products/bitmap-universe/wallet-and-ownership/)

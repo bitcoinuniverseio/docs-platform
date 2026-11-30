@@ -1,0 +1,41 @@
+---
+title: Bitmap Scout for Chrome
+description: Official Manifest V3 Chrome companion for Bitmap Universe (v0.2.2), covering capabilities, permissions, Studio native bridge, and current Chrome Web Store availability.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Purpose:** Document what **Bitmap Scout for Chrome** (`v0.2.2`, Manifest V3) actually does, which Chrome permissions it uses, and its exact release availability as verified on **2026-11-30**.
+
+<Aside type="caution" title="Verified locally; not yet published on the Chrome Web Store">
+Live release telemetry at `https://bitmap.bitcoinuniverse.io/bitmap-universe/v1/releases/manifest` reports Bitmap Scout `v0.2.2` with status **`package_ready_not_submitted`** (`storeUrl: null`, `minChromeVersion: "116"`). The Manifest V3 package has been built and verified in Chromium E2E tests, but **it has not been submitted to or listed on the Chrome Web Store yet**. Never install unofficial third-party Chrome extensions claiming to be Bitmap Scout.
+</Aside>
+
+## Supported capabilities (`v0.2.2`)
+
+- **Toolbar Popup:** Quick lookup for Bitcoin block heights, `<height>.bitmap` names, or verified `bitmap.bitcoinuniverse.io` URLs with instant authentic Mondrian parcel rendering (`@bmu/bitmap-render`).
+- **Native Chrome Side Panel:**
+  - **Scout tab:** Validates mined-order parcel geometry via `@bmu/shared-contracts/bitmap-validators` (including dense `>4,096` transaction blocks), handles HTTP `202` pending backoff/retry, HTTP `429` rate limits, and reorg detection, provides interactive **Parcel Explorer** (`#0` coinbase / Prev / Next / Largest), and exports read-only **Bitmap Passport** JSON.
+  - **Compare (Time Machine):** Side-by-side historical block comparison preserving both block caches independently.
+  - **Saved Collections & Watch Intelligence:** Named local collections, schema-validated JSON import/export with deduplication, and opt-in bounded watch alerts with a change timeline.
+  - **Studio Bridge:** Optional scoped `nativeMessaging` bridge (`io.bitcoinuniverse.studio`, protocol v1) backed by Studio's `bitmap-studio-native-host` binary, with an explicit clipboard fallback when Studio is not installed locally.
+- **Localization and privacy:** Light, Dark, and System themes, full **`en` / `pt` / `es`** UI localization, byte- and entry-bounded v2 per-domain storage, and one-click local cache and data erasure.
+
+## Security scope and permissions
+
+- `externally_connectable` is strictly scoped to `https://bitmap.bitcoinuniverse.io/*` with nonce-replay protection on inbound handoffs.
+- `nativeMessaging` is optional and used only to communicate with the local `bitmap-studio-native-host` companion when Bitmap Studio is installed.
+- Bitmap Scout is a **read-only exploration and Studio handoff companion**; it never holds wallet seed phrases, private keys, or signing material.
+
+## Local verification (developers)
+
+Until Chrome Web Store submission completes, contributors with authorized repository access can inspect and verify the extension locally:
+
+```bash
+npm run typecheck -w @bmu/extension
+npm run test -w @bmu/extension
+npm run package -w @bmu/extension
+npm run e2e -w @bmu/extension
+```
+
+Public privacy and support references live at `https://bitmap.bitcoinuniverse.io/privacy` and `https://bitmap.bitcoinuniverse.io/support`.

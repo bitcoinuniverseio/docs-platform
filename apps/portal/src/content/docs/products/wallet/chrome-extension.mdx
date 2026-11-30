@@ -1,0 +1,69 @@
+---
+title: Universe Bitcoin Wallet (Chrome Extension)
+description: Official guide for the Universe Bitcoin Wallet Chrome MV3 extension covering store version 1.0.13, pending 2.0.1 review, UTXO protection, PSBT approvals, and safe upgrades.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Purpose:** Install, use, and safely manage the **Universe Bitcoin Wallet** Chrome Manifest V3 browser extension while keeping exact clarity between the currently published Chrome Web Store build (`1.0.13`) and the `2.0.1` candidate under Chrome Web Store review.
+
+**Official Chrome Web Store listing:** [Universe Bitcoin Wallet (`fjalkkkbjffhgdoheannkodafhemfdba`)](https://chromewebstore.google.com/detail/universe-bitcoin-wallet/fjalkkkbjffhgdoheannkodafhemfdba). Always verify the exact extension ID `fjalkkkbjffhgdoheannkodafhemfdba` before installing.
+
+<Aside type="caution" title="Live store version versus 2.0.x review candidate">
+As verified on **2026-11-30**, the public Chrome Web Store listing serves version **`1.0.13`** (published 2025-04-15). Version **`2.0.1`** has been submitted to the Chrome Web Store and is in **`PENDING_REVIEW`**. Do not install unofficial ZIP packages or unverified clones claiming to be 2.0. Whenever documentation and your installed extension screen differ, **trust the screen inside your installed extension**.
+</Aside>
+
+## Prerequisites and browser compatibility
+
+- Desktop Chromium browser (Google Chrome `114` or newer, Brave, Edge, or Arc supporting Manifest V3 extensions).
+- Never install two competing copies or sideload unverified builds over an extension holding mainnet funds.
+- Verify your installed version at any time: open the extension, go to **Settings**, then **About**.
+
+## Core tasks
+
+### 1. Official installation and onboarding
+
+1. Navigate directly to [Chrome Web Store item `fjalkkkbjffhgdoheannkodafhemfdba`](https://chromewebstore.google.com/detail/universe-bitcoin-wallet/fjalkkkbjffhgdoheannkodafhemfdba).
+2. Confirm the publisher is **Universe** and click **Add to Chrome**.
+3. Pin the extension icon to your Chrome toolbar so you can inspect connection badges and lock state at a glance.
+4. Choose **Create a new wallet** (record the recovery phrase offline on paper or steel) or **Import existing wallet**. Set a strong local encryption password.
+
+### 2. Connecting and disconnecting from apps
+
+- When installed, the extension exposes `window.tapwallet` (and `window.universe`) to supported web applications (`externally_connectable` targets `https://bitcoinuniverse.io/*` and `https://inscribe.bitcoinuniverse.io/*`).
+- Always initiate connections from an explicit **Connect Wallet** click on a verified domain.
+- Connecting grants read access to the selected account address only. Disconnect unused sites from extension settings when finished.
+
+### 3. Receiving and protecting digital artifacts (UTXO safety)
+
+Bitcoin digital artifacts (inscriptions, tokens, rare sats) live on specific UTXOs. Spending an asset-bearing UTXO as ordinary fee payment destroys or transfers that artifact unintentionally.
+
+- **Asset-aware spending:** Outputs carrying inscriptions, indexed tokens, rare-sat candidates, or explicit user locks are classified as **`Protected`** and excluded from plain BTC payment coin selection.
+- **Fail-closed protection:** When the wallet cannot verify whether a UTXO carries an asset (for example during an indexer outage), it stays **`Protected`** rather than risking accidental spend.
+- **Address hygiene:** Separate your plain payment funding from your Taproot artifact-receiving address whenever your active build offers dual addresses.
+
+### 4. Approvals, PSBT review, fees, and coin control
+
+Every signature or PSBT request opens a dedicated request-bound approval screen inside the extension (`SignPsbtReviewBody` in the 2.0 architecture):
+
+- Inspect **outputs leaving** your wallet, **outputs returning** as change, exact **miner fee** and **fee rate (`sat/vB`)**, and any confidence markers (`EXACT`, `ESTIMATED`, or `UNKNOWN`).
+- Review any `Ready`, `Review`, or `Blocked` gate badge and ChainBloom checks before clicking **Approve**.
+- **Reject** any prompt whose destination address, amount, or origin you do not recognize or did not explicitly trigger.
+
+### 5. Watch-only, hardware wallets, and protocol scope
+
+- **First-party data boundary:** The 2.0 extension architecture allows only first-party Universe API hosts (`api.bitcoinuniverse.io`) and fails closed instead of falling back to third-party explorers.
+- **Hardware wallets & companion operations:** Hardware wallet signing, Lightning, x402, Spark, Taproot Assets, and swap families tracked in the product source registry currently have **zero public release authorization** (`0 of 43` protocols authorized in committed `2.0.0` `PUBLIC-CAPABILITY-SUMMARY.json`). Do not assume hardware or multi-protocol signing is active unless your installed release explicitly authorizes it.
+- **Watch-only:** Use watch-only inspection to monitor addresses without importing private keys; watch-only accounts cannot sign transactions.
+
+## Upgrading safely from 1.0.13 when 2.0.1 goes live
+
+1. **Before any browser update:** Verify you still have your verified offline recovery phrase from `1.0.13`.
+2. Let Chrome Web Store deliver the official signed update automatically once Google completes review of `2.0.1`.
+3. Never uninstall the extension to "force" an update unless you have independently verified your offline seed backup first.
+
+## Troubleshooting
+
+- **"This build cannot send" or immediate provider refusal:** In builds where protocol release authorization is not bound (such as an unauthorized source baseline with `0 of 43` protocols authorized), the wallet intentionally blocks sends and signature requests before approval opens. Use the live [Universe Web Wallet](/products/wallet/web-wallet/) for active Bitcoin mainnet flows or check the [Version and availability matrix](/products/wallet/versions/).
+- **Extension not detected by a page:** Reload the tab after unlocking the extension and confirm the site is not blocked in Chrome site access settings.
+- **Need deeper walkthroughs?** Visit the full companion site at [bitcoinuniverseio.github.io/docs-wallet/](https://bitcoinuniverseio.github.io/docs-wallet/) for the Screen Atlas, safe simulator, and Transaction Safety Lab.

@@ -1,0 +1,53 @@
+---
+title: Universe Shielded Wallet
+description: Separate custody mode for private token notes at wallet.bitcoinuniverse.io/?mode=shielded, including its isolated recovery phrase and exact current qualification status.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Purpose:** Explain what **Universe Shielded Wallet** is, how its separate key boundary works, and why shielded payments and balances are **not yet available** for live use.
+
+<Aside type="danger" title="Shielded payments are not available yet">
+As verified on live `https://wallet.bitcoinuniverse.io/?mode=shielded` (release `1b957026`, 2026-11-30), **zero shielded profiles are currently qualified or usable**. You can create or import a separate shielded recovery phrase locally, but **nothing can be sent, received, or held as a usable shielded balance yet**. Do not send mainnet BTC, tokens, or ZEC expecting shielded wallet balances or privacy guarantees today.
+</Aside>
+
+<figure class="bu-figure">
+  <img
+    src="/images/products/shielded-wallet-mode.webp"
+    alt="Universe Shielded Wallet mode at wallet.bitcoinuniverse.io/?mode=shielded displaying the warning that shielded payments are not available yet and separate recovery phrase controls"
+    width="1280"
+    height="800"
+    loading="lazy"
+  />
+  <figcaption>
+    Live Universe Shielded Wallet screen captured from <code>https://wallet.bitcoinuniverse.io/?mode=shielded</code> on 2026-11-30 confirming that shielded payments remain unavailable until a protocol profile passes qualification.
+  </figcaption>
+</figure>
+
+## How the separate recovery boundary works
+
+Universe Shielded Wallet runs as an isolated custody mode (`mode: 'shielded'`) inside the local `uww-vault/1` encrypted browser vault:
+
+- **Separate recovery phrase:** Shielded Wallet never reuses your standard Bitcoin Web Wallet recovery phrase or derivation keys.
+- **Separate vault AAD binding:** The encrypted vault binds `mode: 'shielded'` inside its `AES-256-GCM` authenticated associated data so shielded and transparent vaults cannot be mixed accidentally.
+- **Same local-only custody model:** Keys remain encrypted in your browser Web Worker and are never transmitted to Universe servers.
+
+## Current profile qualification matrix
+
+Rather than showing a fake `0` balance or enabling unverified cryptography, Universe Shielded Wallet explicitly lists each tracked shielded profile and its exact unmet prerequisites:
+
+| Profile | Protocol status | Current state | Exact blocking prerequisites |
+| --- | --- | --- | --- |
+| **`sbrc20`** (SBRC-20, official draft) | Draft specification (`v0.1`) marked not live | **Blocked** | No finalized proving circuit, verifying key, public-input ABI, key/note/nullifier derivation specification, or reference source; not live on any network. |
+| **`bitshield_bsh`** (Bitshield BSH, observed binary) | Observed closed WASM artifact | **Blocked** | Closed WASM binary without licensed matching source code, pinned prover/verifier ABI, or Signet/Testnet activation (activates only on mainnet at height `969,062`), plus non-atomic hosted market settlement. |
+
+## What you should and should not do today
+
+- **Safe today:** Read the unmet prerequisites inside `https://wallet.bitcoinuniverse.io/?mode=shielded`, or use the standard **Bitcoin wallet** tab for live Bitcoin mainnet operations.
+- **Do not do today:** Do not attempt to fund an unqualified shielded profile, do not rely on unverified third-party bridges claiming Universe Shielded compatibility, and do not reuse your standard Bitcoin wallet seed phrase inside Shielded mode.
+
+## Related pages
+
+- [Universe Web Wallet](/products/wallet/web-wallet/) for live Bitcoin mainnet custody in your browser.
+- [Zordinals transparent versus shielded boundaries](/products/zordinals/explorer-and-shielded/) for Zcash transparent metaprotocol rules.
+- [Wallet version and availability matrix](/products/wallet/versions/) for release qualification evidence across all wallet surfaces.

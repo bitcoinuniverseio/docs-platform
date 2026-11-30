@@ -1,49 +1,112 @@
 ---
 title: Bitcoin Universe Docs
-description: Documentation for every Bitcoin Universe product, protocol, API, and indexer, with source provenance and live status behind every claim.
+description: Documentation for Bitcoin Universe products, wallets, Bitmap Universe, Zordinals, protocols, APIs, and live system status.
 template: splash
 head:
-  # Without this the page title renders as the site title twice over, because
-  # Starlight appends the site title to every page title.
   - tag: title
     content: Bitcoin Universe Docs
 hero:
-  title: Bitcoin Universe Docs
-  tagline: Every product, protocol, API, and indexer we run, documented with the source commit and release evidence behind each claim.
+  title: Bitcoin Universe Documentation
+  tagline: Accurate, release-verified guides for every Bitcoin Universe product, wallet surface, 3D world runtime, protocol, and public API.
   actions:
-    - text: Start here
-      link: /start/what-bitcoin-universe-is/
-      icon: right-arrow
-      variant: primary
     - text: Browse products
       link: /products/
-      variant: minimal
+      icon: right-arrow
+      variant: primary
+    - text: Ask Universe
+      link: /ask/
+      variant: secondary
     - text: Protocol Atlas
       link: /protocols/
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import ProductGrid from '../../components/ProductGrid.astro';
 
-<CardGrid>
-  <Card title="Products" icon="rocket">
-    Core, Wallet, Inscribe, StampDEX, Zerdinals and Z-Runes, Forked Felines, and Drops: what each does, what it supports today, and how to use it safely.
-    [Product catalog](/products/)
-  </Card>
-  <Card title="Protocols" icon="document">
-    The protocols we author, implement, and index across Bitcoin, Dogecoin, and Zcash, each with its specification, examples, and indexer semantics.
-    [Protocol Atlas](/protocols/)
-  </Card>
-  <Card title="Developers" icon="setting">
-    APIs, schemas, and source repositories. Contracts come first; the documentation is generated from the same source the services run.
-    [Developer overview](/developers/)
-  </Card>
-  <Card title="Status and trust" icon="approve-check">
-    Availability states, freshness, release evidence, and how every page records the exact source commit it was built from.
-    [How to read our status](/status/)
-  </Card>
-</CardGrid>
+<div class="bu-home-search" role="search" aria-label="Search Bitcoin Universe documentation">
+  <form action="/ask/" method="get" class="bu-home-search__form">
+    <label for="home-docs-search" class="bu-home-search__label">
+      Find a product, wallet guide, protocol rule, or capability
+    </label>
+    <div class="bu-home-search__row">
+      <input
+        id="home-docs-search"
+        name="q"
+        type="search"
+        placeholder="Search Zordinals, Web Wallet, Shielded Wallet, Bitmap Worlds, Studio, Runes..."
+        autocomplete="off"
+      />
+      <button type="submit">Search docs</button>
+    </div>
+  </form>
+</div>
 
-:::caution[Everything here is real]
-These chains are mainnets. Transactions are irreversible, fees are spent even when an action fails, and nobody can undo a mistake for you. Every task guide states its risks before its steps; read them.
+## Choose your path
+
+<div class="bu-grid bu-grid--paths">
+  <article class="bu-card">
+    <p class="bu-card__eyebrow"><span>01</span><span class="bu-badge bu-badge--amber">Explore</span></p>
+    <h3 class="bu-card__title"><a href="/products/core/">Explore on-chain assets</a></h3>
+    <p class="bu-card__desc">Browse Bitcoin and Dogecoin blocks, collections, tokens, and portfolios in Core with self-hosted indexer data.</p>
+    <div class="bu-card__actions"><a href="/products/core/">Core guide</a><a class="bu-card__secondary" href="/start/what-bitcoin-universe-is/">Ecosystem overview</a></div>
+  </article>
+
+  <article class="bu-card">
+    <p class="bu-card__eyebrow"><span>02</span><span class="bu-badge bu-badge--amber">Create</span></p>
+    <h3 class="bu-card__title"><a href="/products/inscribe/">Create artifacts and tokens</a></h3>
+    <p class="bu-card__desc">Inscribe files, text, collections, and tokens on Bitcoin, Dogecoin, or Zcash with fees shown before you sign.</p>
+    <div class="bu-card__actions"><a href="/products/inscribe/">Inscribe docs</a><a class="bu-card__secondary" href="/products/zordinals/">Zordinals on Zcash</a></div>
+  </article>
+
+  <article class="bu-card">
+    <p class="bu-card__eyebrow"><span>03</span><span class="bu-badge bu-badge--amber">Trade</span></p>
+    <h3 class="bu-card__title"><a href="/products/stampdex/">Trade with explicit settlement</a></h3>
+    <p class="bu-card__desc">Compare Core marketplace support against StampDEX for Bitcoin Stamps and SRC-20 before listing or buying.</p>
+    <div class="bu-card__actions"><a href="/products/core/">Core marketplace</a><a class="bu-card__secondary" href="/products/stampdex/">StampDEX</a></div>
+  </article>
+
+  <article class="bu-card">
+    <p class="bu-card__eyebrow"><span>04</span><span class="bu-badge bu-badge--live">Wallets</span></p>
+    <h3 class="bu-card__title"><a href="/products/wallet/">Choose a Universe Wallet</a></h3>
+    <p class="bu-card__desc">Compare extension-free Web Wallet, the Chrome extension, and Shielded Wallet mode with exact version and release evidence.</p>
+    <div class="bu-card__actions"><a href="/products/wallet/">Wallet hub</a><a class="bu-card__secondary" href="/products/wallet/web-wallet/">Web Wallet</a></div>
+  </article>
+
+  <article class="bu-card">
+    <p class="bu-card__eyebrow"><span>05</span><span class="bu-badge bu-badge--live">Worlds</span></p>
+    <h3 class="bu-card__title"><a href="/products/bitmap-universe/">Bitmap Universe and Worlds</a></h3>
+    <p class="bu-card__desc">Explore authentic Bitcoin districts, tour Genesis Observatory, build .bmu worlds in Blender Studio, and inspect Bitmap Scout.</p>
+    <div class="bu-card__actions"><a href="/products/bitmap-universe/">Bitmap Universe</a><a class="bu-card__secondary" href="/products/bitmap-universe/worlds-gallery/">Worlds gallery</a></div>
+  </article>
+
+  <article class="bu-card">
+    <p class="bu-card__eyebrow"><span>06</span><span class="bu-badge bu-badge--info">Developers</span></p>
+    <h3 class="bu-card__title"><a href="/developers/">APIs, contracts and agents</a></h3>
+    <p class="bu-card__desc">Integrate with Wallet provider APIs, OpenAPI contracts, public status endpoints, llms.txt, and the read-only docs MCP.</p>
+    <div class="bu-card__actions"><a href="/developers/">Developer overview</a><a class="bu-card__secondary" href="/developers/interfaces/">Interface directory</a></div>
+  </article>
+
+  <article class="bu-card">
+    <p class="bu-card__eyebrow"><span>07</span><span class="bu-badge bu-badge--info">Protocols</span></p>
+    <h3 class="bu-card__title"><a href="/protocols/">Protocol Atlas</a></h3>
+    <p class="bu-card__desc">Inspect every protocol across Bitcoin, Dogecoin, and Zcash with carrier rules, reorg policies, and exact product support.</p>
+    <div class="bu-card__actions"><a href="/protocols/">Open Atlas</a><a class="bu-card__secondary" href="/chains/">Chains and networks</a></div>
+  </article>
+
+  <article class="bu-card">
+    <p class="bu-card__eyebrow"><span>08</span><span class="bu-badge">Support</span></p>
+    <h3 class="bu-card__title"><a href="/support/">Help, status and community</a></h3>
+    <p class="bu-card__desc">Check live public service health, verify source provenance, or reach official Discord, Telegram, and X channels.</p>
+    <div class="bu-card__actions"><a href="/status/live/">Live status</a><a class="bu-card__secondary" href="/support/">Official support</a></div>
+  </article>
+</div>
+
+## Products across the ecosystem
+
+Every tile below is generated directly from the shared ecosystem registry so product names, live origins, chains, and documentation destinations stay aligned across the portal, search, and machine-readable indexes.
+
+<ProductGrid />
+
+:::caution[Mainnet assets are irreversible]
+Bitcoin, Dogecoin, and Zcash mainnets settle real value. Transactions cannot be reversed, fees are spent even when an action fails, and genuine Bitcoin Universe team members never ask for seed phrases, recovery words, or private keys. Read [Safety in sixty seconds](/start/safety/) before signing anything.
 :::

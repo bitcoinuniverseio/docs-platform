@@ -1,0 +1,36 @@
+---
+title: Wallet version and availability matrix
+description: Evidence-backed comparison of the live Universe Web Wallet, Chrome Web Store 1.0.13 listing, pending 2.0.1 submission, and committed 2.0.0 source capability baseline.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Purpose:** Prevent version confusion by separating every live release, pending store review candidate, and source-tree baseline with exact verification evidence as of **2026-11-30**.
+
+## Live and candidate release matrix
+
+| Surface | Version / Commit | Publication state | Where verified | What this means for users |
+| --- | --- | --- | --- | --- |
+| **Universe Web Wallet (Production)** | Commit `1b9570262cdd` (built `2026-11-30T13:00:59Z`) | **Live** | `https://wallet.bitcoinuniverse.io/release.json` | Extension-free browser wallet live on Bitcoin mainnet (`bitcoin:mainnet`) for `bitcoinuniverse.io`, `www.bitcoinuniverse.io`, and `test.bitcoinuniverse.io`. |
+| **Universe Bitcoin Wallet (Chrome Web Store Live)** | **`1.0.13`** (published `2025-04-15`) | **Live** | Chrome Web Store item `fjalkkkbjffhgdoheannkodafhemfdba` | What users actually receive when installing from the Chrome Web Store today. |
+| **Universe Bitcoin Wallet (Chrome Web Store Candidate)** | **`2.0.1`** (commit `b6bae0a1`) | **Submitted (`PENDING_REVIEW`)** | Chrome Web Store API v2 submission record | Uploaded for Google review with the 2.0 grid icon, light default theme, and refreshed store screenshots. Not publicly live until Google approves publication. |
+| **Wallet Source Capability Baseline** | **`2.0.0`** (`PUBLIC-CAPABILITY-SUMMARY.json`) | **Source baseline (not release-authorized)** | `bitcoinuniverseio/wallet` `docs/PUBLIC-CAPABILITY-SUMMARY.json` | Declares 5 chain scopes in code (Bitcoin, Cosmos, Dogecoin, Fractal Bitcoin, Zcash) and 43 tracked protocols, with **`0 of 43` protocols authorized** in the committed baseline. |
+| **Universe Shielded Wallet** | Mode `shielded` inside Web Wallet `1b9570262cdd` | **Gated / Not usable for payments** | `https://wallet.bitcoinuniverse.io/?mode=shielded` | Isolated recovery phrase setup exists, but `0` shielded profiles (`sbrc20`, `bitshield_bsh`) are qualified for sending or receiving. |
+
+## Why committed source reports 0 of 43 protocols authorized
+
+In Universe Wallet's release-readiness architecture, protocol authorization is **never hard-coded into the main source branch**. Authorization is bound at release time to one exact artifact only after end-to-end verification covering the wallet, API, indexer, confirmation policy, and reconciliation.
+
+- **Intended capability:** Code exists in the repository to render or prepare a protocol flow.
+- **Authorized operation:** External qualification evidence is attached to a specific release build permitting users to execute that operation on mainnet.
+
+If an installed build has zero authorized protocols, Send displays `"This build cannot send"` and the provider refuses signature requests before an approval screen opens. This is a deliberate safety gate, not a broken installation.
+
+## Historical release notes reconciled
+
+- Earlier `docs-wallet` pages referenced a `1.7.5.8` snapshot and an August 2026 publisher-credential blocker. Since then, the wallet source advanced to `2.0.0` / `2.0.1`, keyless Chrome Web Store API v2 submission automation was established, and **`2.0.1`** was submitted to Google for review while **`1.0.13`** remains the live store download until review completes.
+- Historical tagged release `v1.7.5.5` (`d36ed716`, 2026-08-08) and candidate `1.7.5.6` (`BLOCKED`) are superseded by the 2.0 release track.
+
+<Aside type="tip" title="Always verify your own runtime">
+For the Chrome extension, check **Settings -> About**. For Web Wallet, inspect [wallet.bitcoinuniverse.io/release.json](https://wallet.bitcoinuniverse.io/release.json). Never rely on a screenshot or version number from a different track when approving a mainnet transaction.
+</Aside>

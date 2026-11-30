@@ -1,0 +1,43 @@
+---
+title: Explore districts and parcels
+description: Search Bitcoin blocks by height or .bitmap name, inspect authentic Mondrian parcel geometry, use Parcel Explorer and Bitmap Passport, and navigate on desktop or mobile web.
+---
+
+**Purpose:** Explore any Bitcoin mainnet block as a Bitmap district in [Bitmap Universe](https://bitmap.bitcoinuniverse.io/) without installing software or connecting a wallet.
+
+**Prerequisites:** Any modern desktop or mobile web browser (Chrome, Safari, Firefox, Edge). No wallet connection or signature is required to explore.
+
+## Searching by height or `.bitmap` name
+
+1. Open [https://bitmap.bitcoinuniverse.io/](https://bitmap.bitcoinuniverse.io/) or go directly to `/explore`.
+2. Use the search box or quick-jump dialog (`Cmd/Ctrl + K`) to enter a block height such as `840000` or a district name such as `840000.bitmap`.
+3. Press **Go** to open `/bitmap/<height>`.
+
+**Expected result:** The district view loads the real Bitcoin mainnet block metadata and deterministic parcel layout read from first-party Bitcoin Core RPC.
+
+## Authentic Mondrian parcel geometry (`mondrian-v1`)
+
+Every Bitcoin block contains a mined sequence of transactions. Bitmap Universe computes parcel layouts deterministically in **mined transaction order** using `@bmu/bitmap-render` (`mondrian-v1`):
+
+- Each transaction occupies one square parcel whose side length scales logarithmically with transaction output value (`max(1, ceil(log10(sats)) - 5)`).
+- Parcel `#0` is always the block's coinbase transaction.
+- Layouts match established Bitmap Mondrian conventions (`ordpool-parser`, `bitlodo`, `Bitfeed`) so parcel coordinates remain reproducible across tools.
+
+## Key exploration tools
+
+- **Parcel Explorer:** Inspect individual transactions inside a district, jump directly to `#0` (coinbase), step **Prev / Next**, or highlight the **Largest** parcel in the block.
+- **Bitmap Passport:** Inspect structured district metadata (height, block hash, transaction count, parcel dimensions, publication state) and export read-only passport summaries.
+- **Public worlds versus undeveloped districts:** Districts with an active published `.bmu` world offer an interactive 3D world view (`/worlds/:worldId` or `/world/:height`). Districts without a published world render authentic 2D Bitmap and geometric 3D land and are clearly labeled **Undeveloped**.
+- **Saved collections:** Bookmark and organize favorite block heights locally in your browser without creating an account.
+
+## Web-only mobile and touch navigation
+
+Bitmap Universe is intentionally **web-only on mobile** (there is no separate native iOS or Android app).
+
+- Use one-finger drag to orbit or pan, two-finger pinch to zoom, and tap a parcel to open its inspector sheet.
+- Heavy 3D worlds target mobile WebGL budgets (such as Genesis Observatory at 27.8k triangles and 1.16 MiB GLB) so phones can tour public worlds smoothly.
+
+## Known limitations
+
+- **Dense blocks (>4,096 transactions):** Very dense blocks may take slightly longer to compute and render; if a request returns HTTP `202` pending, wait briefly while the server prepares the geometry cache.
+- **Parcel ownership claims:** Current `index-bitmap` support covers **district** ownership (`<height>.bitmap`) only; sub-parcel ownership endpoints intentionally return `403 feature_disabled`.

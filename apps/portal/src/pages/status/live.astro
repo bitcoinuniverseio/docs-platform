@@ -103,10 +103,18 @@ const monitored = products.filter((product) => product.statusEndpoints.length > 
 
   interface HealthPayload {
     ok?: boolean;
-    release?: string;
+    status?: string;
+    environment?: string;
+    artifact?: string;
+    builtAt?: string;
+    release?: string | { commit?: string; builtAt?: string };
+    ownershipGate?: string;
+    capabilities?: Record<string, string>;
     marketplaceProfile?: string;
     readTraffic?: { ready?: boolean };
     mutationTraffic?: { ready?: boolean; reasons?: string[] };
+    tip?: { height?: number; hash?: string };
+    sourceHealthy?: boolean;
     total?: number;
     data?: HealthRow[];
   }
@@ -137,7 +145,27 @@ const monitored = products.filter((product) => product.statusEndpoints.length > 
       if (typeof data.ok === 'boolean') {
         rows.push(['Service healthy', data.ok ? 'yes' : 'no']);
       }
-      if (data.release) rows.push(['Release commit', data.release.slice(0, 12)]);
+      if (data.status) rows.push(['Status', data.status]);
+      if (data.artifact) rows.push(['Artifact', data.artifact]);
+      if (data.environment) rows.push(['Environment', data.environment]);
+      if (typeof data.release === 'string') {
+        rows.push(['Release commit', data.release.slice(0, 12)]);
+      } else if (data.release?.commit) {
+        rows.push(['Release commit', data.release.commit.slice(0, 12)]);
+        if (data.release.builtAt) rows.push(['Built at', data.release.builtAt]);
+      }
+      if (data.builtAt) rows.push(['Built at', data.builtAt]);
+      if (data.ownershipGate) rows.push(['Ownership gate', data.ownershipGate]);
+      if (data.capabilities) {
+        const enabled = Object.entries(data.capabilities)
+          .filter(([, v]) => v === 'enabled')
+          .map(([k]) => k);
+        rows.push(['Enabled capabilities', enabled.length ? enabled.join(', ') : 'none']);
+      }
+      if (typeof data.sourceHealthy === 'boolean') {
+        rows.push(['Chain source healthy', data.sourceHealthy ? 'yes' : 'no']);
+      }
+      if (data.tip?.height) rows.push(['Chain tip height', String(data.tip.height)]);
       if (data.marketplaceProfile) rows.push(['Marketplace profile', data.marketplaceProfile]);
       if (data.readTraffic) rows.push(['Read traffic ready', data.readTraffic.ready ? 'yes' : 'no']);
       if (data.mutationTraffic) {
@@ -183,7 +211,7 @@ const monitored = products.filter((product) => product.statusEndpoints.length > 
           const data = (await response.json()) as HealthPayload;
           const rows = renderHealth(data);
           parts.push(
-            `<h3><code>${esc(url)}</code></h3><div class="scroll-x"><table><tbody>${rows
+            `<h3><code>${esc(url)}</code></h3><div class="bu-table-wrap bu-table-compact" tabindex="0" role="region" aria-label="Live status for ${esc(url)}"><table><tbody>${rows
               .map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`)
               .join('')}</tbody></table></div>`,
           );
@@ -210,20 +238,7 @@ const monitored = products.filter((product) => product.statusEndpoints.length > 
     color: var(--sl-color-gray-2);
   }
   .status-bad {
-    color: var(--sl-color-orange-high, var(--sl-color-white));
-  }
-  #status-root :global(.scroll-x) {
-    overflow-x: auto;
-    margin-bottom: 1.5rem;
-  }
-  #status-root :global(table) {
-    margin: 0;
-    min-width: 24rem;
-  }
-  #status-root :global(th[scope='row']) {
-    text-align: left;
-    white-space: nowrap;
-    padding-right: 1rem;
+    color: var(--bu-amber-text);
   }
   dl dt {
     font-weight: 600;

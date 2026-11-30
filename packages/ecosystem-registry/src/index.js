@@ -109,7 +109,11 @@ export function protocolsByChain(chainId) {
 }
 
 export function getProduct(id) {
-  return products.find((p) => p.id === id) ?? null;
+  return (
+    products.find(
+      (p) => p.id === id || (Array.isArray(p.legacyIds) && p.legacyIds.includes(id)),
+    ) ?? null
+  );
 }
 
 export function getChain(id) {
@@ -170,9 +174,20 @@ export function validateRegistry() {
     }
   }
 
+  const seenProducts = new Set();
   for (const product of products) {
-    if (!chainIds.has(product.chains[0])) {
-      problems.push(`product ${product.id} has unknown chain ${product.chains[0]}`);
+    if (seenProducts.has(product.id)) {
+      problems.push(`duplicate product id: ${product.id}`);
+    }
+    seenProducts.add(product.id);
+    if (!Array.isArray(product.chains) || product.chains.length === 0) {
+      problems.push(`product ${product.id} declares no chains`);
+    } else {
+      for (const chainId of product.chains) {
+        if (!chainIds.has(chainId)) {
+          problems.push(`product ${product.id} has unknown chain ${chainId}`);
+        }
+      }
     }
   }
 

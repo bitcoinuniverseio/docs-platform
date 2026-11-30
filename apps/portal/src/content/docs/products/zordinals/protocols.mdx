@@ -1,0 +1,58 @@
+---
+title: Zordinals, ZRunes, ZRC-20 and Collections
+description: Protocol rules, data carriers, activation heights, verification tiers, and safe usage for Zcash digital artifacts and fungible tokens on zordinals.run.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Purpose:** Understand how Zordinals inscriptions, ZRunes v1, ZRC-20 tokens, and Collections work on Zcash mainnet before inscribing, minting, or trading on [zordinals.run](https://zordinals.run/).
+
+**Prerequisites:** A transparent Zcash (`t1` / `t3`) workflow, verified ZEC balance for ZIP 317 conventional network fees and postage, and familiarity with [Safety in sixty seconds](/start/safety/).
+
+## Zordinals inscriptions (v1 and legacy)
+
+Zordinals store arbitrary content in a transparent Zcash commit-and-reveal P2SH `scriptSig` envelope (`PUSH3 "ord"`, `totalPieces` 1 to 255, ASCII `contentType` 3 to 96 bytes, up to 4 pieces of 240 bytes per transaction, maximum 61,200 bytes across chained reveals, V5/V6 transactions using ZIP 244 sighash and default 546 zat postage).
+
+- **Hardened Universe v1 commitment:** Commits to `C = SHA-256("UZRD1" || contentType || 0x00 || content)` inside the P2SH redeem script so reveal data cannot be substituted.
+- **Legacy compatibility:** Earlier inscriptions without commitment `C` remain indexed and tradable with an explicit legacy badge.
+- **Output-bound ownership (no zatoshi numbering):** Each inscription carries identity `<genesisTxid>i0` attached to transparent `output 0` on completion. On spend, ownership moves to the first transparent non-`OP_RETURN` output. Spending with no valid transparent output marks it `BURNED`.
+
+## ZRunes v1
+
+ZRunes is a native Zcash fungible token protocol carried in zero-value `OP_RETURN (0x6a) OP_14 (0x5e)` outputs (maximum 79-byte payload to fit Zebra's 83-byte relay limit).
+
+- **Activation:** Live on Zcash mainnet from block height **`3,470,000`** (testnet `4,150,000`, regtest `1`).
+- **Foreign carrier separation:** Third-party `OP_13` (`6a5d`) payloads are ignored by ZRunes state and surfaced only as diagnostic observations.
+- **Operations:**
+  - **Etch:** Requires a 6-block matured P2SH commitment (`SHA-256("ZRN1-ETCH" || name_le16)`) to prevent mempool sniping. Supports 4 to 26 letter A-Z bijective base-26 names, spacers, divisibility 0 to 18, premine, and mint terms.
+  - **Mint:** Carried via the `MINT` tag (`24`) within active mint terms.
+  - **Transfer:** Up to 16 LEB128 delta-encoded edicts plus optional `POINTER`, defaulting unallocated balances to the first transparent non-data output.
+  - **Burn:** Explicit burn edicts, malformed ZRunestones, or spending into a shielded pool permanently burn input balances.
+
+## ZRC-20 and its two readings
+
+ZRC-20 tokens are transparent JSON inscriptions carried via Zordinals envelopes (deploy, mint, transfer). Because two historical indexer rulesets exist (`zord` and `zecscriptions`), Zordinals refuses to silently pick one.
+
+- Every ZRC-20 token view and market route (`/market/tokens/:ruleset/:tick`) displays both rulesets explicitly and highlights any divergence in supply or holder balances.
+- Always confirm which ruleset a market order targets before paying or signing.
+
+## Collections and ZRC-721 verification tiers
+
+Zordinals labels every collection with one of four explicit verification tiers so buyers never confuse community groupings with on-chain provenance:
+
+| Tier | How membership is established |
+| --- | --- |
+| **Verified** | On-chain parent-by-spend provenance verified by the indexer |
+| **Verified legacy** | Historical ZRC-721 deploy and mint index membership (tradable under `zrc721`) |
+| **Curated** | RFC 8785 secp256k1 signed manifest backed by at least 80% genesis or owner evidence |
+| **Unverified** | Community grouping without cryptographic parent or signed curator verification |
+
+## Known limitations and troubleshooting
+
+- **Never spend asset UTXOs with an ordinary Zcash wallet:** Standard Zcash wallets do not recognize Zordinals postage outputs or ZRunes balances and can accidentally combine them into fees or shield them permanently.
+- **Unconfirmed reveals:** Wait for block confirmations before attempting a market listing or downstream transfer.
+- **Full specification and API:** See the complete normative specifications at [zordinals.run/docs-zerdinals-and-zrunes/](https://zordinals.run/docs-zerdinals-and-zrunes/) and the [Zordinals](/protocols/zerdinals/) and [ZRunes](/protocols/zrunes/) dossiers in the Protocol Atlas.
+
+<Aside type="note" title="Read-only verification before write actions">
+Use ZordiScan to inspect the exact UTXO, transaction ID, and ruleset reading before paying any creation or market invoice on `zordinals.run`.
+</Aside>

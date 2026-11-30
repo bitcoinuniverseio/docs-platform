@@ -106,7 +106,12 @@ function blobUrl(entry: BlobEntry) {
             automatically.
           </p>
         ) : (
-          <div class="scroll-x">
+          <div
+            class="bu-table-wrap bu-table-wide"
+            tabindex="0"
+            role="region"
+            aria-label={`${section.label} interface contracts`}
+          >
             <table>
               <thead>
                 <tr>
@@ -147,7 +152,12 @@ function blobUrl(entry: BlobEntry) {
     <a href={withBase('/protocols/')}>Protocol Atlas</a> summarises and compares them but never
     replaces them.
   </p>
-  <div class="scroll-x">
+  <div
+    class="bu-table-wrap bu-table-wide"
+    tabindex="0"
+    role="region"
+    aria-label="Protocol specifications table"
+  >
     <table>
       <thead>
         <tr>
@@ -234,14 +244,6 @@ function blobUrl(entry: BlobEntry) {
   .lede {
     font-size: var(--sl-text-lg);
     color: var(--sl-color-white);
-  }
-  .scroll-x {
-    overflow-x: auto;
-    margin-bottom: 2rem;
-  }
-  .scroll-x table {
-    margin: 0;
-    min-width: 40rem;
   }
   dl dt {
     font-weight: 600;

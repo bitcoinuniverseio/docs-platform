@@ -100,13 +100,18 @@ const originLine = (() => {
   <h2 id="where-the-specification-lives">Where the specification lives</h2>
   <p>
     {
-      protocol.documentationSite ? (
+      protocol.documentationSite && protocol.repository ? (
         <>
           The specification and reference documentation for {protocol.name} live in{' '}
           <a href={`https://github.com/${protocol.repository}`}>{protocol.repository}</a> and are
           published at <a href={protocol.documentationSite}>{protocol.documentationSite}</a>. That
           site is the authority. This page exists so you can find it and compare it with the rest of
           the estate.
+        </>
+      ) : protocol.documentationSite ? (
+        <>
+          {protocol.specificationHome}. Related Bitcoin Universe product documentation is published
+          at <a href={protocol.documentationSite}>{protocol.documentationSite}</a>.
         </>
       ) : (
         <>
