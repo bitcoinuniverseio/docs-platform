@@ -422,14 +422,14 @@
         "creator": "The Bitmap community",
         "year": 2023
       },
-      "purpose": "Claims of Bitcoin blocks as addressable districts, established by the first valid inscription for a block number.",
+      "purpose": "Claims of Bitcoin blocks as addressable districts, established by the first valid inscription for a block number. Distinct from the Bitmap Universe product that explores districts and hosts 3D Worlds.",
       "operations": [
         "mint",
         "transfer"
       ],
       "repository": null,
-      "documentationSite": null,
-      "specificationHome": "Maintained upstream by the Bitmap community",
+      "documentationSite": "https://docs.bitcoinuniverse.io/products/bitmap-universe/",
+      "specificationHome": "Maintained upstream by the Bitmap community; Bitmap Universe product documentation lives on this portal",
       "universeImplementation": "bitcoinuniverseio/index-bitmap"
     },
     {
@@ -823,46 +823,46 @@
     {
       "id": "zerdinals",
       "capabilityId": "zerdinals",
-      "name": "Zerdinals",
+      "name": "Zordinals",
       "chain": "zcash",
-      "carrier": "Zcash transaction data",
+      "carrier": "Transparent Zcash P2SH scriptSig inscription envelope",
       "family": "inscription",
       "origin": {
         "kind": "universe-original",
         "creator": "Bitcoin Universe",
         "year": 2025,
-        "note": "Digital artifacts native to Zcash, with transparent and shielded considerations."
+        "note": "Digital artifacts native to Zcash, with output-bound ownership and explicit transparent-versus-shielded rules."
       },
-      "purpose": "Digital artifacts recorded on Zcash, with explicit handling of the difference between transparent and shielded activity.",
+      "purpose": "Digital artifacts recorded on Zcash (formerly titled Zerdinals), with output-bound ownership and explicit handling of the difference between transparent and shielded activity.",
       "operations": [
         "inscribe",
         "transfer"
       ],
       "repository": "bitcoinuniverseio/docs-zerdinals-and-zrunes",
-      "documentationSite": "https://bitcoinuniverseio.github.io/docs-zerdinals-and-zrunes/",
+      "documentationSite": "https://zordinals.run/docs-zerdinals-and-zrunes/",
       "specificationHome": "bitcoinuniverseio/docs-zerdinals-and-zrunes",
       "universeImplementation": "bitcoinuniverseio/index-zcash-metaprotocols"
     },
     {
       "id": "zrunes",
       "capabilityId": "zrunes",
-      "name": "Z-Runes",
+      "name": "ZRunes",
       "chain": "zcash",
-      "carrier": "Zcash transaction data",
+      "carrier": "Transparent Zcash OP_RETURN OP_14 runestone data",
       "family": "fungible",
       "origin": {
         "kind": "universe-original",
         "creator": "Bitcoin Universe",
         "year": 2025
       },
-      "purpose": "Fungible tokens native to Zcash, including the ZRC-20 token standard.",
+      "purpose": "Fungible tokens native to Zcash carried via OP_RETURN OP_14 (activated at mainnet height 3,470,000), distinct from inscription-based ZRC-20 tokens.",
       "operations": [
         "etch",
         "mint",
         "transfer"
       ],
       "repository": "bitcoinuniverseio/docs-zerdinals-and-zrunes",
-      "documentationSite": "https://bitcoinuniverseio.github.io/docs-zerdinals-and-zrunes/",
+      "documentationSite": "https://zordinals.run/docs-zerdinals-and-zrunes/",
       "specificationHome": "bitcoinuniverseio/docs-zerdinals-and-zrunes",
       "universeImplementation": "bitcoinuniverseio/index-zcash-metaprotocols"
     },

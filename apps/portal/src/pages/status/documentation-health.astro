@@ -55,7 +55,12 @@ function governanceSummary(record: HealthRecord) {
     notIngestable.length > 0 && (
       <>
         <h2 id="not-yet-ingestable">Missing or invalid manifest ({notIngestable.length})</h2>
-        <div class="scroll-x">
+        <div
+          class="bu-table-wrap bu-table-wide"
+          tabindex="0"
+          role="region"
+          aria-label="Repositories missing or with invalid manifest"
+        >
           <table>
             <thead>
               <tr>
@@ -88,7 +93,12 @@ function governanceSummary(record: HealthRecord) {
   }
 
   <h2 id="ingestable">Valid manifest ({ingestable.length})</h2>
-  <div class="scroll-x">
+  <div
+    class="bu-table-wrap bu-table-wide"
+    tabindex="0"
+    role="region"
+    aria-label="Repositories with valid documentation manifests"
+  >
     <table>
       <thead>
         <tr>
@@ -158,14 +168,6 @@ function governanceSummary(record: HealthRecord) {
   .lede {
     font-size: var(--sl-text-lg);
     color: var(--sl-color-white);
-  }
-  .scroll-x {
-    overflow-x: auto;
-    margin-bottom: 2rem;
-  }
-  .scroll-x table {
-    margin: 0;
-    min-width: 38rem;
   }
   .provenance {
     font-size: var(--sl-text-sm);

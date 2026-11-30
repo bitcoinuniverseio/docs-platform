@@ -91,12 +91,18 @@ export const tools = {
         .map(({ p }) => ({ kind: 'protocol', ...protocolSummary(p) }));
 
       const productHits = products
-        .filter((p) => `${p.id} ${p.name} ${p.tagline} ${p.role}`.toLowerCase().includes(q))
+        .filter((p) =>
+          [p.id, p.name, p.tagline, p.role, ...(p.aliases ?? []), ...(p.legacyIds ?? [])]
+            .join(' ')
+            .toLowerCase()
+            .includes(q),
+        )
         .map((p) => ({
           kind: 'product',
           id: p.id,
           name: p.name,
           tagline: p.tagline,
+          liveUrl: p.liveUrl,
           documentationSite: p.documentationSite,
           portalUrl: `${SITE}/products/${p.id}/`,
         }));

@@ -73,6 +73,23 @@ check('every product points at a documentation repository', () => {
   }
 });
 
+check('required ecosystem products are present with no retired active domains', () => {
+  const ids = new Set(products.map((p) => p.id));
+  for (const required of ['core', 'wallet', 'bitmap-universe', 'inscribe', 'stampdex', 'zordinals', 'forked-felines', 'drops']) {
+    assert.ok(ids.has(required), `missing required product ${required}`);
+  }
+  for (const product of products) {
+    const urls = [product.liveUrl, product.documentationSite, ...(product.statusEndpoints ?? [])].filter(Boolean);
+    for (const url of urls) {
+      assert.ok(!url.includes('zrunes.io'), `retired zrunes.io domain still active in ${product.id}: ${url}`);
+      assert.ok(!url.includes('forked-felines.art'), `NXDOMAIN forked-felines.art still active in ${product.id}: ${url}`);
+    }
+  }
+  const zord = products.find((p) => p.id === 'zordinals');
+  assert.equal(zord.liveUrl, 'https://zordinals.run/');
+  assert.equal(zord.documentationSite, 'https://zordinals.run/docs-zerdinals-and-zrunes/');
+});
+
 check('read-only protocols never claim a trade action', () => {
   const tradeActions = new Set(['list', 'buy', 'unlist', 'update-listing', 'make-offer', 'accept-offer', 'sell']);
   for (const p of protocols) {

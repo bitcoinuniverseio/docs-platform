@@ -1,0 +1,85 @@
+---
+title: Universe Web Wallet
+description: Extension-free browser wallet at wallet.bitcoinuniverse.io with local AES-256-GCM encryption, exact-origin broker, mobile Safari support, and hot-wallet safety rules.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Purpose:** Set up, back up, connect, and safely operate **Universe Web Wallet** at **[https://wallet.bitcoinuniverse.io/](https://wallet.bitcoinuniverse.io/)** without installing a browser extension.
+
+**Verified live release:** `1b9570262cddcc9bf0e507f72caafe2d27ae4a39` (built `2026-11-30T13:00:59Z`, verifiable live at [wallet.bitcoinuniverse.io/release.json](https://wallet.bitcoinuniverse.io/release.json)).
+
+<figure class="bu-figure">
+  <img
+    src="/images/products/web-wallet-home.webp"
+    alt="Universe Web Wallet welcome screen at wallet.bitcoinuniverse.io showing Bitcoin wallet and Shielded mode switcher and options to create a new wallet, import a recovery phrase, or restore a backup file"
+    width="1280"
+    height="800"
+    loading="lazy"
+  />
+  <figcaption>
+    Live Universe Web Wallet onboarding screen captured from <code>https://wallet.bitcoinuniverse.io/</code> (release <code>1b957026</code>, verified 2026-11-30).
+  </figcaption>
+</figure>
+
+## Prerequisites and security boundary
+
+- **No extension required:** Runs entirely in a modern desktop or mobile browser (Chrome, Safari, Firefox, Edge, Brave).
+- **Isolated origin:** All cryptographic key operations run inside a browser Web Worker on `https://wallet.bitcoinuniverse.io` (`X-Frame-Options: DENY` on the root app).
+- **Local encrypted vault (`uww-vault/1`):** Keys are encrypted with `AES-256-GCM` (random 96-bit nonce, 128-bit tag) derived via `PBKDF2-HMAC-SHA256` (`600,000` default iterations, 32-byte random salt) bound with authenticated associated data (`mode`, `network`, `walletId`). The wallet auto-locks after 15 minutes of inactivity.
+
+<Aside type="caution" title="Hot-wallet and browser storage eviction risks">
+Browser site storage (IndexedDB) can be cleared by browser privacy cleanups, private/incognito sessions, operating-system storage pressure (especially on iOS Safari), or clearing site data. **Always record your 12- or 24-word recovery phrase offline AND save an encrypted `.json` backup file before funding the wallet.** Treat a browser web wallet as a hot wallet for active spending amounts, not long-term cold storage.
+</Aside>
+
+## Step-by-step: create, import, or restore
+
+1. Open **[https://wallet.bitcoinuniverse.io/](https://wallet.bitcoinuniverse.io/)** directly or click **Connect Wallet** inside [bitcoinuniverse.io](https://bitcoinuniverse.io/).
+2. Confirm the browser address bar reads exactly `https://wallet.bitcoinuniverse.io` and that **Bitcoin wallet** (not **Shielded**) is selected.
+3. Choose one onboarding path:
+   - **Create a new wallet:** Generates a fresh BIP-39 recovery phrase locally in the Web Worker. Write the words offline in exact order and confirm the backup check.
+   - **Import a recovery phrase:** Enter an existing 12- or 24-word phrase offline-verified as yours.
+   - **Restore a backup file:** Load an encrypted `.json` vault backup exported from Universe Web Wallet and enter its vault password.
+4. Set a strong unique vault password to encrypt the browser vault.
+
+**Expected result:** Your Bitcoin mainnet payment and Taproot receive addresses derive locally in the browser and the vault unlocks for the current session.
+
+## Connecting to Core and supported origins
+
+Universe Web Wallet uses an exact-origin, opener-bound `MessageChannel` broker (`uww-broker/1`) via `/bridge.html`. Authorized production origins in `release.json` are:
+
+- `https://bitcoinuniverse.io`
+- `https://www.bitcoinuniverse.io`
+- `https://test.bitcoinuniverse.io`
+
+### How Connect Wallet works
+
+1. Click **Connect Wallet** on `bitcoinuniverse.io` and choose **Universe Web Wallet**.
+2. Review the exact origin requesting access and approve sharing your active address.
+3. On desktop browsers, approvals open in a dedicated wallet window. On mobile Safari and mobile browsers, flows use same-tab continuation.
+4. If a mobile browser switches tabs or drops a pending return message, `recoverRequest` (`recoverRequest:uww-broker-request/1`) checks local IndexedDB metadata so the wallet returns the saved result without double-signing or re-broadcasting.
+
+**Important:** Approving a connection shares your address only. It never grants signing or spending permission. Every PSBT or message signature opens its own dedicated review prompt.
+
+## Supported networks and qualified operations
+
+| Area | Current Web Wallet behavior (`wallet.bitcoinuniverse.io`) |
+| --- | --- |
+| **Network** | **Bitcoin mainnet** (`bitcoin:mainnet`, reading `https://api.bitcoinuniverse.io`). |
+| **Address & receive** | Derives native Bitcoin payment and Taproot receive addresses with QR display. |
+| **Balance & history** | Reads confirmed/unconfirmed UTXOs and transaction history from first-party Universe APIs. |
+| **Read-only assets panel** | Queries bounded first-page Taproot asset families after history settles. Any family whose indexer cannot answer is labeled **Temporarily unavailable** (with a 60-second circuit breaker), never shown as zero. |
+| **Approvals & PSBT signing** | Shows exact origin, outputs leaving and returning, fee details, and explicit Reject / Approve actions before signing. |
+| **Unsupported chains in Web Wallet** | Bitcoin Signet/Testnet4/Regtest, Dogecoin, Fractal Bitcoin, and Zcash (transparent or shielded) are not supported in the Web Wallet runtime. |
+
+## Lock, disconnect, and backup hygiene
+
+- **Lock immediately** whenever stepping away from a shared computer; automatic lock triggers after 15 minutes idle.
+- **Disconnect** any connected session from inside the wallet settings when you finish using an app.
+- **Never use Private / Incognito browsing** to hold a newly created wallet without first recording your seed phrase offline; closing the private window wipes local IndexedDB immediately.
+
+## Troubleshooting
+
+- **Popup blocked on desktop:** Allow popups for `https://bitcoinuniverse.io` or open `https://wallet.bitcoinuniverse.io/` in a tab first, unlock it, and retry **Connect Wallet**.
+- **Asset family shows "Temporarily unavailable":** The backing protocol indexer did not respond within the timeout window. Your on-chain assets have not disappeared; verify on [Live status](/status/live/) or wait for the 60-second retry window.
+- **Wallet disappeared after browser cleanup:** Click **Import a recovery phrase** or **Restore a backup file** at `https://wallet.bitcoinuniverse.io/` to rebuild the vault locally.

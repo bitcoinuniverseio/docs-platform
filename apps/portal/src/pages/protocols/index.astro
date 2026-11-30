@@ -53,7 +53,12 @@ function supportCell(protocol: Protocol) {
       <>
         <h2 id={chain.id}>{chain.name}</h2>
         <p class="chain-note">{chain.note}</p>
-        <div class="scroll-x">
+        <div
+          class="bu-table-wrap bu-table-compact"
+          tabindex="0"
+          role="region"
+          aria-label={`${chain.name} protocols table`}
+        >
           <table>
             <thead>
               <tr>
@@ -121,15 +126,6 @@ function supportCell(protocol: Protocol) {
   }
   .chain-note {
     color: var(--sl-color-gray-2);
-  }
-  /* Wide tables scroll inside their own box so the page never scrolls sideways. */
-  .scroll-x {
-    overflow-x: auto;
-    margin-bottom: 2rem;
-  }
-  .scroll-x table {
-    margin: 0;
-    min-width: 40rem;
   }
   .provenance {
     font-size: var(--sl-text-sm);

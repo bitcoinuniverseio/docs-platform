@@ -1,0 +1,76 @@
+---
+title: Zordinals
+description: Zcash digital artifacts, ZRunes, dual-reading ZRC-20, Collections, ZKMap, and ZordiScan live at zordinals.run, with explicit transparent-versus-shielded boundaries.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Zordinals** (live at [zordinals.run](https://zordinals.run/)) is the Bitcoin Universe application and protocol family for digital artifacts and fungible tokens native to Zcash. It brings together Zordinals inscriptions, ZRunes v1, dual-reading ZRC-20 tokens, verified Collections, ZKMap block-height claims, Zcash Names, and the ZordiScan explorer.
+
+<div class="product-cta-row">
+  <a class="sl-link-button primary" href="https://zordinals.run/" target="_blank" rel="noopener noreferrer">Open zordinals.run</a>
+  <a class="sl-link-button secondary" href="https://zordinals.run/docs-zerdinals-and-zrunes/" target="_blank" rel="noopener noreferrer">Full Zordinals documentation</a>
+  <a class="sl-link-button minimal" href="/products/zordinals/protocols/">Protocol reference</a>
+</div>
+
+<dl class="bu-facts">
+  <div>
+    <dt>Live application</dt>
+    <dd><a href="https://zordinals.run/" target="_blank" rel="noopener noreferrer">zordinals.run</a></dd>
+  </div>
+  <div>
+    <dt>Owning documentation</dt>
+    <dd><a href="https://zordinals.run/docs-zerdinals-and-zrunes/" target="_blank" rel="noopener noreferrer">zordinals.run/docs-zerdinals-and-zrunes/</a></dd>
+  </div>
+  <div>
+    <dt>Primary chain</dt>
+    <dd>Zcash (ZEC mainnet), with companion Bitcoin read references</dd>
+  </div>
+  <div>
+    <dt>Source verification</dt>
+    <dd>Self-hosted Zebra nodes and <code>index-zcash-metaprotocols</code></dd>
+  </div>
+</dl>
+
+<figure class="bu-figure">
+  <img
+    src="/images/products/zordinals-home.webp"
+    alt="Zordinals web application at zordinals.run displaying Latest Zordinals, search bar, and navigation for Explore, Mint, Market, Scan, and Launchpad on Zcash mainnet"
+    width="1280"
+    height="800"
+    loading="lazy"
+  />
+  <figcaption>
+    Live Zordinals home screen captured from <code>https://zordinals.run/</code> on 2026-11-30 showing Zcash mainnet tip indexing and latest Zordinals inscriptions.
+  </figcaption>
+</figure>
+
+## Brand and domain migration
+
+The application previously documented as **Zerdinals and Z-Runes** now operates under the product name **Zordinals** at **[https://zordinals.run/](https://zordinals.run/)**. Its dedicated product documentation lives at **[https://zordinals.run/docs-zerdinals-and-zrunes/](https://zordinals.run/docs-zerdinals-and-zrunes/)**.
+
+- The portal path `/products/zerdinals-and-zrunes/` permanently redirects to `/products/zordinals/`.
+- Historical mentions of the retired domain `zrunes.io` (retired before November 2026) are kept solely as dated historical context and must not be used for wallets, bookmarks, or API calls.
+- Stable Git repository names (`docs-zerdinals-and-zrunes`), protocol registry IDs (`zerdinals`, `zrunes`), and on-chain inscription envelope identifiers remain unchanged so existing indexers, links, and verification records stay intact.
+
+<Aside type="caution" title="Transparent state versus shielded pools">
+Public protocol state for Zordinals, ZRunes, ZRC-20, Collections, and ZKMap exists only on **transparent** Zcash outputs. Sending an asset-bearing output into a shielded pool (Sapling, Orchard, or Ironwood) permanently terminates metaprotocol tracking (`SHIELDED_UNTRACKABLE` for Zordinals, burned balance for ZRunes). Unshielding later does not restore ownership tracking.
+</Aside>
+
+## What Zordinals covers
+
+| Surface | Purpose | Current state |
+| --- | --- | --- |
+| **Zordinals inscriptions** | Transparent output-bound digital artifacts (`<genesisTxid>i0`) with hardened `UZRD1` content commitment and legacy compatibility | Live on Zcash mainnet |
+| **ZRunes v1** | Native Zcash fungible tokens carried in `OP_RETURN OP_14`, active from mainnet height `3,470,000` | Live on Zcash mainnet |
+| **ZRC-20 tokens** | Transparent JSON inscription tokens displaying both `zord` and `zecscriptions` indexer readings side by side | Live on Zcash mainnet |
+| **Collections and ZRC-721** | Four explicit verification tiers: Verified, Verified legacy, Curated, and Unverified | Live on Zcash mainnet |
+| **ZordiScan (Scan)** | Universal Zcash explorer for blocks, transactions, addresses, inscriptions, ZRunes, and mempool state | Live at `/scan` |
+| **ZKMap** | Block-height land claims (`<height>.zkmap`) inscribed as Zordinals with first-confirmed winner rules | Live on Zcash mainnet |
+| **ZSA Studio and Shielded labs** | Experimental ZIP 226/227 and shielded protocol research views | Experimental; execution refused on mainnet |
+
+## Next guides in this section
+
+- Read [Zordinals, ZRunes, ZRC-20 and Collections](/products/zordinals/protocols/) for envelope formats, activation heights, dual-reading rules, and creation prerequisites.
+- Read [ZordiScan, ZKMap and shielded boundaries](/products/zordinals/explorer-and-shielded/) for explorer verification, ZKMap claims, and explicit transparent-versus-shielded rules.
+- For full step-by-step creation, market, and API guides, open the owning documentation at [zordinals.run/docs-zerdinals-and-zrunes/](https://zordinals.run/docs-zerdinals-and-zrunes/).

@@ -1,0 +1,92 @@
+---
+title: Bitmap Universe
+description: Explore authentic Bitcoin districts, 3D land, Bitmap Worlds, local Blender Studio authoring, and Bitmap Scout at bitmap.bitcoinuniverse.io.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Bitmap Universe** (live at [bitmap.bitcoinuniverse.io](https://bitmap.bitcoinuniverse.io/)) is the local-first Bitcoin district explorer and 3D world runtime. Anyone can browse authentic Bitcoin block geometry, inspect parcels, and tour the flagship Genesis Observatory demo world directly in a desktop or mobile web browser without signing a transaction or connecting a wallet.
+
+<div class="product-cta-row">
+  <a class="sl-link-button primary" href="https://bitmap.bitcoinuniverse.io/" target="_blank" rel="noopener noreferrer">Open Bitmap Universe</a>
+  <a class="sl-link-button secondary" href="https://bitmap.bitcoinuniverse.io/demo/genesis-observatory" target="_blank" rel="noopener noreferrer">Tour Genesis Observatory</a>
+  <a class="sl-link-button minimal" href="/products/bitmap-universe/studio/">Bitmap Studio</a>
+</div>
+
+<dl class="bu-facts">
+  <div>
+    <dt>Live web app</dt>
+    <dd><a href="https://bitmap.bitcoinuniverse.io/" target="_blank" rel="noopener noreferrer">bitmap.bitcoinuniverse.io</a> (release <code>5fa9a7ab</code>, schema <code>25</code>)</dd>
+  </div>
+  <div>
+    <dt>Architecture</dt>
+    <dd>Local-first and owner-powered (web-only mobile, desktop Studio for authoring)</dd>
+  </div>
+  <div>
+    <dt>Public readiness</dt>
+    <dd><a href="https://bitmap.bitcoinuniverse.io/bitmap-universe/v1/ready" target="_blank" rel="noopener noreferrer">/bitmap-universe/v1/ready</a> (exploration enabled; <code>ownershipGate: not_met</code>)</dd>
+  </div>
+  <div>
+    <dt>Protocol vs product</dt>
+    <dd><a href="/protocols/bitmap/">Bitmap protocol dossier</a> (Bitcoin inscriptions) vs Bitmap Universe (this product)</dd>
+  </div>
+</dl>
+
+<figure class="bu-figure">
+  <img
+    src="/images/products/bitmap-universe-home.webp"
+    alt="Bitmap Universe homepage at bitmap.bitcoinuniverse.io showing Bitcoin Land Atlas, Blender World Engine, search input for block height bitmaps, and read-only Connect Wallet notice"
+    width="1280"
+    height="800"
+    loading="lazy"
+  />
+  <figcaption>
+    Live Bitmap Universe landing page captured from <code>https://bitmap.bitcoinuniverse.io/</code> on 2026-11-30 showing block-height lookup, signatureless wallet connect notice, and Studio and Bitmap Scout links.
+  </figcaption>
+</figure>
+
+## Bitmap protocol versus Bitmap Universe product
+
+Keep these two concepts distinct:
+
+- **Bitmap (the protocol):** An open Bitcoin Ordinals convention where the first valid inscription containing `<height>.bitmap` claims the Bitcoin block at that height as an addressable district. See the [Bitmap protocol dossier](/protocols/bitmap/).
+- **Bitmap Universe (the product):** The web explorer, 3D world runtime, local Blender Studio desktop workspace, and Bitmap Scout Chrome companion operated at [bitmap.bitcoinuniverse.io](https://bitmap.bitcoinuniverse.io/).
+
+## Three views of every Bitcoin district
+
+| View | What it shows | How it is created |
+| --- | --- | --- |
+| **Bitmap (2D)** | Authentic Mondrian parcel geometry (`mondrian-v1`) computed deterministically from the block's real transactions in mined order | Derived directly from Bitcoin mainnet block data |
+| **3D land** | The same authentic parcel layout extruded into geometric 3D land without synthetic cities | Derived directly from Bitcoin mainnet block data |
+| **Worlds** | Interactive 3D worlds built as `.bmu` runtime packages (GLB/glTF + preview media) | Authored locally by district owners in Blender / Studio, or published as labeled CC0 demo worlds |
+
+Browsing a block, mining a block, or connecting a wallet **never automatically generates a world**. Unauthored districts are labeled **Undeveloped**.
+
+## Current live production availability (verified 2026-11-30)
+
+Live readiness at `https://bitmap.bitcoinuniverse.io/bitmap-universe/v1/ready` (commit `5fa9a7abcd85`, built `2026-11-30T11:17:25Z`) reports:
+
+| Capability | Production state | Meaning |
+| --- | --- | --- |
+| **Public exploration & Bitcoin Core RPC** | **Enabled** | Browse any mainnet block height, authentic parcel layouts, and the live Genesis Observatory flagship demo. |
+| **Owner pairing, district claims & official publication** | **Disabled (`ownershipGate: not_met`)** | Gated until paired `index-bitmap` and `index-ordinals` mainnet indexers meet production readiness criteria. |
+| **Bitmap Universe Studio installers (`v0.1.0`)** | **Source build only** | Signed public Linux, macOS, and Windows desktop downloads are not published yet; build locally from source in the meantime. |
+| **Bitmap Scout Chrome extension (`v0.2.2`)** | **Verified locally (`package_ready_not_submitted`)** | Manifest V3 package verified in Chromium; not yet published on the Chrome Web Store. |
+| **Server-side AI world generation / simulation** | **Disabled (`410 gone_local_first`)** | Authoring, Blender compilation, AI client runs, and Life/Evolution simulation run locally on the owner's machine. |
+
+<Aside type="note" title="Local-first, owner-powered model">
+Editing, Blender rendering, AI inference (using your own Codex, Claude, or Gemini client subscription), and simulation all run locally on your machine. The Bitmap Universe server validates, verifies ownership, stores eligible `.bmu` packages, and serves public runtimes without server-generated worlds or platform-funded inference.
+</Aside>
+
+## Documentation chapters
+
+1. [Explore districts and parcels](/products/bitmap-universe/explore/)
+2. [Worlds gallery and Genesis Observatory](/products/bitmap-universe/worlds-gallery/)
+3. [Wallet and ownership proofs](/products/bitmap-universe/wallet-and-ownership/)
+4. [Bitmap Universe Studio](/products/bitmap-universe/studio/)
+5. [Creating and validating .bmu worlds](/products/bitmap-universe/creating-worlds/)
+6. [Publication, revisions and ownership transfers](/products/bitmap-universe/publication-and-transfers/)
+7. [Local Life and Evolution](/products/bitmap-universe/life-and-evolution/)
+8. [Bitmap Scout for Chrome](/products/bitmap-universe/scout/)
+9. [Developer and agent reference](/products/bitmap-universe/developers/)
+10. [Troubleshooting](/products/bitmap-universe/troubleshooting/)

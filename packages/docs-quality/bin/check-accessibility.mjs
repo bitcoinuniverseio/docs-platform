@@ -124,7 +124,10 @@ async function openPage(page, url) {
   }
 }
 
-const browser = await chromium.launch();
+const launchOptions = process.env.PLAYWRIGHT_CHANNEL
+  ? { channel: process.env.PLAYWRIGHT_CHANNEL }
+  : {};
+const browser = await chromium.launch(launchOptions);
 const failures = [];
 let renders = 0;
 
@@ -166,6 +169,30 @@ for (const colorScheme of SCHEMES) {
       // One pixel of slack for subpixel rounding, and no more.
       if (overflow > 1) {
         failures.push(`${colorScheme} ${width} ${route}: scrolls sideways by ${overflow}px`);
+      }
+
+      // Systemic table padding regression guard: verify computed padding on
+      // every visible th and td so text never touches a table border again.
+      const minX = width >= 768 ? 11.5 : 8;
+      const minY = width >= 768 ? 7.5 : 6;
+      const badCells = await page.evaluate(({ minX, minY }) => {
+        const issues = [];
+        for (const cell of document.querySelectorAll('table th, table td')) {
+          const rect = cell.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) continue;
+          const cs = getComputedStyle(cell);
+          const l = parseFloat(cs.paddingLeft);
+          const r = parseFloat(cs.paddingRight);
+          const t = parseFloat(cs.paddingTop);
+          const b = parseFloat(cs.paddingBottom);
+          if (l < minX || r < minX || t < minY || b < minY) {
+            issues.push(`padding=${t.toFixed(1)}/${r.toFixed(1)}/${b.toFixed(1)}/${l.toFixed(1)} on "${(cell.textContent ?? '').trim().slice(0, 30)}"`);
+          }
+        }
+        return issues.slice(0, 5);
+      }, { minX, minY });
+      if (badCells.length > 0) {
+        failures.push(`${colorScheme} ${width} ${route}: insufficient table cell padding (${badCells.join('; ')})`);
       }
     }
     await context.close();

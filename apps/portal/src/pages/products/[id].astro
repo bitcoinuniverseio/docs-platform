@@ -1,7 +1,9 @@
 ---
-// One page per product. The protocol support list is derived from the same
-// capability snapshot the Atlas uses, so a product page can never claim support
-// the Atlas denies.
+// Generated product landing pages for products whose primary long-form docs
+// live in dedicated sibling documentation repositories (Core, Inscribe,
+// StampDEX, Forked Felines, Drops). Products with multi-chapter first-party
+// trees on this portal (Wallet, Bitmap Universe, Zordinals) are served directly
+// from src/content/docs/products/<id>/.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { Aside } from '@astrojs/starlight/components';
 import {
@@ -13,16 +15,98 @@ import {
 import { withBase } from '../../lib/paths';
 
 export function getStaticPaths() {
-  return products.map((product) => ({
-    params: { id: product.id },
-    props: { product },
-  }));
+  const portalHubIds = new Set(['wallet', 'bitmap-universe', 'zordinals']);
+  return products
+    .filter((product) => !portalHubIds.has(product.id))
+    .map((product) => ({
+      params: { id: product.id },
+      props: { product },
+    }));
 }
 
 const { product } = Astro.props;
 const supported = protocolsForProduct(product.id);
 const chainNames = product.chains.map((c) => getChain(c)?.name ?? c);
 const shortCommit = provenance.sourceCommit.slice(0, 12);
+
+const PRODUCT_GUIDANCE: Record<
+  string,
+  {
+    prerequisites: string[];
+    highlights: string[];
+    limitations: string[];
+  }
+> = {
+  core: {
+    prerequisites: [
+      'A modern desktop or mobile browser. No wallet is required to explore blocks, collections, tokens, or market data.',
+      'To connect a wallet for portfolio actions or trading, use Universe Web Wallet at wallet.bitcoinuniverse.io or the Universe Bitcoin Wallet Chrome extension.',
+    ],
+    highlights: [
+      'Self-hosted blockchain indexing across supported Bitcoin and Dogecoin metaprotocols.',
+      'Unified explorer, portfolio, activity views, and marketplace with explicit protocol support boundaries.',
+      'Official verified ecosystem links directory at bitcoinuniverse.io/links/.',
+    ],
+    limitations: [
+      'Implemented protocol support in the Atlas is distinct from live production enablement. Check live status and marketplaceProfile before assuming a trade action is switched on.',
+      'Read-only protocols such as Runes intentionally expose no trade execution path in Core.',
+    ],
+  },
+  inscribe: {
+    prerequisites: [
+      'A connected Bitcoin or Dogecoin wallet funded with spendable balance separate from protected digital artifacts.',
+      'Review fee estimates, postage outputs, and confirmation expectations before committing.',
+    ],
+    highlights: [
+      'Guided creation flows for files, text, tokens, names, parent-child provenance, and collections.',
+      'Transparent cost breakdown shown before signing so you can inspect network fees and output structure.',
+    ],
+    limitations: [
+      'On-chain inscriptions and mints are permanent and irreversible once confirmed.',
+      'Chain congestion and fee spikes affect confirmation time; failed or under-priced broadcasts still consume miner fees.',
+    ],
+  },
+  stampdex: {
+    prerequisites: [
+      'A Bitcoin wallet compatible with Bitcoin Stamps and SRC-20 order flows.',
+      'Read the StampDEX fee and settlement documentation before listing or buying.',
+    ],
+    highlights: [
+      'Dedicated orderbook and settlement venue built specifically for Bitcoin Stamps and SRC-20 assets.',
+      'Independent public API health and indexer status telemetry.',
+    ],
+    limitations: [
+      'Uses its own settlement model separate from the Core marketplace.',
+      'Availability of collection metadata and live trading depends on live Stamps indexer health.',
+    ],
+  },
+  'forked-felines': {
+    prerequisites: [
+      'A Bitcoin wallet capable of holding and protecting Ordinals inscriptions.',
+    ],
+    highlights: [
+      'On-chain Bitcoin artwork, traits, and provenance hosted at forkedfelines.art.',
+      'Dedicated collector documentation and verification guides at docs.forkedfelines.art.',
+    ],
+    limitations: [
+      'Verify the exact domain forkedfelines.art (no hyphen). The hyphenated variant does not resolve.',
+    ],
+  },
+  drops: {
+    prerequisites: [
+      'Familiarity with Bitcoin UTXO handling and the OP_DROP witness carrier specification.',
+    ],
+    highlights: [
+      'Media-first Bitcoin artifacts and Drop Pacts built on the OP_DROP carrier.',
+      'Public protocol specification and test references published in drops-protocol-docs.',
+    ],
+    limitations: [
+      'Currently documented at protocol and specification level without a separate hosted consumer web URL.',
+    ],
+  },
+};
+
+const guidance = PRODUCT_GUIDANCE[product.id];
 ---
 
 <StarlightPage
@@ -35,14 +119,50 @@ const shortCommit = provenance.sourceCommit.slice(0, 12);
   <p class="lede">{product.tagline}</p>
   <p>{product.role}</p>
 
-  <dl class="facts">
+  <div class="product-cta-row">
+    {
+      product.liveUrl && (
+        <a
+          class="sl-link-button primary"
+          href={product.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open {product.name}
+        </a>
+      )
+    }
+    <a
+      class="sl-link-button secondary"
+      href={product.documentationSite}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Full product documentation
+    </a>
+    <a class="sl-link-button minimal" href={withBase('/products/')}>All products</a>
+  </div>
+
+  <dl class="bu-facts">
     <div>
       <dt>Chains</dt>
       <dd>{chainNames.join(', ')}</dd>
     </div>
     <div>
       <dt>Documentation</dt>
-      <dd><a href={product.documentationSite}>Read the docs</a></dd>
+      <dd>
+        <a href={product.documentationSite} target="_blank" rel="noopener noreferrer">
+          {product.documentationSite.replace(/^https?:\/\//, '')}
+        </a>
+      </dd>
+    </div>
+    <div>
+      <dt>Docs repository</dt>
+      <dd>
+        <a href={`https://github.com/${product.documentationRepository}`}>
+          {product.documentationRepository}
+        </a>
+      </dd>
     </div>
     <div>
       <dt>Source</dt>
@@ -55,40 +175,74 @@ const shortCommit = provenance.sourceCommit.slice(0, 12);
     {
       product.liveUrl && (
         <div>
-          <dt>Live</dt>
+          <dt>Live origin</dt>
           <dd>
-            <a href={product.liveUrl}>{product.liveUrl.replace('https://', '')}</a>
+            <a href={product.liveUrl} target="_blank" rel="noopener noreferrer">
+              {product.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+            </a>
           </dd>
         </div>
       )
     }
   </dl>
 
-  <Aside type="tip" title="The documentation site is the authority">
+  <Aside type="tip" title="Owning product documentation">
     <p>
-      This page exists so you can place {product.name} inside the wider estate. The complete guides,
-      reference, and release notes live in its own documentation at{' '}
-      <a href={product.documentationSite}>{product.documentationSite}</a>, which is maintained in{' '}
+      This portal page places {product.name} inside the wider Bitcoin Universe ecosystem and links
+      its verified capability matrix. Complete step-by-step guides and release notes live at{' '}
+      <a href={product.documentationSite}>{product.documentationSite}</a> (maintained in{' '}
       <a href={`https://github.com/${product.documentationRepository}`}>
         {product.documentationRepository}
-      </a>.
+      </a>).
     </p>
   </Aside>
 
   {
+    guidance && (
+      <>
+        <h2 id="overview">What you can do</h2>
+        <ul>
+          {guidance.highlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+
+        <h2 id="prerequisites">Prerequisites</h2>
+        <ul>
+          {guidance.prerequisites.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+
+        <h2 id="limitations">Known limitations and safety notes</h2>
+        <ul>
+          {guidance.limitations.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  {
     supported.length > 0 ? (
       <>
-        <h2 id="protocols">Protocols this product implements</h2>
+        <h2 id="protocols">Protocols implemented here</h2>
         <p>
-          Derived from the product's own protocol registry. Each protocol links to its Atlas dossier,
-          where the unimplemented actions are listed with the reason for each.
+          Derived from the product protocol registry. Each protocol links to its Atlas dossier,
+          where unimplemented actions are listed with their recorded reasons.
         </p>
-        <div class="scroll-x">
+        <div
+          class="bu-table-wrap bu-table-compact"
+          tabindex="0"
+          role="region"
+          aria-label={`Protocols implemented in ${product.name}`}
+        >
           <table>
             <thead>
               <tr>
                 <th scope="col">Protocol</th>
-                <th scope="col">Actions implemented here</th>
+                <th scope="col">Actions implemented</th>
               </tr>
             </thead>
             <tbody>
@@ -112,10 +266,11 @@ const shortCommit = provenance.sourceCommit.slice(0, 12);
       </>
     ) : (
       <>
-        <h2 id="protocols">Protocols</h2>
+        <h2 id="protocols">Protocol coverage</h2>
         <p>
-          {product.name} does not declare protocol support through the shared Core protocol registry.
-          Its own documentation states what it supports.
+          {product.name} maintains its own protocol specification and documentation outside the
+          shared Core marketplace capability matrix. Read{' '}
+          <a href={product.documentationSite}>its documentation site</a> for exact release scope.
         </p>
       </>
     )
@@ -124,8 +279,8 @@ const shortCommit = provenance.sourceCommit.slice(0, 12);
   {
     product.statusEndpoints.length > 0 && (
       <>
-        <h2 id="status">Status</h2>
-        <p>These public endpoints report this product's live state:</p>
+        <h2 id="status">Public status endpoints</h2>
+        <p>These public read-only endpoints report live service state:</p>
         <ul>
           {product.statusEndpoints.map((endpoint) => (
             <li>
@@ -136,12 +291,20 @@ const shortCommit = provenance.sourceCommit.slice(0, 12);
           ))}
         </ul>
         <p>
-          Read <a href={withBase("/status/")}>how to read our status</a> before drawing conclusions from a
+          Read <a href={withBase('/status/')}>how to read our status</a> or check{' '}
+          <a href={withBase('/status/live/')}>live status</a> before drawing conclusions from a
           health response.
         </p>
       </>
     )
   }
+
+  <h2 id="support">Support and official channels</h2>
+  <p>
+    For questions, bug reports, or verified links, visit{' '}
+    <a href={withBase('/support/')}>Getting help and community</a> or the{' '}
+    <a href="https://bitcoinuniverse.io/links/">Bitcoin Universe links directory</a>.
+  </p>
 </StarlightPage>
 
 <style>
@@ -149,37 +312,11 @@ const shortCommit = provenance.sourceCommit.slice(0, 12);
     font-size: var(--sl-text-lg);
     color: var(--sl-color-white);
   }
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    gap: 0.75rem 1.5rem;
-    margin: 1.5rem 0 2rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: 0.5rem;
-    background: var(--sl-color-gray-6);
-  }
-  .facts div {
-    margin: 0;
-  }
-  .facts dt {
-    font-size: var(--sl-text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--sl-color-gray-3);
-    margin: 0;
-  }
-  .facts dd {
-    margin: 0.15rem 0 0;
-    color: var(--sl-color-white);
-  }
-  .scroll-x {
-    overflow-x: auto;
-    margin-bottom: 1.5rem;
-  }
-  .scroll-x table {
-    margin: 0;
-    min-width: 34rem;
+  .product-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.25rem 0 1.5rem;
   }
   .provenance {
     font-size: var(--sl-text-sm);

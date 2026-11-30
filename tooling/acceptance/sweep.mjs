@@ -6,6 +6,7 @@
 
 const SITES = [
   ['central portal', 'https://docs.bitcoinuniverse.io/'],
+  ['zordinals docs', 'https://zordinals.run/docs-zerdinals-and-zrunes/'],
   ...[
     'brc-20', 'runes', 'src-20', 'src-101', 'op-return', 'mezcal', 'alkanes',
     'atomicals-and-arc-20', 'tap', 'tap-on-doge', 'block-20', 'dust-20',

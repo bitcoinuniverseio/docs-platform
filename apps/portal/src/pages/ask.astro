@@ -1,26 +1,13 @@
 ---
 // Ask Universe.
 //
-// This retrieves from published documentation and cites what it found. It does
-// not generate prose, and it says so plainly, because a confident paragraph with
-// no source behind it is the failure mode that matters most in documentation
-// about irreversible money.
-//
-// Two retrieval layers, in order:
-//  1. The structured registry, for questions the estate can answer exactly
-//     ("can I buy a rune", "what carries BRC-20"). These answers are derived from
-//     product code and carry the source commit.
-//  2. Pagefind, the same local index that backs site search, for everything else.
-//
-// When neither has a usable answer it abstains and says where a human should look
-// instead of guessing.
+// Retrieves from published documentation and the committed ecosystem registry,
+// citing the source for every answer. It does not synthesize unverified prose.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { Aside } from '@astrojs/starlight/components';
 import { protocols, products, provenance } from '@universe/ecosystem-registry';
 import { withBase } from '../lib/paths';
 
-// A compact fact index shipped to the browser. Small enough to inline, and it
-// means the exact-answer path needs no network call at all.
 const factIndex = {
   provenance: {
     repository: provenance.repository,
@@ -45,6 +32,10 @@ const factIndex = {
     id: p.id,
     name: p.name,
     tagline: p.tagline,
+    role: p.role,
+    chains: p.chains,
+    liveUrl: p.liveUrl,
+    aliases: [...(p.aliases ?? []), ...(p.legacyIds ?? [])],
     site: p.documentationSite,
     url: `/products/${p.id}/`,
   })),
@@ -55,40 +46,40 @@ const factIndex = {
   frontmatter={{
     title: 'Ask Universe',
     description:
-      'Ask a question about the Bitcoin Universe estate and get an answer drawn from published documentation, with the source for every claim.',
+      'Search Bitcoin Universe products, wallets, Bitmap Worlds, Zordinals, and protocol capabilities with cited documentation sources.',
     tableOfContents: false,
   }}
 >
   <p class="lede">
-    Ask about a protocol, a product, or whether something is supported. Answers come from published
-    documentation and the product capability registry, and every one shows its source.
+    Ask about a product, wallet surface, Bitmap Universe feature, or protocol action. Answers come
+    from the committed ecosystem registry and the local Pagefind index, and every result links its
+    source.
   </p>
 
-  <Aside type="note" title="This retrieves, it does not write">
+  <Aside type="note" title="Deterministic retrieval with source links">
     <p>
-      Ask Universe finds and quotes what is already published. It does not compose new prose about
-      how anything works. When nothing published answers your question it says so rather than
-      filling the gap, because a confident paragraph with nothing behind it is the worst possible
-      outcome for documentation about irreversible transactions.
+      Ask Universe matches exact registry facts and searches published pages locally in your
+      browser. It does not invoke external model APIs or invent unsupported claims. When nothing
+      published answers a question, it says so plainly.
     </p>
   </Aside>
 
   <form id="ask-form" role="search">
-    <label for="ask-input">Your question</label>
+    <label for="ask-input">Your question or keyword</label>
     <div class="ask-row">
       <input
         id="ask-input"
         name="q"
         type="search"
         autocomplete="off"
-        placeholder="Can I sell a Rune in Core?"
+        placeholder="Can I sell a Rune in Core? Or try Web Wallet, Shielded Wallet, Bitmap Studio, Zordinals..."
         aria-describedby="ask-hint"
       />
       <button type="submit">Ask</button>
     </div>
     <p id="ask-hint" class="hint">
-      Try: "what carries BRC-20", "can I buy a rune", "which chains do you support", "how do I back
-      up my wallet".
+      Try: "Web Wallet", "Shielded Wallet", "Bitmap Worlds", "Bitmap Scout", "Zordinals",
+      "Zerdinals", "can I buy a rune", or "what carries BRC-20".
     </p>
   </form>
 
@@ -96,30 +87,36 @@ const factIndex = {
 
   <noscript>
     <p>
-      Ask Universe needs JavaScript. Without it, use the search in the header, or start from the{' '}
-      <a href={withBase('/protocols/')}>Protocol Atlas</a> and the{' '}
-      <a href={withBase('/products/')}>product catalog</a>.
+      Ask Universe needs JavaScript. Without it, use the search dialog in the header, or start from
+      the <a href={withBase('/products/')}>product catalog</a> and the{' '}
+      <a href={withBase('/protocols/')}>Protocol Atlas</a>.
     </p>
   </noscript>
 
   <h2 id="what-it-can-answer">What it answers well</h2>
   <ul>
     <li>
-      Whether a Universe product implements a given action for a given protocol, and the recorded
+      Finding current products and legacy aliases (for example Zerdinals and Z-Runes routing to
+      Zordinals at <code>zordinals.run</code>).
+    </li>
+    <li>
+      Locating Universe Web Wallet, Chrome extension, Shielded Wallet, Bitmap Worlds, Studio, and
+      Bitmap Scout guides.
+    </li>
+    <li>
+      Checking whether a Universe product implements a given action for a protocol, and the recorded
       reason when it does not.
     </li>
-    <li>What carries a protocol, which chain it lives on, and where its specification is.</li>
-    <li>Which product does what, and where its documentation lives.</li>
   </ul>
 
   <h2 id="what-it-cannot-answer">What it will not answer</h2>
   <ul>
     <li>
-      Whether something is working right now. That is live state, reported at{' '}
-      <a href={withBase('/status/live/')}>live status</a>, not documentation.
+      Whether a live service or indexer is up right now. Read{' '}
+      <a href={withBase('/status/live/')}>live status</a> for current endpoint telemetry.
     </li>
-    <li>Anything about your specific transaction, balance, or wallet.</li>
-    <li>Anything not published. It abstains rather than guessing.</li>
+    <li>Anything about your personal wallet, balance, or transaction.</li>
+    <li>Anything unpublished. It abstains rather than guessing.</li>
   </ul>
 
   <script is:inline type="application/json" id="ask-facts" set:html={JSON.stringify(factIndex)}></script>
@@ -141,9 +138,22 @@ const factIndex = {
     unsupported: Array<{ action: string; reason: string }>;
   }
 
+  interface ProductFact {
+    id: string;
+    name: string;
+    tagline: string;
+    role: string;
+    chains: string[];
+    liveUrl: string | null;
+    aliases: string[];
+    site: string;
+    url: string;
+  }
+
   interface AskFacts {
     provenance: { repository: string; commit: string; short: string };
     protocols: ProtocolFact[];
+    products: ProductFact[];
   }
 
   interface Answer {
@@ -190,7 +200,6 @@ const factIndex = {
 
   const href = (path: string) => (base.endsWith('/') ? base.slice(0, -1) : base) + path;
 
-  // Action words a reader might use, mapped to the registry's action names.
   const ACTION_WORDS: Record<string, string> = {
     buy: 'buy', purchase: 'buy', bid: 'make-offer', offer: 'make-offer',
     sell: 'sell', list: 'list', listing: 'list', delist: 'unlist', unlist: 'unlist',
@@ -198,6 +207,69 @@ const factIndex = {
     mint: 'mint', deploy: 'deploy', etch: 'etch', inscribe: 'inscribe',
     transfer: 'transfer', send: 'transfer', create: 'mint',
   };
+
+  // Direct sub-guide shortcuts for high-intent wallet, Bitmap, and Zordinals queries.
+  const DIRECT_GUIDES: Array<{ terms: string[]; title: string; path: string; summary: string }> = [
+    {
+      terms: ['web wallet', 'universe web wallet', 'wallet.bitcoinuniverse.io'],
+      title: 'Universe Web Wallet',
+      path: '/products/wallet/web-wallet/',
+      summary: 'Extension-free browser wallet at wallet.bitcoinuniverse.io with local AES-256-GCM vault and exact-origin broker.',
+    },
+    {
+      terms: ['shielded wallet', 'universe shielded wallet', 'sbrc20', 'bitshield'],
+      title: 'Universe Shielded Wallet',
+      path: '/products/wallet/shielded-wallet/',
+      summary: 'Separate shielded recovery mode and exact current qualification status (zero profiles currently usable for live payments).',
+    },
+    {
+      terms: ['chrome wallet', 'chrome extension', 'universe bitcoin wallet', '1.0.13', '2.0.1'],
+      title: 'Universe Bitcoin Wallet (Chrome Extension)',
+      path: '/products/wallet/chrome-extension/',
+      summary: 'Chrome MV3 extension guide, store listing version vs pending review candidate, UTXO protection, and approval checks.',
+    },
+    {
+      terms: ['bitmap studio', 'blender', 'bmu', 'studio mcp'],
+      title: 'Bitmap Universe Studio and .bmu Worlds',
+      path: '/products/bitmap-universe/studio/',
+      summary: 'Local desktop workspace, Blender 5.0.1 pipeline, bring-your-own AI clients, and Studio MCP stdio tools.',
+    },
+    {
+      terms: ['bitmap scout', 'scout extension', 'scout'],
+      title: 'Bitmap Scout for Chrome',
+      path: '/products/bitmap-universe/scout/',
+      summary: 'Manifest V3 Chrome companion v0.2.2 (verified locally in Chromium, not yet listed on Chrome Web Store).',
+    },
+    {
+      terms: ['bitmap worlds', 'genesis observatory', 'worlds gallery', 'demo world'],
+      title: 'Bitmap Worlds Gallery and Genesis Observatory',
+      path: '/products/bitmap-universe/worlds-gallery/',
+      summary: 'Live flagship CC0-1.0 Genesis Observatory demo world, tour waypoints, and owner-published world rules.',
+    },
+  ];
+
+  function findDirectGuide(q: string) {
+    for (const guide of DIRECT_GUIDES) {
+      if (guide.terms.some((term) => q.includes(term))) return guide;
+    }
+    return null;
+  }
+
+  function findProduct(q: string): ProductFact | null {
+    const norm = q.trim().toLowerCase();
+    let best: { p: ProductFact; score: number } | null = null;
+    for (const p of facts.products ?? []) {
+      const names = [p.id, p.name.toLowerCase(), ...(p.aliases ?? [])].map((n) => n.toLowerCase());
+      for (const n of names) {
+        if (!n) continue;
+        if (norm === n || norm.includes(n)) {
+          const score = norm === n ? 1000 + n.length : n.length;
+          if (!best || score > best.score) best = { p, score };
+        }
+      }
+    }
+    return best?.p ?? null;
+  }
 
   function findProtocol(q: string): ProtocolFact | null {
     const words = q.split(/[^a-z0-9-]+/).filter(Boolean);
@@ -227,13 +299,21 @@ const factIndex = {
     return `<p class="ask-cite">Source: <a href="${esc(url)}">${esc(text)}</a>, generated from <code>${esc(facts.provenance.repository)}</code> at <code>${esc(facts.provenance.short)}</code>.</p>`;
   }
 
-  // Layer 1: exact answers from the registry.
   function structuredAnswer(q: string): Answer | null {
-    const protocol = findProtocol(q);
-    if (!protocol) return null;
-    const action = findAction(q);
+    const direct = findDirectGuide(q);
+    if (direct) {
+      return {
+        heading: esc(direct.title),
+        body:
+          `<p>${esc(direct.summary)}</p>` +
+          `<p><a href="${href(direct.path)}">Open the ${esc(direct.title)} guide</a></p>`,
+      };
+    }
 
-    if (action) {
+    const action = findAction(q);
+    const protocol = findProtocol(q);
+
+    if (protocol && action) {
       const surfaces = protocol.surfaces.filter((s) => s.actions.includes(action));
       const reason = protocol.unsupported.find((u) => u.action === action);
       if (surfaces.length > 0) {
@@ -241,7 +321,7 @@ const factIndex = {
         return {
           heading: `Yes. ${esc(protocol.name)} supports ${esc(action)} in ${where}.`,
           body:
-            `<p>This states what the product code implements. Whether it is switched on in production is a separate question answered on <a href="${href('/status/live/')}">live status</a>.</p>` +
+            `<p>This states what the product code implements. Whether it is switched on in production is reported separately on <a href="${href('/status/live/')}">live status</a>.</p>` +
             citation(`${protocol.name} dossier`, href(protocol.url)),
         };
       }
@@ -250,36 +330,68 @@ const factIndex = {
           heading: `No. ${esc(protocol.name)} does not support ${esc(action)}.`,
           body:
             `<blockquote><p>${esc(reason.reason)}</p></blockquote>` +
-            `<p>That is the reason recorded in the product's own protocol registry, not a summary of it.</p>` +
+            `<p>That is the reason recorded in the product protocol registry.</p>` +
             citation(`${protocol.name} dossier`, href(protocol.url)),
         };
       }
       return {
         heading: `No Universe product implements ${esc(action)} for ${esc(protocol.name)}.`,
         body:
-          `<p>Nothing is recorded either way for that action, so treat it as unavailable rather than assuming it works.</p>` +
+          `<p>Nothing is recorded for that action, so treat it as unavailable rather than assuming it works.</p>` +
           citation(`${protocol.name} dossier`, href(protocol.url)),
       };
     }
 
-    const availability = protocol.availability
-      ? `In Universe products it is currently <strong>${esc(protocol.availability)}</strong>.`
-      : 'No Universe product implements a trade path for it.';
-    return {
-      heading: esc(protocol.name),
-      body:
-        `<p>${esc(protocol.purpose)}</p>` +
-        `<p>Chain: ${esc(protocol.chain)}. Carried by ${esc(protocol.carrier)}.` +
-        (protocol.operations.length ? ` Operations: ${esc(protocol.operations.join(', '))}.` : '') +
-        `</p><p>${availability}</p>` +
-        (protocol.site
-          ? `<p>Its own documentation, which is the authority on it, is at <a href="${esc(protocol.site)}">${esc(protocol.site)}</a>.</p>`
-          : '') +
-        citation(`${protocol.name} dossier`, href(protocol.url)),
-    };
+    const product = findProduct(q);
+    if (product && !protocol) {
+      return {
+        heading: esc(product.name),
+        body:
+          `<p>${esc(product.tagline)}</p>` +
+          `<p>${esc(product.role)}</p>` +
+          `<p>Chains: ${esc(product.chains.join(', '))}.` +
+          (product.liveUrl
+            ? ` Live app: <a href="${esc(product.liveUrl)}">${esc(product.liveUrl)}</a>.`
+            : '') +
+          `</p>` +
+          `<p><a href="${href(product.url)}">Open ${esc(product.name)} on this portal</a>` +
+          (product.site && !product.site.includes('docs.bitcoinuniverse.io')
+            ? ` | <a href="${esc(product.site)}">External product documentation</a>`
+            : '') +
+          `</p>`,
+      };
+    }
+
+    if (protocol) {
+      const availability = protocol.availability
+        ? `In Universe products it is currently <strong>${esc(protocol.availability)}</strong>.`
+        : 'No Universe product implements a trade path for it.';
+      return {
+        heading: esc(protocol.name),
+        body:
+          `<p>${esc(protocol.purpose)}</p>` +
+          `<p>Chain: ${esc(protocol.chain)}. Carried by ${esc(protocol.carrier)}.` +
+          (protocol.operations.length ? ` Operations: ${esc(protocol.operations.join(', '))}.` : '') +
+          `</p><p>${availability}</p>` +
+          (protocol.site
+            ? `<p>Owning documentation: <a href="${esc(protocol.site)}">${esc(protocol.site)}</a>.</p>`
+            : '') +
+          citation(`${protocol.name} dossier`, href(protocol.url)),
+      };
+    }
+
+    if (product) {
+      return {
+        heading: esc(product.name),
+        body:
+          `<p>${esc(product.tagline)}</p><p>${esc(product.role)}</p>` +
+          `<p><a href="${href(product.url)}">Open ${esc(product.name)} guide</a></p>`,
+      };
+    }
+
+    return null;
   }
 
-  // Layer 2: the local Pagefind index that backs site search.
   async function searchAnswer(q: string): Promise<Answer | null> {
     try {
       const pagefind = (await import(
@@ -287,7 +399,7 @@ const factIndex = {
       )) as unknown as PagefindApi;
       await pagefind.options({ baseUrl: base });
       const search = await pagefind.search(q);
-      const results = await Promise.all(search.results.slice(0, 4).map((r) => r.data()));
+      const results = await Promise.all(search.results.slice(0, 6).map((r) => r.data()));
       if (results.length === 0) return null;
       const items = results
         .map(
@@ -297,7 +409,7 @@ const factIndex = {
         .join('');
       return {
         heading: 'Found in published documentation',
-        body: `<p>No exact registry answer matched, so here are the closest published passages.</p><ul class="ask-hits">${items}</ul>`,
+        body: `<p>Matching passages from the local documentation index:</p><ul class="ask-hits">${items}</ul>`,
       };
     } catch {
       return null;
@@ -308,30 +420,48 @@ const factIndex = {
     return {
       heading: 'Nothing published answers that',
       body:
-        `<p>Rather than guess, here is where to look. The <a href="${href('/protocols/')}">Protocol Atlas</a> covers every protocol we document, and the <a href="${href('/products/')}">product catalog</a> points at each product's own documentation, which is the authority for it. For whether something is working right now, see <a href="${href('/status/live/')}">live status</a>.</p>` +
-        `<p>If you expected an answer here, that is a documentation gap worth reporting on the owning repository.</p>`,
+        `<p>Rather than guess, check the <a href="${href('/products/')}">product catalog</a>, the <a href="${href('/protocols/')}">Protocol Atlas</a>, or <a href="${href('/status/live/')}">live status</a>.</p>` +
+        `<p>If you expected an answer here, open an issue on the owning repository so the gap is documented.</p>`,
     };
   }
 
   function render(answer: Answer, question: string): void {
     answerOut.innerHTML =
       `<section class="ask-result"><h2>${answer.heading}</h2>${answer.body}` +
-      `<p class="ask-asked">You asked: ${esc(question)}</p></section>`;
+      `<p class="ask-asked">Query: ${esc(question)}</p></section>`;
+  }
+
+  async function runQuery(question: string): Promise<void> {
+    const clean = question.trim();
+    if (!clean) return;
+    answerOut.innerHTML = '<p class="ask-working">Searching published documentation.</p>';
+    const q = clean.toLowerCase();
+
+    const structured = structuredAnswer(q);
+    if (structured) {
+      render(structured, clean);
+      return;
+    }
+
+    const found = await searchAnswer(clean);
+    render(found ?? abstain(), clean);
   }
 
   form.addEventListener('submit', async (event: SubmitEvent) => {
     event.preventDefault();
     const question = input.value.trim();
     if (!question) return;
-    answerOut.innerHTML = '<p class="ask-working">Looking through published documentation.</p>';
-    const q = question.toLowerCase();
-
-    const structured = structuredAnswer(q);
-    if (structured) return render(structured, question);
-
-    const found = await searchAnswer(question);
-    render(found ?? abstain(), question);
+    const url = new URL(window.location.href);
+    url.searchParams.set('q', question);
+    window.history.replaceState(null, '', url.toString());
+    await runQuery(question);
   });
+
+  const initialQuery = new URLSearchParams(window.location.search).get('q');
+  if (initialQuery) {
+    input.value = initialQuery;
+    void runQuery(initialQuery);
+  }
 </script>
 
 <style>
@@ -355,25 +485,28 @@ const factIndex = {
   #ask-input {
     flex: 1 1 18rem;
     min-width: 0;
-    padding: 0.6rem 0.75rem;
-    border-radius: 0.4rem;
-    border: 1px solid var(--sl-color-gray-4);
-    background: var(--sl-color-black);
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--bu-border-strong);
+    background: var(--sl-color-bg);
     color: var(--sl-color-white);
     font: inherit;
   }
   #ask-form button {
-    padding: 0.6rem 1.2rem;
-    border-radius: 0.4rem;
-    border: 1px solid var(--sl-color-text-accent);
-    background: var(--sl-color-text-accent);
-    color: var(--sl-color-black);
+    padding: 0.65rem 1.25rem;
+    border: 1px solid #c2410c;
+    background: #c2410c;
+    color: #ffffff;
     font: inherit;
-    font-weight: 600;
+    font-weight: 650;
     cursor: pointer;
   }
   #ask-form button:hover {
-    background: var(--sl-color-accent-high);
+    background: #9a3412;
+    border-color: #9a3412;
+  }
+  :root[data-theme='dark'] #ask-form button:hover {
+    background: #ea580c;
+    border-color: #ea580c;
   }
   .hint {
     font-size: var(--sl-text-sm);
@@ -383,9 +516,9 @@ const factIndex = {
   .ask-result {
     margin: 1.5rem 0;
     padding: 1.25rem;
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: 0.5rem;
-    background: var(--sl-color-gray-6);
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: var(--bu-radius-card);
+    background: var(--bu-surface-card);
   }
   .ask-result :global(h2) {
     margin-top: 0;

@@ -42,6 +42,8 @@ export const GET: APIRoute = ({ site }) => {
     })),
     products: products.map((product) => ({
       id: product.id,
+      legacyIds: product.legacyIds ?? [],
+      aliases: product.aliases ?? [],
       name: product.name,
       tagline: product.tagline,
       chains: product.chains,

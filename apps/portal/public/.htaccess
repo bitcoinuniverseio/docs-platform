@@ -5,10 +5,15 @@
 RewriteEngine On
 
 # --- Redirects -------------------------------------------------------------
-# The retired documentation site published exactly one page: the Universe
-# Wallet provider API. Both the bare route and its Markdown representation.
+# The retired documentation site published one page: the Universe Wallet
+# provider API. Preserve both the bare route and its Markdown representation.
 RewriteRule ^universe-wallet-api\.md$ /developers/wallet-provider-api/ [R=301,L]
 RewriteRule ^universe-wallet-api/?$ /developers/wallet-provider-api/ [R=301,L]
+
+# Zordinals brand and domain migration: preserve legacy /products/zerdinals-and-zrunes/
+# paths and deep links as permanent redirects without redirect loops.
+RewriteRule ^products/zerdinals-and-zrunes/?$ /products/zordinals/ [R=301,L]
+RewriteRule ^products/zerdinals-and-zrunes/(.+)$ /products/zordinals/$1 [R=301,L]
 
 <IfModule mod_headers.c>
   # --- Security ------------------------------------------------------------

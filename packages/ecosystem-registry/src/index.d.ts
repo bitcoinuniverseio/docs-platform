@@ -88,10 +88,20 @@ export interface Protocol {
 
 export interface Product {
   id: string;
+  legacyIds?: string[];
   name: string;
   tagline: string;
+  role: string;
+  category?: string;
+  availability?: string;
+  aliases?: string[];
+  audiences: string[];
+  documentationRepository: string;
   documentationSite: string;
+  sourceRepository: string;
+  sourceVisibility: string;
   liveUrl: string | null;
+  chromeWebStoreUrl?: string | null;
   statusEndpoints: string[];
   chains: string[];
   capabilitySurface?: keyof typeof SURFACE_LABELS | null;

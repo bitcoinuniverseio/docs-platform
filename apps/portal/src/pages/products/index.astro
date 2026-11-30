@@ -1,7 +1,8 @@
 ---
-// The product catalog. Discovery only: each product's own documentation site
-// remains the authority on what it does and how to use it.
+// The product catalog. Derived from the shared ecosystem registry so product
+// names, chains, live origins, and documentation homes cannot drift.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
 import { products, protocolsForProduct, getChain } from '@universe/ecosystem-registry';
 import { withBase } from '../../lib/paths';
 
@@ -14,27 +15,33 @@ const rows = products.map((product) => ({
 const audienceGroups = [
   {
     id: 'holding-and-using',
-    title: 'If you are holding or using assets',
+    title: 'Holding assets and connecting wallets',
     ids: ['wallet', 'core'],
-    note: 'Start with the wallet that holds your keys, then the application you explore and trade in.',
+    note: 'Start with Universe Web Wallet or the Chrome extension, then connect to Core to explore and manage your portfolio.',
+  },
+  {
+    id: 'worlds-and-land',
+    title: 'Exploring Bitcoin districts and 3D worlds',
+    ids: ['bitmap-universe'],
+    note: 'Explore authentic Bitcoin parcel geometry, tour Genesis Observatory, author .bmu worlds locally in Studio, and inspect Bitmap Scout.',
   },
   {
     id: 'creating',
-    title: 'If you are creating something',
+    title: 'Creating artifacts, tokens, and collections',
     ids: ['inscribe', 'forked-felines', 'drops'],
-    note: 'Creation studios and the collections built with them.',
+    note: 'Creation studios, on-chain collections, and permanent media carriers.',
   },
   {
     id: 'trading',
-    title: 'If you are trading',
+    title: 'Trading digital artifacts',
     ids: ['core', 'stampdex'],
-    note: 'Two venues with different settlement models. Read the fee and custody sections of each.',
+    note: 'Two venues with distinct settlement models. Review fee and custody behavior for each before placing an order.',
   },
   {
     id: 'zcash',
-    title: 'If you are on Zcash',
-    ids: ['zerdinals-and-zrunes'],
-    note: 'A separate chain, a separate application, and a transparent-versus-shielded distinction that matters.',
+    title: 'Using Zcash artifacts and tokens',
+    ids: ['zordinals'],
+    note: 'Zordinals at zordinals.run covers Zcash inscriptions, ZRunes, dual-reading ZRC-20, ZKMap, and ZordiScan with strict transparent-versus-shielded rules.',
   },
 ];
 ---
@@ -43,23 +50,32 @@ const audienceGroups = [
   frontmatter={{
     title: 'Product catalog',
     description:
-      'Every Bitcoin Universe product, what it is for, which chains it covers, and where its documentation lives.',
+      'Every Bitcoin Universe product, what it does, which chains it covers, its live destination, and where its documentation lives.',
     tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 },
   }}
 >
   <p class="lede">
-    {products.length} products. Each one owns its own documentation site; this catalog is how you
-    find the right one and see how it relates to the rest.
+    {products.length} products across the Bitcoin Universe ecosystem. Browse by card below or
+    compare chains, protocol coverage, and live origins in the summary table.
   </p>
 
-  <h2 id="all-products">All products</h2>
-  <div class="scroll-x">
+  <h2 id="product-directory">Product directory</h2>
+  <ProductGrid />
+
+  <h2 id="all-products">All products comparison</h2>
+  <div
+    class="bu-table-wrap bu-table-compact"
+    tabindex="0"
+    role="region"
+    aria-label="All products comparison table"
+  >
     <table>
       <thead>
         <tr>
           <th scope="col">Product</th>
           <th scope="col">What it is for</th>
           <th scope="col">Chains</th>
+          <th scope="col">Live app</th>
           <th scope="col">Protocols</th>
         </tr>
       </thead>
@@ -72,7 +88,16 @@ const audienceGroups = [
               </th>
               <td>{product.tagline}</td>
               <td>{chainNames}</td>
-              <td>{protocolCount > 0 ? protocolCount : 'See its docs'}</td>
+              <td>
+                {product.liveUrl ? (
+                  <a href={product.liveUrl} target="_blank" rel="noopener noreferrer">
+                    {product.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                  </a>
+                ) : (
+                  'Docs and specs'
+                )}
+              </td>
+              <td class="num">{protocolCount > 0 ? protocolCount : 'Product docs'}</td>
             </tr>
           ))
         }
@@ -105,13 +130,5 @@ const audienceGroups = [
   .lede {
     font-size: var(--sl-text-lg);
     color: var(--sl-color-white);
-  }
-  .scroll-x {
-    overflow-x: auto;
-    margin-bottom: 2rem;
-  }
-  .scroll-x table {
-    margin: 0;
-    min-width: 42rem;
   }
 </style>

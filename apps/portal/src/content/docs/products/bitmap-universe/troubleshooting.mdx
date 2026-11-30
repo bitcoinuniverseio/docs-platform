@@ -1,0 +1,24 @@
+---
+title: Bitmap Universe troubleshooting
+description: Diagnose unavailable indexers, ownership gate blocks, expired BIP-322 proofs, missing local Blender tools, media loading errors, and mobile WebGL limits.
+---
+
+**Purpose:** Resolve common user, creator, and integrator issues in Bitmap Universe without misinterpreting honest gated or unavailable states as data loss.
+
+## Common issues and resolutions
+
+| Problem | Root cause | Recommended action |
+| --- | --- | --- |
+| **My Bitmaps or owner tools show unavailable** | Production `/bitmap-universe/v1/ready` reports `ownershipGate: "not_met"` while `index-bitmap` and `index-ordinals` complete qualification | Normal today. Public exploration and Genesis Observatory work without owner tools. Check [Live status](/status/live/) or `/bitmap-universe/v1/ready` for updates. |
+| **Wallet connect asks me to sign a transaction while browsing** | Normal exploration never requires a signature | **Reject the prompt immediately.** Verify the address bar is exactly `https://bitmap.bitcoinuniverse.io/` and disconnect any suspicious origin. |
+| **BIP-322 challenge rejected or expired** | Challenges expire after **5 minutes** and verified proofs expire after **24 hours**, or your wallet is switched to a non-mainnet network | Switch your wallet to Bitcoin mainnet, request a fresh challenge, and verify you are signing with the exact address holding the district inscription. |
+| **Studio cannot find Blender or build fails** | Blender is missing from PATH, or the `.blend` file contains forbidden text datablocks, external linked libraries, drivers, or `>150,000` triangles | Install official signed Blender 5.0.1, run `blender_detect` and `blender_run_test_scene`, pack all textures internally (`<= 2048px`), remove scripts/drivers, and reduce triangle count. |
+| **Package admission rejects a `.bmu` archive** | Archive exceeds `128 MiB`, `.blend` exceeds `64 MiB`, contains a `.txt` prompt file, or uses a non-allowlisted glTF extension | Run `build_validate_local` in Studio, remove any `.txt` prompt attachments, and restrict glTF extensions to the four allowlisted extensions in [Creating .bmu worlds](/products/bitmap-universe/creating-worlds/). |
+| **Server returns `410 gone_local_first`** | Calling a retired server-side generation or simulation route | Use local **Bitmap Universe Studio** and `local-life.ts` on your own machine instead of server generation endpoints. |
+| **3D viewer stutters or fails to load on mobile** | Device GPU memory limits, disabled WebGL, or aggressive browser battery/privacy throttling | Close background tabs, ensure WebGL2 is enabled in Safari/Chrome, or switch to the 2D Mondrian **Bitmap** view for instant lightweight inspection. |
+| **Geometry request returns HTTP `202` or media fails to load** | Dense block geometry is still computing on the server, or temporary network interruption occurred | Wait a few seconds and refresh once. If the issue persists, check `/bitmap-universe/v1/status` (`sourceHealthy`) and report details in official channels. |
+
+## Official support
+
+- Check live public telemetry at [Live status](/status/live/) and `https://bitmap.bitcoinuniverse.io/bitmap-universe/v1/ready`.
+- Reach the community via [Getting help and community](/support/) (Discord, Telegram, X) or `https://bitmap.bitcoinuniverse.io/support`.

@@ -1,0 +1,53 @@
+---
+title: ZordiScan, ZKMap and shielded boundaries
+description: How to verify Zcash artifacts with ZordiScan, understand ZKMap block claims, and separate live transparent metaprotocols from experimental shielded surfaces.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Purpose:** Verify Zcash blocks, transactions, addresses, and ZKMap claims on [zordinals.run](https://zordinals.run/), and understand the strict boundary between live transparent features and experimental shielded labs.
+
+## ZordiScan (Scan explorer)
+
+**ZordiScan** (available at `https://zordinals.run/scan`, with legacy `/zordiscan` routes redirected) is the built-in Zcash explorer powered by first-party Zebra nodes and `index-zcash-metaprotocols`.
+
+### How to verify an asset or transaction
+
+1. Open [https://zordinals.run/scan](https://zordinals.run/scan).
+2. Enter a block height, 64-character hex transaction or block hash, transparent address (`t1` / `t3`), inscription ID (`<txid>i0`), ZRC-20 ticker, ZRune name, or collection slug.
+3. Review the classified result page (`/scan/block/:id`, `/scan/tx/:txid`, or `/scan/address/:address`).
+4. Check the indexer tip height shown in the header before trusting that a recent transaction is final.
+
+**Expected result:** Every balance, owner output, and inscription state traces directly to transparent Zcash transactions. If an indexer is lagging or unavailable, the explorer states that explicitly instead of reporting zero.
+
+## ZKMap
+
+**ZKMap** (`/explore/zkmap`, `/zkmap/:height`) maps Zcash block heights to digital land claims inscribed as `<height>.zkmap` Zordinals (`0.zkmap` is genesis, with batch inscriptions supporting up to 24 heights).
+
+- **Winner rule:** The first confirmed valid completion for a block height wins the claim. Later conflicting inscriptions remain ordinary Zordinals marked with a `conflict` or `loser` verdict rather than claiming the block.
+- **Block visualization:** Each square inside a ZKMap block represents one transaction scaled by byte size.
+
+## Zcash Names Hub
+
+The Names Hub (`/names`) resolves and compares Zcash name records across registries, naming the backing registry and verification state on every result rather than merging namespaces silently.
+
+## Transparent versus shielded boundaries
+
+Zcash supports both transparent outputs and shielded pools. Zordinals separates these explicitly across the interface:
+
+| Surface | Availability on mainnet | Important rule |
+| --- | --- | --- |
+| **Zordinals, ZRunes, ZRC-20, ZKMap** | Live (transparent only) | Shielding an output permanently marks Zordinals `SHIELDED_UNTRACKABLE` and burns ZRunes balances. |
+| **Shielded Protocol Center (`/shielded`)** | Read-only / informational | Displays historical protocol manifests and public NFPT directory claims. Memo decoding does not prove note ownership or market eligibility; local private execution is unavailable. |
+| **Shielded Bitcoin (`/bitcoin/shielded`)** | Read-only / replay status | Separate client worker view reporting replay state and fee wallet status; mainnet shielded sends are unavailable without qualified spendable notes. |
+| **ZSA Studio (`/labs/zsa`)** | Experimental (execution refused on mainnet) | Research laboratory for ZIP 226/227 (NU7). Refuses execution on ordinary mainnet, testnet, and regtest (`ZSA_EXPERIMENTAL_DISABLED`, `ZSA_NETWORK_REFUSED`). |
+
+<Aside type="danger" title="Do not send transparent assets into shielded addresses">
+Never send a Zordinal, ZRC-20 inscription, ZKMap claim, or ZRune balance to a shielded (`u1` / `zs1`) address expecting privacy-preserving transfers. Transparent metaprotocol indexers cannot follow shielded spends, and unshielding will not recover protocol ownership.
+</Aside>
+
+## Troubleshooting
+
+- **Missing or empty result on Scan:** Confirm the indexed block height covers the block containing your transaction. An unindexed recent block is delayed, not proof that a transaction failed.
+- **Unexpected ZRC-20 balance:** Verify whether you are inspecting the `zord` or `zecscriptions` reading.
+- **Unsupported write operation:** Never attempt to force experimental ZSA or shielded write flows on mainnet. Check [zordinals.run/docs-zerdinals-and-zrunes/start/status/](https://zordinals.run/docs-zerdinals-and-zrunes/start/status/) for current operational state.

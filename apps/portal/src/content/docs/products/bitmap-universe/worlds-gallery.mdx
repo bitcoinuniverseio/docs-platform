@@ -1,0 +1,57 @@
+---
+title: Worlds gallery and demos
+description: Tour the flagship CC0-1.0 Genesis Observatory demo world at bitmap.bitcoinuniverse.io, learn interactive viewer controls, and distinguish demonstrations from owned mainnet worlds.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Purpose:** Tour published 3D worlds in Bitmap Universe and understand the clear boundary between CC0 demonstration worlds and owner-published mainnet Bitcoin district worlds.
+
+## Flagship live demo world: Genesis Observatory
+
+**[Genesis Observatory](https://bitmap.bitcoinuniverse.io/demo/genesis-observatory)** (`/demo/genesis-observatory`) is Bitmap Universe's live public flagship 3D demonstration world (verified live on 2026-11-30 at release `5fa9a7abcd85`).
+
+- **License and provenance:** Original **CC0-1.0** architectural showcase authored in signed **Blender 5.0.1** and validated with the official Khronos glTF 2.0 Validator (`0` errors, `0` warnings).
+- **Runtime budget:** `48m x 48m` sanctuary, `27,782` triangles, `1.16 MiB` Y-up GLB (`mobile-ready`), paired with a genuine 112-sample Cycles OpenImageDenoise hero poster.
+- **Explicit demo badge:** Every view displays `Demo only · CC0-1.0 · Not live mainnet ownership` so visitors never confuse a showcase with an owned Bitcoin district.
+
+<figure class="bu-figure">
+  <img
+    src="/images/products/bitmap-genesis-observatory.webp"
+    alt="Genesis Observatory 3D flagship demo world at bitmap.bitcoinuniverse.io/demo/genesis-observatory showing obsidian and limestone architecture, glowing amber Genesis Heart prism, and Demo only CC0-1.0 badge"
+    width="1280"
+    height="800"
+    loading="lazy"
+  />
+  <figcaption>
+    Live Genesis Observatory flagship demo captured from <code>https://bitmap.bitcoinuniverse.io/demo/genesis-observatory</code> (release <code>5fa9a7ab</code>, verified 2026-11-30).
+  </figcaption>
+</figure>
+
+## Authored tour waypoints in Genesis Observatory
+
+| Stop | Waypoint | What to look for |
+| --- | --- | --- |
+| **Hero** | Hero Overview | Three-quarter panorama of the Arrival Gate, Mirror Court, Genesis Ring, Skybridge, and Observatory Crown |
+| **1** | Arrival Gate | Twin carved basalt pylons and bronze arch framing the sanctuary and cloud sea |
+| **2** | Mirror Court | Stepped travertine colonnades and calm reflecting pool doubling the Genesis Ring |
+| **3** | Genesis Heart | Suspended faceted Bitcoin-amber prism inside the monumental ring and bronze astrolabe |
+| **4** | Skybridge | Arched stone-and-bronze bridge crossing twin water cascades toward the upper garden |
+| **5** | Observatory Crown | Elevated limestone-and-bronze panorama overlooking the full island sanctuary |
+
+## Interactive viewer controls
+
+- **Desktop:** Left-drag to orbit, scroll wheel to zoom, right-drag (or `Shift + drag`) to pan, or click numbered waypoint buttons to glide cleanly between authored viewpoints.
+- **Mobile / touch:** One-finger drag to orbit, two-finger pinch to zoom, and tap waypoint controls to move through the tour.
+
+## Demonstrations versus owner-published mainnet worlds
+
+| Dimension | Demonstration worlds (`/demo/...`) | Owner-published district worlds (`/worlds/...`) |
+| --- | --- | --- |
+| **Ownership** | CC0-1.0 showcase; not bound to a mainnet Bitmap inscription | Tied to a specific `<height>.bitmap` district and verified holder |
+| **Production status (2026-11-30)** | **Live** (`Genesis Observatory`) | **Gated** (`officialPublication: disabled` while `ownershipGate: not_met`) |
+| **Retired legacy demos** | Three older demos (`Bitmap Plaza`, `Solar Garden`, `Cyber Monolith`) were retired; their URLs redirect to `/demo/genesis-observatory`. | Historical legacy server-generated worlds remain read-only archive records where referenced by ID. |
+
+<Aside type="note" title="Additional gallery worlds">
+Additional Blender showcase worlds are under active preparation in development branches. This documentation lists only worlds verified live on production `https://bitmap.bitcoinuniverse.io/` and updates the gallery list once new worlds are actually deployed and verified.
+</Aside>

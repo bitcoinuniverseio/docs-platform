@@ -1,25 +1,29 @@
 {
-  "description": "Every Bitcoin Universe product with its role, documentation home, and source repository. Which protocols a product supports is not stated here; it is derived from capability-snapshot.json so that product pages and the Protocol Atlas can never disagree.",
+  "description": "Every Bitcoin Universe product with its role, live destination, documentation home, aliases, and source repository. Which protocols a product supports is derived from capability-snapshot.json so that product pages and the Protocol Atlas never disagree.",
   "products": [
     {
       "id": "core",
       "name": "Core",
       "tagline": "Explore the chain, hold a portfolio, and trade digital artifacts in one place.",
-      "role": "The explorer, portfolio, and marketplace application. Core is where assets are discovered, inspected, and traded, and it is the surface most protocol support is measured against.",
+      "role": "The explorer, portfolio, and marketplace application at bitcoinuniverse.io. Core is where assets are discovered, inspected, and traded, and it is the surface most protocol support is measured against.",
+      "category": "Application",
+      "availability": "available",
+      "aliases": ["bitcoin universe", "marketplace", "explorer", "portfolio"],
       "audiences": [
         "user",
         "collector",
         "app-developer"
       ],
       "chains": [
-        "bitcoin"
+        "bitcoin",
+        "dogecoin"
       ],
       "capabilitySurface": "main",
       "documentationRepository": "bitcoinuniverseio/docs-core",
       "documentationSite": "https://bitcoinuniverseio.github.io/docs-core/",
       "sourceRepository": "bitcoinuniverseio/core",
       "sourceVisibility": "private",
-      "liveUrl": "https://bitcoinuniverse.io",
+      "liveUrl": "https://bitcoinuniverse.io/",
       "statusEndpoints": [
         "https://api.bitcoinuniverse.io/health",
         "https://api.bitcoinuniverse.io/indexer-health"
@@ -27,29 +31,58 @@
     },
     {
       "id": "wallet",
-      "name": "Wallet",
-      "tagline": "Self-custody for Bitcoin digital artifacts, with approvals you can actually read.",
-      "role": "The browser wallet. It holds keys, separates payment outputs from asset-bearing outputs, and presents what a signature authorises before it is given.",
+      "name": "Universe Wallet",
+      "tagline": "Self-custody across Web Wallet, Chrome extension, and Shielded Wallet mode, with readable approvals and asset protection.",
+      "role": "The Universe wallet family: extension-free Universe Web Wallet at wallet.bitcoinuniverse.io, Universe Bitcoin Wallet Chrome MV3 extension, and the separate Universe Shielded Wallet custody mode.",
+      "category": "Wallet",
+      "availability": "available",
+      "aliases": [
+        "wallet",
+        "web wallet",
+        "universe web wallet",
+        "universe bitcoin wallet",
+        "chrome wallet",
+        "shielded wallet",
+        "universe shielded wallet",
+        "tapwallet"
+      ],
       "audiences": [
         "user",
-        "collector"
+        "collector",
+        "app-developer"
       ],
       "chains": [
-        "bitcoin"
+        "bitcoin",
+        "dogecoin",
+        "zcash"
       ],
       "capabilitySurface": "wallet",
       "documentationRepository": "bitcoinuniverseio/docs-wallet",
       "documentationSite": "https://bitcoinuniverseio.github.io/docs-wallet/",
       "sourceRepository": "bitcoinuniverseio/wallet",
       "sourceVisibility": "private",
-      "liveUrl": null,
-      "statusEndpoints": []
+      "liveUrl": "https://wallet.bitcoinuniverse.io/",
+      "chromeWebStoreUrl": "https://chromewebstore.google.com/detail/universe-bitcoin-wallet/fjalkkkbjffhgdoheannkodafhemfdba",
+      "statusEndpoints": [
+        "https://wallet.bitcoinuniverse.io/release.json"
+      ]
     },
     {
-      "id": "inscribe",
-      "name": "Inscribe",
-      "tagline": "Create on Bitcoin: files, text, tokens, and collections, with the cost shown before you commit.",
-      "role": "The creation studio. Inscribe builds the transactions that bring new artifacts and tokens into existence, across every protocol whose creation path is implemented.",
+      "id": "bitmap-universe",
+      "name": "Bitmap Universe",
+      "tagline": "Explore authentic Bitcoin districts, 3D land, Bitmap Worlds, local Studio authoring, and Bitmap Scout.",
+      "role": "The local-first Bitcoin district explorer and 3D world runtime. Public exploration and the flagship Genesis Observatory demo world are live at bitmap.bitcoinuniverse.io; Studio desktop authoring and Bitmap Scout are verified locally while owner pairing and publication remain gated on mainnet indexer readiness.",
+      "category": "Worlds",
+      "availability": "available",
+      "aliases": [
+        "bitmap",
+        "bitmap worlds",
+        "bitmap studio",
+        "bitmap universe studio",
+        "bitmap scout",
+        "genesis observatory",
+        "worlds"
+      ],
       "audiences": [
         "user",
         "collector",
@@ -58,19 +91,50 @@
       "chains": [
         "bitcoin"
       ],
+      "capabilitySurface": null,
+      "documentationRepository": "bitcoinuniverseio/docs-platform",
+      "documentationSite": "https://docs.bitcoinuniverse.io/products/bitmap-universe/",
+      "sourceRepository": "bitcoinuniverseio/bitmap-universe",
+      "sourceVisibility": "private",
+      "liveUrl": "https://bitmap.bitcoinuniverse.io/",
+      "statusEndpoints": [
+        "https://bitmap.bitcoinuniverse.io/bitmap-universe/v1/ready",
+        "https://bitmap.bitcoinuniverse.io/bitmap-universe/v1/status"
+      ]
+    },
+    {
+      "id": "inscribe",
+      "name": "Inscribe",
+      "tagline": "Create on Bitcoin and Dogecoin: files, text, tokens, and collections, with the cost shown before you commit.",
+      "role": "The creation studio. Inscribe builds the transactions that bring new artifacts and tokens into existence across every protocol whose creation path is implemented.",
+      "category": "Creation",
+      "availability": "available",
+      "aliases": ["inscribe studio", "creation studio", "mint"],
+      "audiences": [
+        "user",
+        "collector",
+        "app-developer"
+      ],
+      "chains": [
+        "bitcoin",
+        "dogecoin"
+      ],
       "capabilitySurface": "inscribe",
       "documentationRepository": "bitcoinuniverseio/docs-inscribe",
       "documentationSite": "https://bitcoinuniverseio.github.io/docs-inscribe/",
       "sourceRepository": "bitcoinuniverseio/inscribe",
       "sourceVisibility": "private",
-      "liveUrl": "https://inscribe.bitcoinuniverse.io",
+      "liveUrl": "https://inscribe.bitcoinuniverse.io/",
       "statusEndpoints": []
     },
     {
       "id": "stampdex",
       "name": "StampDEX",
-      "tagline": "A trading venue for Bitcoin Stamps and SRC-20.",
-      "role": "The Stamps marketplace surface, with its own order and settlement model distinct from the Core marketplace.",
+      "tagline": "A dedicated trading venue for Bitcoin Stamps and SRC-20.",
+      "role": "The Bitcoin Stamps and SRC-20 marketplace surface, with its own order and settlement model distinct from the Core marketplace.",
+      "category": "Marketplace",
+      "availability": "available",
+      "aliases": ["stamps marketplace", "src-20", "stamp dex"],
       "audiences": [
         "user",
         "collector",
@@ -84,14 +148,29 @@
       "documentationSite": "https://bitcoinuniverseio.github.io/docs-stampdex/",
       "sourceRepository": "bitcoinuniverseio/stampdex",
       "sourceVisibility": "private",
-      "liveUrl": "https://stampdex.fun",
-      "statusEndpoints": []
+      "liveUrl": "https://stampdex.fun/",
+      "statusEndpoints": [
+        "https://stamp.api.bitcoinuniverse.io/api/health"
+      ]
     },
     {
-      "id": "zerdinals-and-zrunes",
-      "name": "Zerdinals and Z-Runes",
-      "tagline": "Digital artifacts and fungible tokens native to Zcash.",
-      "role": "The Zcash application and its protocol family, including the ZordiScan explorer, with explicit treatment of transparent and shielded activity.",
+      "id": "zordinals",
+      "legacyIds": ["zerdinals-and-zrunes"],
+      "name": "Zordinals",
+      "tagline": "Digital artifacts, ZRunes, ZRC-20, ZKMap, and ZordiScan native to Zcash.",
+      "role": "The Zcash digital-artifact and token application at zordinals.run, covering Zordinals inscriptions, ZRunes v1, dual-reading ZRC-20, Collections, ZKMap, Zcash Names, and the ZordiScan explorer, with explicit transparent-versus-shielded boundaries.",
+      "category": "Zcash",
+      "availability": "available",
+      "aliases": [
+        "zerdinals",
+        "zerdinals and z-runes",
+        "zerdinals-and-zrunes",
+        "z-runes",
+        "zrunes",
+        "zrc-20",
+        "zordiscan",
+        "zkmap"
+      ],
       "audiences": [
         "user",
         "collector",
@@ -99,21 +178,25 @@
         "protocol-implementer"
       ],
       "chains": [
-        "zcash"
+        "zcash",
+        "bitcoin"
       ],
       "capabilitySurface": null,
       "documentationRepository": "bitcoinuniverseio/docs-zerdinals-and-zrunes",
-      "documentationSite": "https://bitcoinuniverseio.github.io/docs-zerdinals-and-zrunes/",
+      "documentationSite": "https://zordinals.run/docs-zerdinals-and-zrunes/",
       "sourceRepository": "bitcoinuniverseio/zerdinals-and-zrunes",
       "sourceVisibility": "private",
-      "liveUrl": "https://zrunes.io",
+      "liveUrl": "https://zordinals.run/",
       "statusEndpoints": []
     },
     {
       "id": "forked-felines",
       "name": "Forked Felines",
-      "tagline": "A collection held whole on Bitcoin.",
-      "role": "The collection: artwork, traits, provenance, minting, and the collector experience around it.",
+      "tagline": "A collection held whole on Bitcoin with on-chain artwork and provenance.",
+      "role": "The Forked Felines collection at forkedfelines.art: on-chain artwork, traits, provenance, minting, and the collector experience around it.",
+      "category": "Collection",
+      "availability": "available",
+      "aliases": ["forked felines art", "felines"],
       "audiences": [
         "user",
         "collector"
@@ -123,17 +206,20 @@
       ],
       "capabilitySurface": null,
       "documentationRepository": "bitcoinuniverseio/forked-felines-docs",
-      "documentationSite": "https://docs.forkedfelines.art",
+      "documentationSite": "https://docs.forkedfelines.art/",
       "sourceRepository": "bitcoinuniverseio/forked-felines",
       "sourceVisibility": "private",
-      "liveUrl": "https://forkedfelines.art",
+      "liveUrl": "https://forkedfelines.art/",
       "statusEndpoints": []
     },
     {
       "id": "drops",
       "name": "Drops",
-      "tagline": "Permanent media and agreements on an original carrier.",
-      "role": "The Drops application and the OP_DROP carrier beneath it, including Drop Pacts.",
+      "tagline": "Permanent media and agreements on the OP_DROP carrier.",
+      "role": "The Drops protocol family and the OP_DROP carrier beneath it, including Drop Pacts.",
+      "category": "Protocol",
+      "availability": "read-only",
+      "aliases": ["op_drop", "op-drop", "drop pacts"],
       "audiences": [
         "user",
         "collector",

@@ -1,0 +1,55 @@
+---
+title: Security, recovery and troubleshooting
+description: Emergency safety handbook, recovery phrase backup rules, browser storage eviction recovery, common wallet troubleshooting, and official support channels.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Purpose:** Protect your recovery phrases and digital artifacts across Universe Web Wallet and the Chrome extension, recover safely from common interruptions, and avoid scams.
+
+<Aside type="danger" title="Stop before acting if you suspect compromise">
+If you believe a recovery phrase, private key, or vault backup was exposed, **stop using that wallet for new deposits immediately**. Create a fresh wallet on a clean device with a new recovery phrase, verify your new receive address, and move remaining unprotected funds only after confirming you control the new backup. Never trust anyone offering "wallet recovery services" in direct messages.
+</Aside>
+
+## Non-negotiable safety rules
+
+1. **Never share your 12- or 24-word recovery phrase, private key, or `.json` backup password.** No Bitcoin Universe website, extension update, Discord moderator, Telegram bot, or support agent will ever ask for them.
+2. **Verify the exact origin every time:**
+   - Web Wallet: `https://wallet.bitcoinuniverse.io/`
+   - Core: `https://bitcoinuniverse.io/`
+   - Chrome Extension ID: `fjalkkkbjffhgdoheannkodafhemfdba`
+   - Verified directory: [https://bitcoinuniverse.io/links/](https://bitcoinuniverse.io/links/)
+3. **Test recovery before holding significant value:** Record your phrase offline (never in cloud notes or screenshots), verify the word order, and for Web Wallet also export an encrypted `.json` backup file stored safely offline.
+4. **Separate payment UTXOs from collectible UTXOs:** Keep plain BTC fee funding separate from addresses holding inscriptions, rare sats, Stamps, or Bitmap districts.
+
+## Recovering from browser eviction or a new device
+
+### Universe Web Wallet
+
+1. Open [https://wallet.bitcoinuniverse.io/](https://wallet.bitcoinuniverse.io/).
+2. Select the matching mode (**Bitcoin wallet** or **Shielded**; they use separate recovery phrases).
+3. Choose **Import a recovery phrase** (12 or 24 words) or **Restore a backup file** (`.json` vault export + original password).
+4. Set a fresh local encryption password and verify your derived address matches your saved record.
+
+### Universe Bitcoin Wallet (Chrome Extension)
+
+1. Install only the official Chrome Web Store item `fjalkkkbjffhgdoheannkodafhemfdba`.
+2. Choose **Import wallet** and enter your offline recovery phrase.
+3. Confirm the expected address appears before interacting with any dApp.
+
+## Common troubleshooting scenarios
+
+| Symptom | Likely cause | Safe next step |
+| --- | --- | --- |
+| **Web Wallet vanished after closing browser** | Private/Incognito session or browser cleared site data / IndexedDB | Restore from your offline recovery phrase or `.json` backup in a normal (non-private) browser window. |
+| **Balance or asset list says "Temporarily unavailable"** | First-party indexer or API read timed out | Do not assume funds are gone. Check [Live status](/status/live/) and wait for the indexer to resume; Universe never replaces an unavailable read with `0`. |
+| **Chrome extension shows "This build cannot send"** | Running a build whose protocol authorization bundle is unbound (`0 of 43` authorized) | Check **Settings -> About**. Use the live [Universe Web Wallet](/products/wallet/web-wallet/) or wait for the official signed Chrome Web Store release. |
+| **Mobile Safari signing flow interrupted** | Tab backgrounded or switched during broker handoff | Reopen the `bitcoinuniverse.io` tab or `wallet.bitcoinuniverse.io`; `recoverRequest` restores saved signatures without double-signing. |
+| **Transaction pending for a long time** | Network fee rate below current mempool clearing rate | Inspect the txid on a verified Bitcoin explorer before retrying; never blindly broadcast duplicate sends. |
+| **Shielded Wallet cannot send or receive** | Zero shielded profiles have passed release qualification | Expected behavior today. See [Universe Shielded Wallet](/products/wallet/shielded-wallet/). |
+
+## Getting official help
+
+- Report security vulnerabilities privately via [SECURITY.md](https://github.com/bitcoinuniverseio/.github/blob/main/SECURITY.md).
+- Join official community channels listed on [Getting help and community](/support/): Discord (`discord.gg/Tza3V9aNBx`), Telegram (`t.me/bitcoinunified`), and X (`x.com/bitcoinunified`).
+- For interactive approval practice and error diagnostics, use the Transaction Safety Lab and Answer Center on [docs-wallet](https://bitcoinuniverseio.github.io/docs-wallet/).

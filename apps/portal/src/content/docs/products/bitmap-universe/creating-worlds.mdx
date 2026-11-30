@@ -1,0 +1,54 @@
+---
+title: Creating and validating .bmu worlds
+description: Local project layout, owner-supplied asset rules, .bmu v1 POSIX USTAR package budgets, Blender export constraints, and safe handling of downloaded .blend files.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Purpose:** Structure, compile, optimize, and validate a local **`.bmu` v1** world package using Bitmap Universe Studio and Blender before hosted publication opens.
+
+**Prerequisites:** A local Blender installation, owner-supplied or properly licensed 3D assets (such as CC0-1.0 or original work), and familiarity with [Bitmap Universe Studio](/products/bitmap-universe/studio/).
+
+## Local project structure and `.bmu` v1 format
+
+A `.bmu` package (`specVersion: 1`) is an **uncompressed POSIX USTAR archive** structured deterministically so both Studio and server admission can verify every byte by SHA-256:
+
+```text
+my-world.bmu
+├── manifest.json                   # UTF-8 JSON, <= 64 KiB; revisionId = sha256(manifest.json)
+├── runtime/
+│   ├── <sha256>.glb                # Compiled Y-up glTF 2.0 binary runtime scene
+│   ├── <sha256>.webp               # 512px+ rendered preview image
+│   └── <sha256>.json               # Optional structured runtime scene / waypoint metadata
+└── source/
+    └── <sha256>.blend              # Packed editable Blender source retained for the owner
+```
+
+## Hard package budgets and allowed formats
+
+Every `.bmu` build is validated locally by `build_validate_local` (and enforced server-side during package admission) against strict safety and performance limits:
+
+| Limit / Rule | Enforced maximum or allowlist |
+| --- | --- |
+| **Total archive payload** | `128 MiB` |
+| **Archive members** | `128` files maximum |
+| **Single runtime media file** | `20 MiB` (`json`, `glb`, `gltf`, `png`, `webp`, `ktx2`, `wav`) |
+| **Editable `.blend` source file** | `64 MiB` (images packed internally; zero external links) |
+| **`manifest.json`** | `64 KiB` UTF-8 (`format: "bmu"`, `specVersion: 1`) |
+| **Geometry budget** | `150,000` triangles maximum (aim for `<= 40,000` triangles and `<= 8 MiB` GLB for smooth mobile viewing) |
+| **Texture resolution** | `2048px` maximum per dimension |
+| **Allowed glTF extensions** | Only `KHR_materials_emissive_strength`, `KHR_texture_transform`, `KHR_mesh_quantization`, `KHR_materials_unlit` |
+| **Prompt `.txt` attachments** | **Rejected by admission** to prevent leaking private AI prompts if a district transfers to a new owner |
+
+## World Build Compiler workflow
+
+1. **Author inside Blender:** Place scene objects inside clean collections (using `"BMU Managed"` when editing via Studio typed scene tools) with Y-up orientation and clean origin transforms.
+2. **Audit licenses:** Use only original geometry/textures or explicitly compatible open licenses (such as CC0-1.0) that you have the right to distribute.
+3. **Run headless export (`world_build`):** Studio invokes Blender in headless mode, packs textures into `source.blend`, exports the sanitized Y-up GLB, renders the preview image, and writes the deterministic `.bmu` archive.
+4. **Validate locally (`build_validate_local`):** Confirm `0` Khronos glTF validator errors, triangle counts within budget, and valid SHA-256 member references.
+
+## Safe handling of downloaded `.blend` files
+
+<Aside type="danger" title="Never enable auto-run Python scripts on untrusted .blend files">
+Blender `.blend` files can embed Python text datablocks, drivers, or OSL script shader nodes that execute arbitrary code if script auto-execution is enabled. Bitmap Universe Studio **refuses text datablocks, linked external libraries, drivers, and Script nodes** during compilation and launches Blender with script auto-execution disabled. If you open any `.blend` file manually in Blender, keep **Auto Run Python Scripts** unchecked in Blender Preferences.
+</Aside>

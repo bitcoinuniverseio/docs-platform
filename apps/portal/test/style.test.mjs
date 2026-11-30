@@ -1,24 +1,31 @@
-// House style, enforced rather than remembered.
+// House style, drift prevention, and asset hygiene, enforced in CI.
 //
-// Two rules are stated in the organization's instructions and were being broken
-// across the estate anyway, because a rule that lives only in a brief gets lost
-// the moment someone writes a page in a hurry. These run in CI.
-//
-//  1. No em dash character, anywhere. Use commas, colons, periods, parentheses.
-//  2. Never the word "canonical" in prose. Say authoritative, owning, official,
-//     or the source of truth. The HTML attribute rel="canonical" is required
-//     markup and is allowed.
-//
-// A third check catches the failure mode those rules exist to prevent: filler
-// that promises instead of documenting.
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+// Enforces:
+//  1. No em dash character, anywhere.
+//  2. Never the word "canonical" in prose (HTML rel="canonical" is allowed).
+//  3. No placeholder strings (coming soon, TODO, TBD, lorem ipsum).
+//  4. Zero active retired-domain or retired-invite URLs (zrunes.io,
+//     forked-felines.art, bitcoinuniverse.github.io, retired Discord invites).
+//  5. Every local /images/... reference exists in public/ and every <img> has
+//     non-empty alt text.
+//  6. Permanent Zordinals redirect rules remain present in public/.htaccess and
+//     fallback page src/pages/products/zerdinals-and-zrunes.astro.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const roots = [path.join(here, '..', 'src')];
+const portalRoot = path.join(here, '..');
+const roots = [path.join(portalRoot, 'src')];
 
 const EM_DASH = '—';
+
+const RETIRED_URL_PATTERNS = [
+  { label: 'retired zrunes.io link', regex: /https?:\/\/(?:www\.)?zrunes\.io\b/i },
+  { label: 'NXDOMAIN forked-felines.art link', regex: /https?:\/\/(?:www\.)?forked-felines\.art\b/i },
+  { label: 'old org bitcoinuniverse.github.io link', regex: /https?:\/\/bitcoinuniverse\.github\.io\b/i },
+  { label: 'retired Discord invite', regex: /(?:discord\.gg\/(?:zxdPJq68qn|Auq977wfM8)|t\.co\/kO4JjSAesO)/i },
+];
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir)) {
@@ -34,7 +41,7 @@ const problems = [];
 
 for (const file of files) {
   const text = readFileSync(file, 'utf8');
-  const rel = path.relative(path.join(here, '..'), file);
+  const rel = path.relative(portalRoot, file);
 
   text.split('\n').forEach((line, index) => {
     const where = `${rel}:${index + 1}`;
@@ -43,7 +50,6 @@ for (const file of files) {
       problems.push(`${where} uses an em dash: ${line.trim().slice(0, 90)}`);
     }
 
-    // Allow the HTML attribute, which is required markup, and nothing else.
     const withoutAttribute = line.replace(/rel=["']canonical["']/g, '');
     if (/canonical/i.test(withoutAttribute)) {
       problems.push(`${where} uses the word "canonical": ${line.trim().slice(0, 90)}`);
@@ -52,7 +58,46 @@ for (const file of files) {
     if (/\b(coming soon|TODO|TBD|lorem ipsum)\b/i.test(line)) {
       problems.push(`${where} contains placeholder text: ${line.trim().slice(0, 90)}`);
     }
+
+    for (const rule of RETIRED_URL_PATTERNS) {
+      if (rule.regex.test(line)) {
+        problems.push(`${where} contains ${rule.label}: ${line.trim().slice(0, 90)}`);
+      }
+    }
   });
+
+  // Verify local /images/... assets exist on disk in public/.
+  for (const match of text.matchAll(/["'`](\/images\/[A-Za-z0-9._/-]+)["'`]/g)) {
+    const assetPath = path.join(portalRoot, 'public', match[1].replace(/^\//, ''));
+    if (!existsSync(assetPath)) {
+      problems.push(`${rel} references missing image asset ${match[1]}`);
+    }
+  }
+
+  // Verify every <img> tag carries non-empty alt text.
+  for (const match of text.matchAll(/<img\b[^>]*>/gi)) {
+    const tag = match[0];
+    const altMatch = tag.match(/\balt=["']([^"']*)["']/i);
+    if (!altMatch || altMatch[1].trim().length < 5) {
+      problems.push(`${rel} has an <img> without descriptive alt text: ${tag.slice(0, 90)}`);
+    }
+  }
+}
+
+// Verify Zordinals permanent redirect coverage.
+const htaccessPath = path.join(portalRoot, 'public', '.htaccess');
+if (!existsSync(htaccessPath)) {
+  problems.push('public/.htaccess is missing');
+} else {
+  const htaccess = readFileSync(htaccessPath, 'utf8');
+  if (!htaccess.includes('products/zerdinals-and-zrunes') || !htaccess.includes('/products/zordinals/')) {
+    problems.push('public/.htaccess is missing the permanent /products/zerdinals-and-zrunes/ -> /products/zordinals/ redirect');
+  }
+}
+
+const fallbackRedirect = path.join(portalRoot, 'src', 'pages', 'products', 'zerdinals-and-zrunes.astro');
+if (!existsSync(fallbackRedirect)) {
+  problems.push('src/pages/products/zerdinals-and-zrunes.astro fallback redirect page is missing');
 }
 
 if (problems.length > 0) {
@@ -61,4 +106,4 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-console.log(`style: ${files.length} files clean`);
+console.log(`style: ${files.length} files clean (style, drift, assets, and redirects verified)`);

@@ -32,7 +32,7 @@
       "networks": ["mainnet", "testnet"],
       "blockTargetMinutes": 1.25,
       "finality": "Probabilistic.",
-      "dataCarriers": ["Transparent transaction data used by Zerdinals and Z-Runes"],
+      "dataCarriers": ["Transparent transaction data used by Zordinals, ZRunes, and ZRC-20"],
       "note": "Zcash has both transparent and shielded activity. Protocol records that depend on public data can only be derived from transparent activity, and this distinction is load-bearing rather than a detail."
     }
   ]
