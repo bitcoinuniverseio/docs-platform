@@ -14,3 +14,5 @@ description: Where to ask product questions, report documentation bugs, check av
 **Security problems**: use GitHub private vulnerability reporting on the affected repository, never a public issue. Full policy: [SECURITY.md](https://github.com/bitcoinuniverseio/.github/blob/main/SECURITY.md).
 
 **Documentation feedback**: every page has an edit link; small fixes as pull requests are welcome. For anything larger, the [content request template](https://github.com/bitcoinuniverseio/.github/tree/main/.github/ISSUE_TEMPLATE) asks the three questions we need answered.
+
+**Community and official links**: join the [Bitcoin Universe Discord](https://discord.gg/Tza3V9aNBx) for product help, protocol discussions, release updates, and events. You can also connect on [Telegram](https://t.me/bitcoinunified), follow updates on [X](https://x.com/bitcoinunified), or browse every verified first-party destination in the [Bitcoin Universe directory](https://bitcoinuniverse.io/links/). Genuine team members will never ask for seed phrases, recovery words, private keys, passwords, or authentication codes.
