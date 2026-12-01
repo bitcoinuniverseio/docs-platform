@@ -8,6 +8,9 @@ import capabilitySnapshot from '../data/capability-snapshot.json' with { type: '
 import protocolData from '../data/protocols.json' with { type: 'json' };
 import productData from '../data/products.json' with { type: 'json' };
 import chainData from '../data/chains.json' with { type: 'json' };
+import docsHealth from '../data/docs-health.json' with { type: 'json' };
+
+const healthByRepo = new Map(docsHealth.repositories.map((row) => [row.repository, row]));
 
 export const provenance = capabilitySnapshot.provenance;
 export const chains = chainData.chains;
@@ -79,10 +82,50 @@ function resolveSurfaces(capability) {
     .filter((surface) => surface.actions.length > 0);
 }
 
+
+function resolvePrimarySpecification(entry, capability) {
+  const explicit = entry.primarySpecification ?? null;
+  const repo = explicit?.repository ?? entry.repository ?? null;
+  const healthRow = repo ? (healthByRepo.get(repo) ?? null) : null;
+  const commitHash = explicit?.commitHash ?? healthRow?.commit ?? null;
+  const sourceRef = healthRow?.sourceRef ?? null;
+  const specRevision =
+    explicit?.specRevision ??
+    (commitHash
+      ? (sourceRef ? `${sourceRef}@${commitHash.slice(0, 12)}` : commitHash.slice(0, 12))
+      : null);
+  const url =
+    explicit?.url ??
+    entry.documentationSite ??
+    healthRow?.documentationUrl ??
+    (repo ? `https://github.com/${repo}` : null);
+  const commitUrl =
+    commitHash && repo ? `https://github.com/${repo}/commit/${commitHash}` : null;
+  const lastCheckedAt =
+    explicit?.lastCheckedAt ??
+    healthRow?.lastVerified ??
+    healthRow?.commitTimestamp ??
+    docsHealth.generatedAt ??
+    provenance.registryCommittedAt;
+
+  return {
+    title: explicit?.title ?? `${entry.name} Specification`,
+    url,
+    repository: repo,
+    specRevision,
+    commitHash,
+    commitUrl,
+    lastCheckedAt,
+    capabilityCommit: capability ? provenance.sourceCommit : null,
+    capabilityCheckedAt: capability ? provenance.registryCommittedAt : null,
+  };
+}
+
 function joinProtocol(entry) {
   const capability = entry.capabilityId ? (capabilities[entry.capabilityId] ?? null) : null;
   return {
     ...entry,
+    primarySpecification: resolvePrimarySpecification(entry, capability),
     capability,
     // A protocol is "supported somewhere" only if the product code says so.
     surfaces: resolveSurfaces(capability),
@@ -163,6 +206,24 @@ export function validateRegistry() {
     }
     if (!p.purpose || p.purpose.length < 20) {
       problems.push(`protocol ${p.id} has no usable purpose statement`);
+    }
+    const spec = p.primarySpecification;
+    if (!spec || typeof spec.url !== 'string' || !spec.url.startsWith('https://')) {
+      problems.push(`protocol ${p.id} has no primarySpecification.url`);
+    }
+    if (!spec?.specRevision || spec.specRevision.length < 4) {
+      problems.push(`protocol ${p.id} has no primarySpecification.specRevision`);
+    }
+    if (!spec?.lastCheckedAt || Number.isNaN(Date.parse(spec.lastCheckedAt))) {
+      problems.push(`protocol ${p.id} has invalid primarySpecification.lastCheckedAt`);
+    }
+    if (spec?.commitHash) {
+      if (!/^[0-9a-f]{40}$/.test(spec.commitHash)) {
+        problems.push(`protocol ${p.id} has malformed primarySpecification.commitHash`);
+      }
+      if (!spec.commitUrl || !spec.commitUrl.endsWith(`/commit/${spec.commitHash}`)) {
+        problems.push(`protocol ${p.id} has missing or mismatched primarySpecification.commitUrl`);
+      }
     }
   }
 

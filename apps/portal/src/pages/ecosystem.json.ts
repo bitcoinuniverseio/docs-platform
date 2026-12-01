@@ -72,6 +72,7 @@ export const GET: APIRoute = ({ site }) => {
       origin: protocol.origin,
       specificationRepository: protocol.repository,
       documentationSite: protocol.documentationSite,
+      primarySpecification: protocol.primarySpecification,
       universeImplementation: protocol.universeImplementation,
       portalUrl: `${SITE}/protocols/${protocol.id}/`,
       marketplace: protocol.marketplace

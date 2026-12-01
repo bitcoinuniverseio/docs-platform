@@ -28,6 +28,9 @@ const availability = protocol.marketplace
   ? AVAILABILITY_LABELS[protocol.marketplace.availability]
   : null;
 const shortCommit = provenance.sourceCommit.slice(0, 12);
+const spec = protocol.primarySpecification;
+const shortSpecCommit = spec.commitHash ? spec.commitHash.slice(0, 12) : null;
+const specCheckedDate = spec.lastCheckedAt.slice(0, 10);
 
 const originLine = (() => {
   const o = protocol.origin;
@@ -97,7 +100,51 @@ const originLine = (() => {
   <p>{originLine}</p>
   {protocol.origin.note && <p>{protocol.origin.note}</p>}
 
-  <h2 id="where-the-specification-lives">Where the specification lives</h2>
+  <h2 id="where-the-specification-lives">Primary specification and freshness</h2>
+  <dl class="facts">
+    <div>
+      <dt>Primary specification</dt>
+      <dd>
+        <a href={spec.url}>{spec.title}</a>
+      </dd>
+    </div>
+    <div>
+      <dt>Spec revision</dt>
+      <dd>
+        <code>{spec.specRevision}</code>
+      </dd>
+    </div>
+    {
+      spec.commitHash && spec.commitUrl && (
+        <div>
+          <dt>Pinned commit</dt>
+          <dd>
+            <a href={spec.commitUrl}>
+              <code>{shortSpecCommit}</code>
+            </a>
+          </dd>
+        </div>
+      )
+    }
+    <div>
+      <dt>Last checked (UTC)</dt>
+      <dd>
+        <time datetime={spec.lastCheckedAt}>{spec.lastCheckedAt}</time>
+      </dd>
+    </div>
+    {
+      spec.capabilityCommit && (
+        <div>
+          <dt>Core rules commit</dt>
+          <dd>
+            <a href={`https://github.com/${provenance.repository}/commit/${spec.capabilityCommit}`}>
+              <code>{shortCommit}</code>
+            </a>
+          </dd>
+        </div>
+      )
+    }
+  </dl>
   <p>
     {
       protocol.documentationSite && protocol.repository ? (
@@ -105,18 +152,19 @@ const originLine = (() => {
           The specification and reference documentation for {protocol.name} live in{' '}
           <a href={`https://github.com/${protocol.repository}`}>{protocol.repository}</a> and are
           published at <a href={protocol.documentationSite}>{protocol.documentationSite}</a>. That
-          site is the authority. This page exists so you can find it and compare it with the rest of
-          the estate.
+          site is the authority. This page exists so you can verify the pinned revision and compare
+          it with the rest of the estate.
         </>
       ) : protocol.documentationSite ? (
         <>
-          {protocol.specificationHome}. Related Bitcoin Universe product documentation is published
-          at <a href={protocol.documentationSite}>{protocol.documentationSite}</a>.
+          {protocol.specificationHome}. Primary reference: <a href={spec.url}>{spec.title}</a>{' '}
+          (last checked {specCheckedDate}). Related Bitcoin Universe product documentation is
+          published at <a href={protocol.documentationSite}>{protocol.documentationSite}</a>.
         </>
       ) : (
         <>
-          {protocol.name} has no Bitcoin Universe specification repository. Its specification is{' '}
-          {protocol.specificationHome}.
+          {protocol.name} is maintained upstream ({protocol.specificationHome}). Primary reference:{' '}
+          <a href={spec.url}>{spec.title}</a> (last checked {specCheckedDate}).
         </>
       )
     }
