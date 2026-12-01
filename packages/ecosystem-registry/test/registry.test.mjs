@@ -166,6 +166,22 @@ check('every registry protocol id is declarable in a manifest', async () => {
   );
 });
 
+check('every protocol publishes a primarySpecification with revision and lastCheckedAt', () => {
+  let pinnedCommitCount = 0;
+  for (const p of protocols) {
+    assert.ok(p.primarySpecification, `${p.id} missing primarySpecification`);
+    assert.match(p.primarySpecification.url, /^https:\/\//, `${p.id} primarySpecification.url must be https`);
+    assert.ok(p.primarySpecification.specRevision.length >= 4, `${p.id} missing specRevision`);
+    assert.ok(!Number.isNaN(Date.parse(p.primarySpecification.lastCheckedAt)), `${p.id} invalid lastCheckedAt`);
+    if (p.primarySpecification.commitHash) {
+      pinnedCommitCount += 1;
+      assert.match(p.primarySpecification.commitHash, /^[0-9a-f]{40}$/, `${p.id} invalid commitHash`);
+      assert.ok(p.primarySpecification.commitUrl?.includes(p.primarySpecification.commitHash), `${p.id} missing commitUrl`);
+    }
+  }
+  assert.ok(pinnedCommitCount >= 35, `expected >=35 commit-pinned specs, got ${pinnedCommitCount}`);
+});
+
 if (failures > 0) {
   console.error(`\n${failures} registry check(s) failed.`);
   process.exit(1);

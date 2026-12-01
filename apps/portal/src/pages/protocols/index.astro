@@ -65,6 +65,7 @@ function supportCell(protocol: Protocol) {
                 <th scope="col">Protocol</th>
                 <th scope="col">Carrier</th>
                 <th scope="col">Origin</th>
+                <th scope="col">Primary spec &amp; revision</th>
                 <th scope="col">In our products</th>
               </tr>
             </thead>
@@ -81,6 +82,21 @@ function supportCell(protocol: Protocol) {
                       : protocol.origin.kind === 'universe-view'
                         ? 'Universe read path'
                         : (protocol.origin.creator ?? 'External')}
+                  </td>
+                  <td>
+                    <a href={protocol.primarySpecification.url}>{protocol.primarySpecification.title}</a>
+                    <br />
+                    {protocol.primarySpecification.commitUrl ? (
+                      <a href={protocol.primarySpecification.commitUrl}>
+                        <code>{protocol.primarySpecification.specRevision}</code>
+                      </a>
+                    ) : (
+                      <code>{protocol.primarySpecification.specRevision}</code>
+                    )}
+                    {' · '}
+                    <time datetime={protocol.primarySpecification.lastCheckedAt}>
+                      {protocol.primarySpecification.lastCheckedAt.slice(0, 10)}
+                    </time>
                   </td>
                   <td>{supportCell(protocol)}</td>
                 </tr>

@@ -44,6 +44,7 @@ function protocolSummary(p) {
     origin: p.origin.kind === 'universe-original' ? 'Bitcoin Universe' : (p.origin.creator ?? 'external'),
     documentationSite: p.documentationSite,
     specificationRepository: p.repository,
+    primarySpecification: p.primarySpecification,
     universeImplementation: p.universeImplementation,
     portalUrl: `${SITE}/protocols/${p.id}/`,
     marketplaceAvailability: p.marketplace?.availability ?? null,

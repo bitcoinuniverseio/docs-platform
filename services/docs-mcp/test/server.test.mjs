@@ -41,6 +41,9 @@ await check('search finds a protocol by alias rather than only by name', () => {
 await check('get_protocol returns the reason an action is not implemented', () => {
   const payload = callTool('get_protocol', { id: 'runes' });
   assert.equal(payload.marketplace.availability, 'read-only');
+  assert.ok(payload.primarySpecification?.url?.startsWith('https://'), 'expected primarySpecification.url');
+  assert.match(payload.primarySpecification?.commitHash ?? '', /^[0-9a-f]{40}$/, 'expected pinned commitHash for runes');
+  assert.ok(!Number.isNaN(Date.parse(payload.primarySpecification?.lastCheckedAt ?? '')), 'expected valid lastCheckedAt');
   const buy = payload.marketplace.notImplemented.find((entry) => entry.action === 'buy');
   assert.ok(buy, 'expected buy to be listed as not implemented');
   assert.ok(buy.reason.length > 20, 'expected a substantive reason');

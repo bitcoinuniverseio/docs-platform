@@ -41,6 +41,18 @@ export interface MarketplacePolicy {
   [key: string]: unknown;
 }
 
+export interface PrimarySpecification {
+  title: string;
+  url: string;
+  repository: string | null;
+  specRevision: string;
+  commitHash: string | null;
+  commitUrl: string | null;
+  lastCheckedAt: string;
+  capabilityCommit: string | null;
+  capabilityCheckedAt: string | null;
+}
+
 export interface Protocol {
   id: string;
   name: string;
@@ -49,6 +61,7 @@ export interface Protocol {
   purpose: string;
   operations: string[];
   documentationSite?: string | null;
+  primarySpecification: PrimarySpecification;
   universeImplementation?: string | null;
   capabilityId?: string | null;
   origin: {

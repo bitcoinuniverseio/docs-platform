@@ -93,7 +93,8 @@ export const GET: APIRoute = ({ site }) => {
       : protocol.universeImplementation
         ? 'indexed, no trade path'
         : 'documented only';
-    const site = protocol.documentationSite ? ` Specification: ${protocol.documentationSite}` : '';
+    const spec = protocol.primarySpecification;
+    const site = spec ? ` Primary spec: ${spec.url} (revision ${spec.specRevision}, checked ${spec.lastCheckedAt.slice(0, 10)})` : '';
     lines.push(
       `- [${protocol.name}](${SITE}/protocols/${protocol.id}/): ${protocol.chain}, carried by ${protocol.carrier}. In our products: ${availability}.${site}`,
     );

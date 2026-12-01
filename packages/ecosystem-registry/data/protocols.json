@@ -22,7 +22,15 @@
       "repository": null,
       "documentationSite": null,
       "specificationHome": "Ordinal theory handbook, maintained upstream",
-      "universeImplementation": "bitcoinuniverseio/index-ordinals and a Universe-operated ord server"
+      "universeImplementation": "bitcoinuniverseio/index-ordinals and a Universe-operated ord server",
+      "primarySpecification": {
+        "title": "Ordinal Theory Handbook",
+        "url": "https://docs.ordinals.com/",
+        "repository": "ordinals/ord",
+        "specRevision": "master@75db9a12d053",
+        "commitHash": "75db9a12d05392577cb5a3c37234cb6d111a784f",
+        "lastCheckedAt": "2026-12-01T01:30:00Z"
+      }
     },
     {
       "id": "brc20",
@@ -111,7 +119,15 @@
       "repository": null,
       "documentationSite": null,
       "specificationHome": "bitcoinuniverseio/btc_stamps and bitcoinuniverseio/stampchain.io",
-      "universeImplementation": "bitcoinuniverseio/index-stamps and bitcoinuniverseio/btc_stamps"
+      "universeImplementation": "bitcoinuniverseio/index-stamps and bitcoinuniverseio/btc_stamps",
+      "primarySpecification": {
+        "title": "Bitcoin Stamps Protocol Specification",
+        "url": "https://github.com/mikeinspace/stamps",
+        "repository": "mikeinspace/stamps",
+        "specRevision": "main@42a067c1a980",
+        "commitHash": "42a067c1a98097f36fd84e782e076619bfd06afa",
+        "lastCheckedAt": "2026-12-01T01:30:00Z"
+      }
     },
     {
       "id": "src20",
@@ -408,7 +424,15 @@
       "repository": null,
       "documentationSite": null,
       "specificationHome": "Maintained upstream by the Trac ecosystem",
-      "universeImplementation": "bitcoinuniverseio/index-dmt"
+      "universeImplementation": "bitcoinuniverseio/index-dmt",
+      "primarySpecification": {
+        "title": "Trac / Digital Matter Theory Documentation",
+        "url": "https://docs.trac.network/",
+        "repository": null,
+        "specRevision": "living-spec (docs.trac.network)",
+        "commitHash": null,
+        "lastCheckedAt": "2026-12-01T01:30:00Z"
+      }
     },
     {
       "id": "bitmap",
@@ -430,7 +454,15 @@
       "repository": null,
       "documentationSite": "https://docs.bitcoinuniverse.io/products/bitmap-universe/",
       "specificationHome": "Maintained upstream by the Bitmap community; Bitmap Universe product documentation lives on this portal",
-      "universeImplementation": "bitcoinuniverseio/index-bitmap"
+      "universeImplementation": "bitcoinuniverseio/index-bitmap",
+      "primarySpecification": {
+        "title": "Bitmap Theory Standard",
+        "url": "https://gitbook.bitmap.land/",
+        "repository": null,
+        "specRevision": "living-spec (gitbook.bitmap.land)",
+        "commitHash": null,
+        "lastCheckedAt": "2026-12-01T01:30:00Z"
+      }
     },
     {
       "id": "unat",
@@ -452,7 +484,15 @@
       "repository": null,
       "documentationSite": null,
       "specificationHome": "Maintained upstream",
-      "universeImplementation": "bitcoinuniverseio/index-unat"
+      "universeImplementation": "bitcoinuniverseio/index-unat",
+      "primarySpecification": {
+        "title": "Digital Matter Theory (UNAT) Specification",
+        "url": "https://digital-matter-theory.gitbook.io/digital-matter-theory",
+        "repository": null,
+        "specRevision": "living-spec (digital-matter-theory.gitbook.io)",
+        "commitHash": null,
+        "lastCheckedAt": "2026-12-01T01:30:00Z"
+      }
     },
     {
       "id": "names",
@@ -474,7 +514,15 @@
       "repository": null,
       "documentationSite": null,
       "specificationHome": "Maintained upstream",
-      "universeImplementation": "bitcoinuniverseio/index-names"
+      "universeImplementation": "bitcoinuniverseio/index-names",
+      "primarySpecification": {
+        "title": "Sats Names Standard",
+        "url": "https://docs.satsnames.org/",
+        "repository": null,
+        "specRevision": "living-spec (docs.satsnames.org)",
+        "commitHash": null,
+        "lastCheckedAt": "2026-12-01T01:30:00Z"
+      }
     },
     {
       "id": "block20",
@@ -656,7 +704,12 @@
       "repository": null,
       "documentationSite": null,
       "specificationHome": "bitcoinuniverseio/ord-dogecoin",
-      "universeImplementation": "bitcoinuniverseio/ord-dogecoin"
+      "universeImplementation": "bitcoinuniverseio/ord-dogecoin",
+      "primarySpecification": {
+        "title": "Doginals Reference Implementation (ord-dogecoin)",
+        "url": "https://github.com/bitcoinuniverseio/ord-dogecoin",
+        "repository": "bitcoinuniverseio/ord-dogecoin"
+      }
     },
     {
       "id": "drc20",
@@ -679,7 +732,12 @@
       "repository": null,
       "documentationSite": null,
       "specificationHome": "bitcoinuniverseio/ord-dogecoin",
-      "universeImplementation": "bitcoinuniverseio/ord-dogecoin"
+      "universeImplementation": "bitcoinuniverseio/ord-dogecoin",
+      "primarySpecification": {
+        "title": "DRC-20 Reference Implementation (ord-dogecoin)",
+        "url": "https://github.com/bitcoinuniverseio/ord-dogecoin",
+        "repository": "bitcoinuniverseio/ord-dogecoin"
+      }
     },
     {
       "id": "dunes",
@@ -703,7 +761,12 @@
       "repository": null,
       "documentationSite": null,
       "specificationHome": "bitcoinuniverseio/ord-dogecoin",
-      "universeImplementation": "bitcoinuniverseio/ord-dogecoin"
+      "universeImplementation": "bitcoinuniverseio/ord-dogecoin",
+      "primarySpecification": {
+        "title": "Dunes Reference Implementation (ord-dogecoin)",
+        "url": "https://github.com/bitcoinuniverseio/ord-dogecoin",
+        "repository": "bitcoinuniverseio/ord-dogecoin"
+      }
     },
     {
       "id": "cat20",
@@ -726,7 +789,15 @@
       "repository": null,
       "documentationSite": null,
       "specificationHome": "Maintained upstream",
-      "universeImplementation": "bitcoinuniverseio/index-cat20"
+      "universeImplementation": "bitcoinuniverseio/index-cat20",
+      "primarySpecification": {
+        "title": "CAT-20 Covenant Attested Token Specification",
+        "url": "https://github.com/CATProtocol/cat-token-box",
+        "repository": "CATProtocol/cat-token-box",
+        "specRevision": "main@8d5aeee7484b",
+        "commitHash": "8d5aeee7484bacc33d0014b44503c0b59d39aaff",
+        "lastCheckedAt": "2026-12-01T01:30:00Z"
+      }
     },
     {
       "id": "cat721",
@@ -749,7 +820,15 @@
       "repository": null,
       "documentationSite": null,
       "specificationHome": "Maintained upstream",
-      "universeImplementation": "bitcoinuniverseio/index-cat20"
+      "universeImplementation": "bitcoinuniverseio/index-cat20",
+      "primarySpecification": {
+        "title": "CAT-721 Covenant Attested NFT Specification",
+        "url": "https://github.com/CATProtocol/cat721-cli",
+        "repository": "CATProtocol/cat721-cli",
+        "specRevision": "main@3e4b5d6c9525",
+        "commitHash": "3e4b5d6c95255971f22190778a6a2b4e2b1886ee",
+        "lastCheckedAt": "2026-12-01T01:30:00Z"
+      }
     },
     {
       "id": "rare_sats",
@@ -771,7 +850,15 @@
       "repository": null,
       "documentationSite": null,
       "specificationHome": "Ordinal theory handbook, maintained upstream",
-      "universeImplementation": "Universe-operated ord server"
+      "universeImplementation": "Universe-operated ord server",
+      "primarySpecification": {
+        "title": "Ordinal Theory Handbook (Rarity Overview)",
+        "url": "https://docs.ordinals.com/overview.html",
+        "repository": "ordinals/ord",
+        "specRevision": "master@75db9a12d053",
+        "commitHash": "75db9a12d05392577cb5a3c37234cb6d111a784f",
+        "lastCheckedAt": "2026-12-01T01:30:00Z"
+      }
     },
     {
       "id": "ordex",
@@ -957,7 +1044,15 @@
       "repository": null,
       "documentationSite": null,
       "specificationHome": "Bitcoin Core and the BIP process, maintained upstream",
-      "universeImplementation": "Universe-operated Bitcoin Core nodes"
+      "universeImplementation": "Universe-operated Bitcoin Core nodes",
+      "primarySpecification": {
+        "title": "Bitcoin Improvement Proposals (BIPs)",
+        "url": "https://github.com/bitcoin/bips",
+        "repository": "bitcoin/bips",
+        "specRevision": "master@8455d73ddfd7",
+        "commitHash": "8455d73ddfd763c1057e176d4919b0b061c786f6",
+        "lastCheckedAt": "2026-12-01T01:30:00Z"
+      }
     }
   ]
 }
