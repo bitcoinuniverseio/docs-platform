@@ -293,6 +293,6 @@ Verify updated public docs pages on desktop and mobile; verify all product and e
 - Public copy does not expose private information, unqualified features, unsupported guarantees or internal development notes.
 - Record exact commits, checks, screenshots, live URLs and remaining external blockers. Keep unresolved deliverables active or explicitly tracked; do not claim completion without evidence.
 
-Move this task to prompts/tasks/active/ before starting, deliver in independently verifiable batches, and move it to prompts/tasks/completed/ only after all agreed documentation work is implemented, tested, deployed and independently verified. Keep status synchronized with GitHub. Preserve all ongoing work.
+Claim the permanent task on GitHub before starting, deliver in independently verifiable batches, and set STATUS to completed in the permanent task file only after all agreed documentation work is implemented, tested, deployed and independently verified. Keep status synchronized with GitHub. Preserve all ongoing work.
 
 Maximum accuracy. Maximum visual quality. Maximum discoverability. Minimum friction. No outdated documentation.
