@@ -1,5 +1,13 @@
 # Bitcoin Universe Docs: ecosystem-wide content refresh, design overhaul and new product documentation
 
+STATUS: active
+OWNER: legacy-owner-unconfirmed
+UPDATED: 2026-12-11T11:26:31Z
+DONE: See retained progress and requirements below.
+NEXT: Continue with the currently assigned execution. Confirm the previous execution has stopped before taking over.
+BLOCKER: Confirm the current execution and owner before attempting a takeover.
+REF: [Previous task and checkpoints](https://github.com/bitcoinuniverseio/docs-platform/blob/9ec1dbec45a2f352b336d0d63f08d106fc19971a/prompts/tasks/active/2026-11-30-universe-docs-ecosystem-refresh-wallets-bitmap-worlds-and-design.md)
+
 Status: Active
 Priority: P1
 Created: 2026-11-30
