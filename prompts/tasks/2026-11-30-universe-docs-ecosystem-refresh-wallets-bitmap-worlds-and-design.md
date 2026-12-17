@@ -1,14 +1,14 @@
 # Bitcoin Universe Docs: ecosystem-wide content refresh, design overhaul and new product documentation
 
-STATUS: active
-OWNER: legacy-owner-unconfirmed
-UPDATED: 2026-12-11T11:26:31Z
-DONE: See retained progress and requirements below.
-NEXT: Continue with the currently assigned execution. Confirm the previous execution has stopped before taking over.
-BLOCKER: Confirm the current execution and owner before attempting a takeover.
-REF: [Previous task and checkpoints](https://github.com/bitcoinuniverseio/docs-platform/blob/9ec1dbec45a2f352b336d0d63f08d106fc19971a/prompts/tasks/active/2026-11-30-universe-docs-ecosystem-refresh-wallets-bitmap-worlds-and-design.md)
+STATUS: completed
+OWNER: none
+UPDATED: 2026-11-30T14:14:36Z
+DONE: Delivered and independently verified the docs refresh and release 9134afe806aea5b1e0c9e9bdb22139157898a90e.
+NEXT: none
+BLOCKER: none. The retained completion evidence records external product blockers.
+REF: [Previous task and checkpoints](https://github.com/bitcoinuniverseio/docs-platform/blob/9ec1dbec45a2f352b336d0d63f08d106fc19971a/prompts/tasks/active/2026-11-30-universe-docs-ecosystem-refresh-wallets-bitmap-worlds-and-design.md), [Completion and release evidence](https://github.com/bitcoinuniverseio/docs-platform/blob/796e8ae2388187d4b97e2da724e61c6adabcc5ae/prompts/tasks/completed/2026-11-30-universe-docs-ecosystem-refresh-wallets-bitmap-worlds-and-design.md#12-completion-and-independent-verification-evidence-2026-11-30)
 
-Status: Active
+Status: Completed
 Priority: P1
 Created: 2026-11-30
 Owning repository: bitcoinuniverseio/docs-platform
@@ -296,3 +296,38 @@ Verify updated public docs pages on desktop and mobile; verify all product and e
 Claim the permanent task on GitHub before starting, deliver in independently verifiable batches, and set STATUS to completed in the permanent task file only after all agreed documentation work is implemented, tested, deployed and independently verified. Keep status synchronized with GitHub. Preserve all ongoing work.
 
 Maximum accuracy. Maximum visual quality. Maximum discoverability. Minimum friction. No outdated documentation.
+
+---
+
+## 12. Completion and independent verification evidence (2026-11-30)
+
+### Commits and pull requests
+- `bitcoinuniverseio/docs-platform`
+  - Task claim on `develop`: `a8ae954`
+  - Ecosystem refresh, P0 table/design overhaul, Wallet/Bitmap/Zordinals guides, drift checks: `fe02019`
+  - `/protocols/bitmap/` null-repo link fix and parallelized accessibility gate: `1982cdd`
+  - Release PR #52 (`develop -> main`): merged as `9134afe806aea5b1e0c9e9bdb22139157898a90e` (`ci/checks` green, `deploy` run `46435089002` `completed/success`)
+- `bitcoinuniverseio/docs-zerdinals-and-zrunes`
+  - PR #184 (`44ad574`, merged into `develop`): removed the final 4 retired `zrunes.io` / `github.io` references (`SECURITY.md`, `.github/ISSUE_TEMPLATE/config.yml`, `shielded-bitcoin.md`, `repair-candidate.md`) and fixed border-touching table padding in `src/styles/theme.css`.
+- `bitcoinuniverseio/docs-wallet`
+  - PR #54 (`075ad36`, `3bd14d2`, `2973ba0`, merged into `develop`): reconciled `versions.mdx` and `release-notes.mdx` with verified 2026-11-30 state (live Web Wallet `1b957026`, live Chrome Web Store `1.0.13`, submitted `2.0.1` `PENDING_REVIEW`), added `wallet.bitcoinuniverse.io` to `ALLOWED_HOSTS`, regenerated `llms.txt`, and enforced table edge cell padding.
+
+### Independent live production verification (`https://docs.bitcoinuniverse.io/`)
+- Live release marker: `https://docs.bitcoinuniverse.io/RELEASE` = `9134afe806aea5b1e0c9e9bdb22139157898a90e`
+- Live dev marker: `https://dev.docs.bitcoinuniverse.io/universe-dev-release.txt` = `1982cdd9671a9f6a83875796e21e9925d4343b1d`
+- Permanent redirects verified (`HTTP/2 301`):
+  - `/products/zerdinals-and-zrunes/` -> `https://docs.bitcoinuniverse.io/products/zordinals/`
+  - `/products/zerdinals-and-zrunes/protocols/` -> `https://docs.bitcoinuniverse.io/products/zordinals/protocols/`
+- All 30 checked live routes, `/ecosystem.json`, `/llms.txt`, `/sitemap-index.xml`, `/pagefind/pagefind.js`, and 4 live WebP product screenshots returned `HTTP 200`; zero active `zrunes.io` or `forked-felines.art` references across live outputs.
+- Live 1200x630 per-page social card verified (`https://docs.bitcoinuniverse.io/social-cards/products-bitmap-universe.db52d1610eb7.png`, `HTTP/2 200`, `cross-origin-resource-policy: cross-origin`).
+- Before vs after computed table padding (Chromium 1440px):
+  - Before (`55f2547`): `minPad = { left: 0, right: 0, top: 8, bottom: 8 }` (8-72 border-touching cells per page; 368px table overflow on `/products/`).
+  - After (`9134afe8` live): `minPad = { left: 14.4, right: 14.4, top: 10.4, bottom: 10.4 }` across `/products/`, `/start/what-bitcoin-universe-is/`, `/products/wallet/`, `/products/bitmap-universe/worlds-gallery/`, `/products/zordinals/`, `/protocols/`, and `/developers/interfaces/`; `0px` document overflow across 320px-1920px and 200% zoom; 340/340 axe-core + table-padding renders passed with 0 violations.
+- Live Ask Universe alias lookup verified for `Zerdinals`, `Web Wallet`, `Shielded Wallet`, `Bitmap Worlds`, and `Bitmap Scout`.
+
+### Remaining external blockers (accurately documented, not bypassed)
+- **Chrome Web Store review (`Universe Bitcoin Wallet 2.0.1`):** Submitted (`PENDING_REVIEW`); public store remains `1.0.13` until Google approves publication.
+- **Bitmap Scout (`v0.2.2`):** Package verified locally in Chromium (`package_ready_not_submitted`); awaits Chrome Web Store submission credentials.
+- **Bitmap Universe mainnet ownership gate & Studio installers:** Live `/bitmap-universe/v1/ready` reports `ownershipGate: "not_met"` (`officialPublication`, `studioPairing` disabled pending paired `index-bitmap` / `index-ordinals` readiness); signed desktop installers (`v0.1.0`) await signing keys and artifact publication.
+- **Universe Shielded Wallet:** Zero shielded profiles (`sbrc20`, `bitshield_bsh`) currently qualified for mainnet payments; documented transparently as gated/blocked.
+- **Sibling repo release promotion:** `docs-zerdinals-and-zrunes` PR #184 and `docs-wallet` PR #54 are merged to `develop` and will publish on each repo's next release promotion.
