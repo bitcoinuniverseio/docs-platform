@@ -234,6 +234,7 @@ const originLine = (() => {
           </a>{' '}
           for full verification rules and golden vectors.
         </p>
+        <div class="fee-table-scroll">
         <table>
           <thead>
             <tr>
@@ -248,22 +249,23 @@ const originLine = (() => {
               <td>Marketplace Trade (Buyer)</td>
               <td>{feePolicy.trade.buyerBps / 100}% ({feePolicy.trade.buyerBps} bps)</td>
               <td>Added to gross price <code>P + F</code>; <code>{feePolicy.trade.formula}</code> ({feePolicy.trade.rounding})</td>
-              <td><code>{feePolicy.mainnetRecipient.address}</code></td>
+              <td><code class="fee-addr">{feePolicy.mainnetRecipient.address}</code></td>
             </tr>
             <tr>
               <td>Marketplace Trade (Seller)</td>
               <td>{feePolicy.trade.sellerBps / 100}% ({feePolicy.trade.sellerBps} bps)</td>
               <td>Deducted from seller PSBT payout <code>P - F</code> before signature; aggregated <code>F + F</code> output</td>
-              <td><code>{feePolicy.mainnetRecipient.address}</code></td>
+              <td><code class="fee-addr">{feePolicy.mainnetRecipient.address}</code></td>
             </tr>
             <tr>
               <td>Inscribe Mint Operation</td>
               <td>{feePolicy.mint.flatFeeSatsPerOperation.toLocaleString('en-US')} sats flat</td>
               <td>Once per logical mint operation (1, 2, or 1,000 mints = {feePolicy.mint.flatFeeSatsPerOperation.toLocaleString('en-US')} sats); 0 sats for reads, estimates, or transfers</td>
-              <td><code>{feePolicy.mainnetRecipient.address}</code></td>
+              <td><code class="fee-addr">{feePolicy.mainnetRecipient.address}</code></td>
             </tr>
           </tbody>
         </table>
+        </div>
       </>
     ) : (
       <>
@@ -331,6 +333,15 @@ const originLine = (() => {
   .facts dd {
     margin: 0.15rem 0 0;
     color: var(--sl-color-white);
+  }
+  .fee-table-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+  .fee-addr {
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .provenance {
     font-size: var(--sl-text-sm);
