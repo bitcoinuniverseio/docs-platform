@@ -39,7 +39,7 @@ await check('search finds a protocol by alias rather than only by name', () => {
 });
 
 await check('get_protocol returns the reason an action is not implemented', () => {
-  const payload = callTool('get_protocol', { id: 'runes' });
+  const payload = callTool('get_protocol', { id: 'dust20' });
   assert.equal(payload.marketplace.availability, 'read-only');
   const buy = payload.marketplace.notImplemented.find((entry) => entry.action === 'buy');
   assert.ok(buy, 'expected buy to be listed as not implemented');
@@ -47,15 +47,15 @@ await check('get_protocol returns the reason an action is not implemented', () =
 });
 
 await check('get_capability does not claim a read-only protocol can be bought', () => {
-  const payload = callTool('get_capability', { protocol: 'runes', action: 'buy' });
+  const payload = callTool('get_capability', { protocol: 'dust20', action: 'buy' });
   assert.equal(payload.implemented, false);
   assert.ok(payload.reasonNotImplemented, 'expected a recorded reason');
 });
 
 await check('get_capability still reports creation paths for a read-only protocol', () => {
-  // Runes cannot be traded in Core but can still be etched in Inscribe. A tool
+  // DUST-20 cannot be traded in Core but can still be minted in Inscribe. A tool
   // that conflated the two would give a wrong answer to a builder.
-  const payload = callTool('get_capability', { protocol: 'runes', action: 'etch' });
+  const payload = callTool('get_capability', { protocol: 'dust20', action: 'mint' });
   assert.equal(payload.implemented, true);
   assert.ok(payload.implementedIn.includes('Inscribe'));
 });
@@ -104,7 +104,7 @@ await check('server answers initialize, tools/list, and tools/call over stdio', 
     jsonrpc: '2.0',
     id: 3,
     method: 'tools/call',
-    params: { name: 'get_capability', arguments: { protocol: 'runes', action: 'buy' } },
+    params: { name: 'get_capability', arguments: { protocol: 'dust20', action: 'buy' } },
   });
 
   await new Promise((resolve) => {
