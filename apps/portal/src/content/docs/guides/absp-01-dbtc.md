@@ -210,26 +210,30 @@ Client / Agent             Core API (/api/absp/*)             Policy & Verificat
 
 ### Read-Only API Endpoints & Agent Tools
 
-All atomic token amounts are serialized as **base-10 JSON integer strings** (`18` decimals) to avoid IEEE-754 precision loss.
+All atomic token amounts are serialized as **base-10 JSON integer strings** (`18` decimals) to avoid IEEE-754 precision loss. On Core development staging, API routes are served under `/dev-api/absp/*` (never `/api/absp/*`, which resolves to the SPA shell).
 
-| Method & Route | Purpose | Auth / Limits |
+| Method & Route (Core Gateway) | Purpose | Auth / Limits |
 | :--- | :--- | :--- |
-| `GET /api/absp/dbtc` | Verified contract metadata, provenance, and capabilities | Public read-only, rate-limited |
-| `GET /api/absp/dbtc/issuance` | Issuance status (`mintable: false`, `remainingMintableAtomic: "0"`) | Public read-only |
-| `POST /api/absp/dbtc/simulate` | Exact `DBTC.sol` direct vs routed fee-on-transfer simulator | Public read-only |
-| `GET /api/absp/dbtc/replay` | Reproducible genesis-to-checkpoint replay verification vectors | Public read-only |
-| `POST /api/absp/dbtc/mint` (guarded) | Always returns HTTP `400` with `code: "fixed_supply"` and `0` fee | Hard-denied |
+| `GET /dev-api/absp/assets` | Protocol-wide catalog with `view`, `search`, `interval` (`1h/24h/7d/30d`), `sort`, `dir`, `verification`, `mintable`, `priced`, `minHolders`, numeric ranges, `limit`, and opaque `cursor` | Public read-only, rate-limited |
+| `GET /dev-api/absp/asset` | Verified contract metadata, provenance, and capabilities by `chain` + `address` | Public read-only |
+| `GET /dev-api/absp/dbtc/issuance` | Issuance status (`mintable: false`, `remainingMintableAtomic: "0"`, `universeMintFeeSats: 0`) | Public read-only |
+| `GET /dev-api/absp/capabilities` | Per-operation capability availability matrix and explicit reasons | Public read-only |
+| `POST /dev-api/absp/simulate-transfer` | Exact `DBTC.sol` direct vs routed fee-on-transfer simulator | Public read-only |
+| `POST /dev-api/absp/mint` (guarded) | Always returns HTTP `400` JSON with `code: "fixed_supply"` and `0` fee | Hard-denied |
 
 #### Sample Tested Request & Fixture-Labeled Response
 
 ```bash
-curl -sS https://dev.bitcoinuniverse.io/api/absp/dbtc/issuance
+curl -sS https://dev.bitcoinuniverse.io/dev-api/absp/dbtc/issuance
 ```
 
 ```json
 {
-  "dataOrigin": "pinned-verification-fixture",
+  "schemaVersion": "universe.absp-api/1",
   "chain": "eip155:56",
+  "chainId": 56,
+  "liveIndexed": false,
+  "dataMode": "pinned-verified-fixture",
   "address": "0x7304a271349E3bC007C1D8841B5E6584d866DcCB",
   "symbol": "DBTC",
   "decimals": 18,
