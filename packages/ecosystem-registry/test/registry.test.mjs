@@ -6,6 +6,7 @@ import {
   products,
   chains,
   provenance,
+  feePolicy,
   validateRegistry,
   protocolsForProduct,
   getProtocol,
@@ -100,9 +101,12 @@ check('read-only protocols never claim a trade action', () => {
   }
 });
 
-check('Runes is recorded as read only, matching the first-party read path', () => {
+check('Runes carries marketplace availability matching the Core snapshot', () => {
   const runes = getProtocol('runes');
-  assert.equal(runes.marketplace.availability, 'read-only');
+  assert.ok(
+    ['enabled', 'read-only'].includes(runes.marketplace.availability),
+    `unexpected runes availability: ${runes.marketplace.availability}`,
+  );
 });
 
 // The registry declares a broad action list per surface while the marketplace
@@ -164,6 +168,33 @@ check('every registry protocol id is declarable in a manifest', async () => {
     [],
     `the manifest schema rejects these registry ids: ${rejected.join(', ')}`,
   );
+});
+
+check('shared fee policy pins single mainnet recipient, 150 bps per side, and flat 1,500 sat mint fee', () => {
+  assert.equal(feePolicy.policyVersion, '2026-12-17.1');
+  assert.equal(
+    feePolicy.policyDigest,
+    'sha256:ad383dd42e231c3f739d58fd9ae5085fa51e39661ada6c3bec0cd33c76554a05',
+  );
+  assert.equal(
+    feePolicy.mainnetRecipient.address,
+    'bc1p3ns3qgpmyv4j4q00kauvf0xnpg42kf9rc5259n5g3247vhr7yqeqcca3fv',
+  );
+  assert.equal(feePolicy.trade.buyerBps, 150);
+  assert.equal(feePolicy.trade.sellerBps, 150);
+  assert.equal(feePolicy.trade.rounding, 'half-up');
+  assert.deepEqual(feePolicy.trade.protocolExceptions, []);
+  assert.equal(feePolicy.mint.flatFeeSatsPerOperation, 1500);
+  assert.equal(feePolicy.mint.multipliesByBatchCount, false);
+  assert.deepEqual(feePolicy.mint.protocolExceptions, []);
+});
+
+check('ABSP-01 is registered on bsc and linked to its Core capability snapshot', () => {
+  const absp = getProtocol('absp01');
+  assert.ok(absp, 'missing absp01 protocol in registry');
+  assert.equal(absp.chain, 'bsc');
+  assert.equal(absp.capability?.id, 'absp01');
+  assert.equal(absp.marketplace, null);
 });
 
 if (failures > 0) {

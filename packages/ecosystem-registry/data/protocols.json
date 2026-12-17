@@ -958,6 +958,75 @@
       "documentationSite": null,
       "specificationHome": "Bitcoin Core and the BIP process, maintained upstream",
       "universeImplementation": "Universe-operated Bitcoin Core nodes"
+    },
+    {
+      "id": "absp01",
+      "capabilityId": "absp01",
+      "name": "ABSP-01 (DBTC)",
+      "chain": "bsc",
+      "carrier": "BEP-20 smart contract on BNB Smart Chain (eip155:56)",
+      "family": "fungible",
+      "origin": {
+        "kind": "external",
+        "creator": "Absurd Bunny",
+        "year": 2026,
+        "note": "ABSP-01 defines Hyper-Deflationary Bitcoin (DBTC), a fixed-supply 18-decimal BEP-20 token on BNB Smart Chain (eip155:56) using BNB for gas. All 21,000 DBTC were minted at genesis block 136045285; minting is permanently closed and no Bitcoin UTXO, inscription, or BTC bridge is implied."
+      },
+      "purpose": "Fixed-supply 18-decimal BEP-20 token standard on BNB Smart Chain (eip155:56), featuring 0% direct EOA transfer fees and a 2% router swap fee-on-transfer split with permanent burns and zero subsequent mintability.",
+      "operations": [
+        "read",
+        "simulate",
+        "verify"
+      ],
+      "repository": null,
+      "documentationSite": "https://docs.bitcoinuniverse.io/guides/absp-01-dbtc/",
+      "specificationHome": "ABSP-01 specification and verified Sourcify contract 0x7304a271349E3bC007C1D8841B5E6584d866DcCB on BNB Smart Chain",
+      "universeImplementation": "bitcoinuniverseio/core, bitcoinuniverseio/inscribe, bitcoinuniverseio/wallet"
+    },
+    {
+      "id": "rpow",
+      "capabilityId": "rpow",
+      "name": "rpow",
+      "chain": "bitcoin",
+      "carrier": "Federated registry objects anchored to Bitcoin Ordinals exit commitments",
+      "family": "federated-registry",
+      "origin": {
+        "kind": "universe-original",
+        "creator": "Bitcoin Universe",
+        "year": 2026
+      },
+      "purpose": "Federated registry cards with checkpointed custody commitments and deterministic Ordinals exit tombstones on Bitcoin.",
+      "operations": [
+        "view",
+        "receive"
+      ],
+      "repository": null,
+      "documentationSite": null,
+      "specificationHome": "bitcoinuniverseio/core and index-rpow",
+      "universeImplementation": "bitcoinuniverseio/core and index-rpow"
+    },
+    {
+      "id": "crc20",
+      "capabilityId": "crc20",
+      "name": "CRC-20",
+      "chain": "bitcoin",
+      "carrier": "Bitcoin fungible token balance ledger indexed via Universe Core",
+      "family": "fungible",
+      "origin": {
+        "kind": "external",
+        "creator": "CRC-20 community",
+        "year": 2024
+      },
+      "purpose": "Account-style fungible token standard indexed on Bitcoin with asset-defined decimal precision and wallet balance tracking.",
+      "operations": [
+        "view",
+        "send",
+        "receive"
+      ],
+      "repository": null,
+      "documentationSite": null,
+      "specificationHome": "Maintained upstream",
+      "universeImplementation": "bitcoinuniverseio/core and bitcoinuniverseio/wallet"
     }
   ]
 }

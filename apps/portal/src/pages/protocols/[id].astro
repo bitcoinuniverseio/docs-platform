@@ -9,6 +9,7 @@ import CapabilityTable from '../../components/CapabilityTable.astro';
 import {
   protocols,
   provenance,
+  feePolicy,
   getChain,
   AVAILABILITY_LABELS,
   MODE_LABELS,
@@ -216,6 +217,76 @@ const originLine = (() => {
             <p>{protocol.freshness.policy}</p>
           </>
         )}
+      </>
+    )
+  }
+
+  <h2 id="fees-and-settlement">Fees and settlement policy</h2>
+  {
+    protocol.chain === 'bitcoin' ? (
+      <>
+        <p>
+          All Bitcoin Universe protocol operations follow the single versioned fee policy (
+          <code>{feePolicy.policyVersion}</code>, digest <code>{feePolicy.policyDigest.slice(0, 23)}...</code>)
+          with zero protocol-specific exceptions. See the{' '}
+          <a href={withBase('/standards/fees-and-protocol-standard/')}>
+            Universe Ecosystem Fee &amp; Protocol Standard
+          </a>{' '}
+          for full verification rules and golden vectors.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Operation</th>
+              <th>Universe Fee</th>
+              <th>Rule</th>
+              <th>Standard Mainnet Recipient</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Marketplace Trade (Buyer)</td>
+              <td>{feePolicy.trade.buyerBps / 100}% ({feePolicy.trade.buyerBps} bps)</td>
+              <td>Added to gross price <code>P + F</code>; <code>{feePolicy.trade.formula}</code> ({feePolicy.trade.rounding})</td>
+              <td><code>{feePolicy.mainnetRecipient.address}</code></td>
+            </tr>
+            <tr>
+              <td>Marketplace Trade (Seller)</td>
+              <td>{feePolicy.trade.sellerBps / 100}% ({feePolicy.trade.sellerBps} bps)</td>
+              <td>Deducted from seller PSBT payout <code>P - F</code> before signature; aggregated <code>F + F</code> output</td>
+              <td><code>{feePolicy.mainnetRecipient.address}</code></td>
+            </tr>
+            <tr>
+              <td>Inscribe Mint Operation</td>
+              <td>{feePolicy.mint.flatFeeSatsPerOperation.toLocaleString('en-US')} sats flat</td>
+              <td>Once per logical mint operation (1, 2, or 1,000 mints = {feePolicy.mint.flatFeeSatsPerOperation.toLocaleString('en-US')} sats); 0 sats for reads, estimates, or transfers</td>
+              <td><code>{feePolicy.mainnetRecipient.address}</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </>
+    ) : (
+      <>
+        <p>
+          <strong>{protocol.name}</strong> runs on <strong>{chain ? chain.name : protocol.chain}</strong>,
+          not Bitcoin L1. Bitcoin Universe never emits a Bitcoin fee output on a non-Bitcoin chain,
+          never converts satoshis implicitly, and never assumes a token tax pays Universe.
+          {protocol.id === 'absp01' && (
+            <>
+              {' '}Existing <strong>DBTC</strong> is 100% issued at genesis with{' '}
+              <code>mintable = false</code> and carries <strong>0 sats</strong> in Universe mint fees.
+              Read the complete{' '}
+              <a href={withBase('/guides/absp-01-dbtc/')}>ABSP-01 &amp; DBTC Worked Reference</a>.
+            </>
+          )}
+        </p>
+        <p>
+          See the{' '}
+          <a href={withBase('/standards/fees-and-protocol-standard/')}>
+            Universe Ecosystem Fee &amp; Protocol Standard
+          </a>{' '}
+          for cross-rail boundaries and Bitcoin settlement rules.
+        </p>
       </>
     )
   }

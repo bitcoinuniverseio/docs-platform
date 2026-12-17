@@ -34,6 +34,18 @@
       "finality": "Probabilistic.",
       "dataCarriers": ["Transparent transaction data used by Zordinals, ZRunes, and ZRC-20"],
       "note": "Zcash has both transparent and shielded activity. Protocol records that depend on public data can only be derived from transparent activity, and this distinction is load-bearing rather than a detail."
+    },
+    {
+      "id": "bsc",
+      "name": "BNB Smart Chain",
+      "ticker": "BNB",
+      "networks": ["mainnet", "testnet"],
+      "blockTargetMinutes": 0.05,
+      "finality": "Fast finality (typically two finalized blocks on Parlia fast-finality; wait for finalized head before treating high-value state as settled).",
+      "dataCarriers": [
+        "EVM BEP-20 smart contract storage and Transfer event logs (eip155:56 mainnet, eip155:97 testnet)"
+      ],
+      "note": "BNB Smart Chain is an EVM account-based chain using BNB for gas, distinct from Bitcoin UTXOs, inscriptions, and satoshis. Universe hosts ABSP-01 and DBTC metadata on this chain without implying BTC backing or a Bitcoin bridge."
     }
   ]
 }

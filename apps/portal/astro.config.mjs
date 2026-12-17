@@ -121,7 +121,11 @@ export default defineConfig({
         },
         {
           label: 'Protocols',
-          items: [{ label: 'Protocol Atlas', link: '/protocols/' }],
+          items: [
+            { label: 'Protocol Atlas', link: '/protocols/' },
+            { label: 'ABSP-01 & DBTC reference', slug: 'guides/absp-01-dbtc' },
+            { label: 'Fees & protocol standard', slug: 'standards/fees-and-protocol-standard' },
+          ],
         },
         {
           label: 'Developers',

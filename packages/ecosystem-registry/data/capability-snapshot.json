@@ -4,14 +4,14 @@
   "provenance": {
     "repository": "bitcoinuniverseio/core",
     "sourcePath": "backend/packages/ecosystem-contracts/lib/protocols.js",
-    "sourceCommit": "15dd03b5986a0a7ceba2b1a1ed30f3888ae4712c",
-    "registryCommit": "822a171da78312128e64c8156f0c6af46fb52b3b",
-    "registryCommittedAt": "2026-08-31T08:40:37Z",
+    "sourceCommit": "10dbbde8e44fe91efb3f04b7afbb531119a82c0c",
+    "registryCommit": "10dbbde8e44fe91efb3f04b7afbb531119a82c0c",
+    "registryCommittedAt": "2026-12-17T18:35:14+02:00",
     "generatedBy": "packages/ecosystem-registry/bin/generate-capability-snapshot.mjs"
   },
   "counts": {
-    "protocols": 38,
-    "marketplaceProtocols": 29
+    "protocols": 41,
+    "marketplaceProtocols": 30
   },
   "protocols": {
     "bitcoin": {
@@ -565,10 +565,10 @@
             "view-activity",
             "view-transaction",
             "list",
-            "update-listing",
             "unlist",
             "buy",
-            "settle"
+            "settle",
+            "reconcile"
           ]
         },
         "wallet": {
@@ -590,95 +590,95 @@
       },
       "marketplace": {
         "owner": "main",
-        "availability": "read-only",
-        "mode": "read-only",
+        "availability": "enabled",
+        "mode": "in-app-execution",
         "featureGate": null,
         "actions": {
           "supported": [
             {
               "action": "view",
-              "mode": "read-only"
+              "mode": "in-app-execution"
             },
             {
               "action": "view-collection",
-              "mode": "read-only"
+              "mode": "in-app-execution"
             },
             {
               "action": "view-activity",
-              "mode": "read-only"
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "list",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "unlist",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "buy",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "settle",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "reconcile",
+              "mode": "in-app-execution"
             }
           ],
           "unsupported": [
             {
-              "action": "list",
-              "reason": "Rune mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven on Universe infrastructure."
-            },
-            {
               "action": "update-listing",
-              "reason": "Rune mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven on Universe infrastructure."
-            },
-            {
-              "action": "unlist",
-              "reason": "Rune mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven on Universe infrastructure."
-            },
-            {
-              "action": "buy",
-              "reason": "Rune mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven on Universe infrastructure."
+              "reason": "Runes listings must be cancelled and relisted; no atomic listing update is implemented."
             },
             {
               "action": "make-offer",
-              "reason": "Rune mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven on Universe infrastructure."
+              "reason": "Runes has no executable offer workflow on this marketplace surface."
             },
             {
               "action": "accept-offer",
-              "reason": "Rune mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven on Universe infrastructure."
+              "reason": "Runes has no executable offer workflow on this marketplace surface."
             },
             {
               "action": "cancel-offer",
-              "reason": "Rune mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven on Universe infrastructure."
+              "reason": "Runes has no executable offer workflow on this marketplace surface."
             },
             {
               "action": "sell",
-              "reason": "Rune mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven on Universe infrastructure."
-            },
-            {
-              "action": "settle",
-              "reason": "Rune mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven on Universe infrastructure."
-            },
-            {
-              "action": "reconcile",
-              "reason": "Rune mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven on Universe infrastructure."
+              "reason": "Runes has no executable offer workflow on this marketplace surface."
             }
           ]
         }
       },
       "sourceOfTruth": {
-        "orderBook": "No executable order authority is deployed",
-        "ownership": "Read authority only; no complete transferability proof",
-        "settlement": "No executable settlement authority is deployed",
-        "protocolState": "Universe Ord Rune index and Universe order book"
+        "orderBook": "Universe SQL Rune trade orders",
+        "ownership": "Listed outpoint read from the Universe Ord Rune index (exact rune, amount and divisibility) and its Bitcoin prevout: unspent, confirmed, owner address and value",
+        "settlement": "The purchase transaction spends the listed output, pays the exact marketplace fee, and carries the server-built runestone that points every rune at the buyer output",
+        "protocolState": "Universe Ord Rune index"
       },
       "indexer": {
-        "primary": "Universe Ord Rune index and Universe order book",
+        "primary": "Universe Ord Rune index",
         "fallbacks": [
-          "Configured mempool/Esplora providers for UTXO and settlement reads"
+          "Configured mempool/Esplora providers for prevout, UTXO and settlement reads"
         ],
-        "mutationGate": "Rune mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven on Universe infrastructure."
+        "mutationGate": "Every list, update, cancel and buy re-reads the exact outpoint from the Rune index and Bitcoin; an output the index cannot answer for refuses the action."
       },
       "freshness": {
         "enforced": false,
         "maxLagBlocks": null,
         "maxObservationAgeMs": null,
-        "policy": "No node-tip/indexer-tip comparison or maximum observation age is enforced."
+        "policy": "Ownership is proven per mutation against the Rune index and Bitcoin; no numeric indexer lag threshold is enforced."
       },
       "confirmation": {
         "listingMinConfirmations": null,
-        "settlementMinConfirmations": null,
-        "policy": "No supported mutation reaches confirmation or settlement."
+        "settlementMinConfirmations": 1,
+        "policy": "A buy is settled only after the purchase transaction that spends the listed output is confirmed and pays the exact marketplace fee."
       },
       "reorg": {
-        "automaticReconciliation": false,
-        "policy": "Read state follows the authority; no executable order state exists to roll back."
+        "automaticReconciliation": true,
+        "policy": "The marketplace reconciliation worker re-checks settled Rune trades against the chain."
       }
     },
     "runes_native": {
@@ -704,7 +704,12 @@
             "discover",
             "view-collection",
             "view-activity",
-            "view-transaction"
+            "view-transaction",
+            "list",
+            "unlist",
+            "buy",
+            "settle",
+            "reconcile"
           ]
         },
         "wallet": {
@@ -718,95 +723,95 @@
       },
       "marketplace": {
         "owner": "main",
-        "availability": "read-only",
-        "mode": "read-only",
+        "availability": "enabled",
+        "mode": "in-app-execution",
         "featureGate": null,
         "actions": {
           "supported": [
             {
               "action": "view",
-              "mode": "read-only"
+              "mode": "in-app-execution"
             },
             {
               "action": "view-collection",
-              "mode": "read-only"
+              "mode": "in-app-execution"
             },
             {
               "action": "view-activity",
-              "mode": "read-only"
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "list",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "unlist",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "buy",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "settle",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "reconcile",
+              "mode": "in-app-execution"
             }
           ],
           "unsupported": [
             {
-              "action": "list",
-              "reason": "Runes Native mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
-            },
-            {
               "action": "update-listing",
-              "reason": "Runes Native mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
-            },
-            {
-              "action": "unlist",
-              "reason": "Runes Native mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
-            },
-            {
-              "action": "buy",
-              "reason": "Runes Native mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+              "reason": "Runes (Native) listings must be cancelled and relisted; no atomic listing update is implemented."
             },
             {
               "action": "make-offer",
-              "reason": "Runes Native mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+              "reason": "Runes (Native) has no executable offer workflow on this marketplace surface."
             },
             {
               "action": "accept-offer",
-              "reason": "Runes Native mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+              "reason": "Runes (Native) has no executable offer workflow on this marketplace surface."
             },
             {
               "action": "cancel-offer",
-              "reason": "Runes Native mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+              "reason": "Runes (Native) has no executable offer workflow on this marketplace surface."
             },
             {
               "action": "sell",
-              "reason": "Runes Native mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
-            },
-            {
-              "action": "settle",
-              "reason": "Runes Native mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
-            },
-            {
-              "action": "reconcile",
-              "reason": "Runes Native mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+              "reason": "Runes (Native) has no executable offer workflow on this marketplace surface."
             }
           ]
         }
       },
       "sourceOfTruth": {
-        "orderBook": "No executable order authority is deployed",
-        "ownership": "Read authority only; no complete transferability proof",
-        "settlement": "No executable settlement authority is deployed",
-        "protocolState": "Universe Ord Rune index and Universe order book"
+        "orderBook": "Universe SQL Rune trade orders",
+        "ownership": "Listed outpoint read from the Universe Ord Rune index (exact rune, amount and divisibility) and its Bitcoin prevout: unspent, confirmed, owner address and value",
+        "settlement": "The purchase transaction spends the listed output, pays the exact marketplace fee, and carries the server-built runestone that points every rune at the buyer output",
+        "protocolState": "Universe Ord Rune index"
       },
       "indexer": {
-        "primary": "Universe Ord Rune index and Universe order book",
+        "primary": "Universe Ord Rune index",
         "fallbacks": [
-          "Configured mempool/Esplora providers for UTXO and settlement reads"
+          "Configured mempool/Esplora providers for prevout, UTXO and settlement reads"
         ],
-        "mutationGate": "Runes Native mutations remain read-only until complete Rune outpoint inventory, cardinal-input safety, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+        "mutationGate": "Every list, update, cancel and buy re-reads the exact outpoint from the Rune index and Bitcoin; an output the index cannot answer for refuses the action."
       },
       "freshness": {
         "enforced": false,
         "maxLagBlocks": null,
         "maxObservationAgeMs": null,
-        "policy": "No node-tip/indexer-tip comparison or maximum observation age is enforced."
+        "policy": "Ownership is proven per mutation against the Rune index and Bitcoin; no numeric indexer lag threshold is enforced."
       },
       "confirmation": {
         "listingMinConfirmations": null,
-        "settlementMinConfirmations": null,
-        "policy": "No supported mutation reaches confirmation or settlement."
+        "settlementMinConfirmations": 1,
+        "policy": "A buy is settled only after the purchase transaction that spends the listed output is confirmed and pays the exact marketplace fee."
       },
       "reorg": {
-        "automaticReconciliation": false,
-        "policy": "Read state follows the authority; no executable order state exists to roll back."
+        "automaticReconciliation": true,
+        "policy": "The marketplace reconciliation worker re-checks settled Rune trades against the chain."
       }
     },
     "brc20": {
@@ -1619,7 +1624,12 @@
             "discover",
             "view-collection",
             "view-activity",
-            "view-transaction"
+            "view-transaction",
+            "list",
+            "unlist",
+            "buy",
+            "settle",
+            "reconcile"
           ]
         },
         "wallet": {
@@ -1639,95 +1649,95 @@
       },
       "marketplace": {
         "owner": "main",
-        "availability": "read-only",
-        "mode": "read-only",
+        "availability": "enabled",
+        "mode": "in-app-execution",
         "featureGate": null,
         "actions": {
           "supported": [
             {
               "action": "view",
-              "mode": "read-only"
+              "mode": "in-app-execution"
             },
             {
               "action": "view-collection",
-              "mode": "read-only"
+              "mode": "in-app-execution"
             },
             {
               "action": "view-activity",
-              "mode": "read-only"
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "list",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "unlist",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "buy",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "settle",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "reconcile",
+              "mode": "in-app-execution"
             }
           ],
           "unsupported": [
             {
-              "action": "list",
-              "reason": "Alkanes mutations remain read-only until exact Alkane state, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
-            },
-            {
               "action": "update-listing",
-              "reason": "Alkanes mutations remain read-only until exact Alkane state, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
-            },
-            {
-              "action": "unlist",
-              "reason": "Alkanes mutations remain read-only until exact Alkane state, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
-            },
-            {
-              "action": "buy",
-              "reason": "Alkanes mutations remain read-only until exact Alkane state, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+              "reason": "Alkanes listings must be cancelled and relisted; no atomic listing update is implemented."
             },
             {
               "action": "make-offer",
-              "reason": "Alkanes mutations remain read-only until exact Alkane state, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+              "reason": "Alkanes has no executable offer workflow on this marketplace surface."
             },
             {
               "action": "accept-offer",
-              "reason": "Alkanes mutations remain read-only until exact Alkane state, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+              "reason": "Alkanes has no executable offer workflow on this marketplace surface."
             },
             {
               "action": "cancel-offer",
-              "reason": "Alkanes mutations remain read-only until exact Alkane state, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+              "reason": "Alkanes has no executable offer workflow on this marketplace surface."
             },
             {
               "action": "sell",
-              "reason": "Alkanes mutations remain read-only until exact Alkane state, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
-            },
-            {
-              "action": "settle",
-              "reason": "Alkanes mutations remain read-only until exact Alkane state, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
-            },
-            {
-              "action": "reconcile",
-              "reason": "Alkanes mutations remain read-only until exact Alkane state, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+              "reason": "Alkanes has no executable offer workflow on this marketplace surface."
             }
           ]
         }
       },
       "sourceOfTruth": {
-        "orderBook": "No executable order authority is deployed",
-        "ownership": "Read authority only; no complete transferability proof",
-        "settlement": "No executable settlement authority is deployed",
-        "protocolState": "Universe Alkanes authority"
+        "orderBook": "Universe SQL Alkanes trade orders",
+        "ownership": "Listed outpoint balance sheet from the Universe Alkanes metashrew state (exact u128), or derived from its transaction when it was created after the state height, plus its Bitcoin prevout: unspent, confirmed, owner script, value, exactly the listed Alkane and amount",
+        "settlement": "The purchase transaction spends the listed outputs and carries the tag-1 protostone that moves every Alkane to the buyer output",
+        "protocolState": "Universe Alkanes metashrew state (rockshrew-mono + alkanes.wasm)"
       },
       "indexer": {
-        "primary": "Universe Alkanes authority",
+        "primary": "Universe Alkanes metashrew state (rockshrew-mono + alkanes.wasm)",
         "fallbacks": [
-          "Configured mempool/Esplora providers for UTXO and settlement reads"
+          "Configured mempool/Esplora providers for prevout, tip and settlement reads"
         ],
-        "mutationGate": "Alkanes mutations remain read-only until exact Alkane state, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+        "mutationGate": "Every list, buy and split re-proves the exact outpoint balance sheet; a state off the active chain, or an output that can be neither read nor derived, refuses the action."
       },
       "freshness": {
         "enforced": false,
         "maxLagBlocks": null,
         "maxObservationAgeMs": null,
-        "policy": "No node-tip/indexer-tip comparison or maximum observation age is enforced."
+        "policy": "The Alkanes state may trail the Bitcoin tip: every mutation proves its outputs against the state (which must agree with Bitcoin on its block hash) or derives them from their transactions, so no numeric lag threshold applies."
       },
       "confirmation": {
         "listingMinConfirmations": null,
-        "settlementMinConfirmations": null,
-        "policy": "No supported mutation reaches confirmation or settlement."
+        "settlementMinConfirmations": 1,
+        "policy": "A buy is settled from the purchase transaction that spends the listed output with the buyer-bound protostone; the reconciliation worker follows it to confirmation."
       },
       "reorg": {
-        "automaticReconciliation": false,
-        "policy": "Read state follows the authority; no executable order state exists to roll back."
+        "automaticReconciliation": true,
+        "policy": "The marketplace reconciliation worker re-checks pending and settled Alkanes trades against the chain."
       }
     },
     "mezcal": {
@@ -1751,7 +1761,6 @@
             "view-activity",
             "view-transaction",
             "list",
-            "update-listing",
             "unlist",
             "buy",
             "settle",
@@ -1777,95 +1786,95 @@
       },
       "marketplace": {
         "owner": "main",
-        "availability": "read-only",
-        "mode": "read-only",
+        "availability": "enabled",
+        "mode": "in-app-execution",
         "featureGate": null,
         "actions": {
           "supported": [
             {
               "action": "view",
-              "mode": "read-only"
+              "mode": "in-app-execution"
             },
             {
               "action": "view-collection",
-              "mode": "read-only"
+              "mode": "in-app-execution"
             },
             {
               "action": "view-activity",
-              "mode": "read-only"
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "list",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "unlist",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "buy",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "settle",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "reconcile",
+              "mode": "in-app-execution"
             }
           ],
           "unsupported": [
             {
-              "action": "list",
-              "reason": "Mezcal mutations remain read-only until authoritative ownership, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
-            },
-            {
               "action": "update-listing",
-              "reason": "Mezcal mutations remain read-only until authoritative ownership, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
-            },
-            {
-              "action": "unlist",
-              "reason": "Mezcal mutations remain read-only until authoritative ownership, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
-            },
-            {
-              "action": "buy",
-              "reason": "Mezcal mutations remain read-only until authoritative ownership, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+              "reason": "Mezcal listings must be cancelled and relisted; no atomic listing update is implemented."
             },
             {
               "action": "make-offer",
-              "reason": "Mezcal mutations remain read-only until authoritative ownership, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+              "reason": "Mezcal has no executable offer workflow on this marketplace surface."
             },
             {
               "action": "accept-offer",
-              "reason": "Mezcal mutations remain read-only until authoritative ownership, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+              "reason": "Mezcal has no executable offer workflow on this marketplace surface."
             },
             {
               "action": "cancel-offer",
-              "reason": "Mezcal mutations remain read-only until authoritative ownership, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+              "reason": "Mezcal has no executable offer workflow on this marketplace surface."
             },
             {
               "action": "sell",
-              "reason": "Mezcal mutations remain read-only until authoritative ownership, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
-            },
-            {
-              "action": "settle",
-              "reason": "Mezcal mutations remain read-only until authoritative ownership, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
-            },
-            {
-              "action": "reconcile",
-              "reason": "Mezcal mutations remain read-only until authoritative ownership, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+              "reason": "Mezcal has no executable offer workflow on this marketplace surface."
             }
           ]
         }
       },
       "sourceOfTruth": {
-        "orderBook": "No executable order authority is deployed",
-        "ownership": "Read authority only; no complete transferability proof",
-        "settlement": "No executable settlement authority is deployed",
-        "protocolState": "mezcal.sh API"
+        "orderBook": "Universe SQL Mezcal trade orders",
+        "ownership": "Listed outpoint resolved against the Mezcal authority inventory and Bitcoin prevout state",
+        "settlement": "Mezcal authority names the purchase transaction as the confirmed spender of the listed output, carrying the listed units",
+        "protocolState": "Universe Mezcal authority (index-mezcal)"
       },
       "indexer": {
-        "primary": "mezcal.sh API",
+        "primary": "Universe Mezcal authority (index-mezcal)",
         "fallbacks": [
           "Configured mempool/Esplora providers for UTXO and settlement reads"
         ],
-        "mutationGate": "Mezcal mutations remain read-only until authoritative ownership, transferability, builder, signed-transaction validation, broadcast, settlement, and reorg recovery are deployed and proven."
+        "mutationGate": "Every listing and buy re-resolves the exact outpoint units from the Mezcal authority; an unknown answer refuses the action."
       },
       "freshness": {
         "enforced": false,
         "maxLagBlocks": null,
         "maxObservationAgeMs": null,
-        "policy": "No node-tip/indexer-tip comparison or maximum observation age is enforced."
+        "policy": "Ownership is checked per mutation; no numeric indexer lag threshold is enforced."
       },
       "confirmation": {
         "listingMinConfirmations": null,
-        "settlementMinConfirmations": null,
-        "policy": "No supported mutation reaches confirmation or settlement."
+        "settlementMinConfirmations": 1,
+        "policy": "A buy is settled only after the Mezcal authority reports the confirmed spend of the listed output."
       },
       "reorg": {
-        "automaticReconciliation": false,
-        "policy": "Read state follows the authority; no executable order state exists to roll back."
+        "automaticReconciliation": true,
+        "policy": "The marketplace reconciliation worker re-checks pending and settled Mezcal trades against the authority."
       }
     },
     "tap": {
@@ -2485,7 +2494,11 @@
             "discover",
             "view-collection",
             "view-activity",
-            "view-transaction"
+            "view-transaction",
+            "list",
+            "unlist",
+            "buy",
+            "settle"
           ]
         },
         "wallet": {
@@ -2508,40 +2521,44 @@
       },
       "marketplace": {
         "owner": "main",
-        "availability": "read-only",
-        "mode": "read-only",
+        "availability": "enabled",
+        "mode": "in-app-execution",
         "featureGate": null,
         "actions": {
           "supported": [
             {
               "action": "view",
-              "mode": "read-only"
+              "mode": "in-app-execution"
             },
             {
               "action": "view-collection",
-              "mode": "read-only"
+              "mode": "in-app-execution"
             },
             {
               "action": "view-activity",
-              "mode": "read-only"
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "list",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "unlist",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "buy",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "settle",
+              "mode": "in-app-execution"
             }
           ],
           "unsupported": [
             {
-              "action": "list",
-              "reason": "Legacy random-key/replay marketplace mutations are retired and fail closed; the backend returns HTTP 410."
-            },
-            {
               "action": "update-listing",
-              "reason": "Legacy random-key/replay marketplace mutations are retired and fail closed; the backend returns HTTP 410."
-            },
-            {
-              "action": "unlist",
-              "reason": "Legacy random-key/replay marketplace mutations are retired and fail closed; the backend returns HTTP 410."
-            },
-            {
-              "action": "buy",
-              "reason": "Legacy random-key/replay marketplace mutations are retired and fail closed; the backend returns HTTP 410. The current UI can reach a broadcast step before registration fails, so buy is not declared supported."
+              "reason": "OP-20 listings must be cancelled and relisted; no atomic listing update is implemented."
             },
             {
               "action": "make-offer",
@@ -2560,10 +2577,6 @@
               "reason": "OP-20 has no executable offer workflow on this marketplace surface."
             },
             {
-              "action": "settle",
-              "reason": "OP-20 has no executable settle authority on this marketplace surface."
-            },
-            {
               "action": "reconcile",
               "reason": "OP-20 has no executable reconcile authority on this marketplace surface."
             }
@@ -2571,32 +2584,32 @@
         }
       },
       "sourceOfTruth": {
-        "orderBook": "Read-only APIV4/legacy marketplace feed",
-        "ownership": "No supported mutation authority",
-        "settlement": "No supported settlement registration",
-        "protocolState": "APIV4 OP-20 API with legacy fallback"
+        "orderBook": "Universe SQL OP-20 trade orders",
+        "ownership": "Listed output resolved against an unspent OP-20 ledger transfer with the exact ticker, amount, owner and value",
+        "settlement": "The purchase transaction spends the listed transfer output, pays the signed seller output and the service fee, and pays the buyer at output 0, where the OP-20 ledger credits the amount",
+        "protocolState": "Universe OP-20 ledger (bitcoinuniverse_tapwallet op20_*)"
       },
       "indexer": {
-        "primary": "APIV4 OP-20 API with legacy fallback",
+        "primary": "Universe OP-20 ledger (bitcoinuniverse_tapwallet op20_*)",
         "fallbacks": [
-          "Legacy API and static sample fallback data"
+          "Configured mempool/Esplora providers for UTXO and settlement reads"
         ],
-        "mutationGate": "All legacy replay-key mutations are rejected."
+        "mutationGate": "Every listing re-reads the unspent ledger transfer for its exact outpoint; an unreadable ledger refuses the action."
       },
       "freshness": {
         "enforced": false,
         "maxLagBlocks": null,
         "maxObservationAgeMs": null,
-        "policy": "Read sources expose no enforced node-tip/indexer-tip lag contract."
+        "policy": "Ownership is checked per mutation against the ledger; no numeric ledger lag threshold is enforced."
       },
       "confirmation": {
         "listingMinConfirmations": null,
-        "settlementMinConfirmations": null,
-        "policy": "No supported marketplace mutation reaches a confirmed local state."
+        "settlementMinConfirmations": 1,
+        "policy": "A buy is recorded only after the purchase transaction that spends the listed transfer output is confirmed."
       },
       "reorg": {
         "automaticReconciliation": false,
-        "policy": "The read-only feed has no local lifecycle reconciliation."
+        "policy": "No reconciliation worker revisits settled OP-20 fills after a reorg."
       }
     },
     "op_names": {
@@ -2620,7 +2633,11 @@
             "discover",
             "view-collection",
             "view-activity",
-            "view-transaction"
+            "view-transaction",
+            "list",
+            "unlist",
+            "buy",
+            "settle"
           ]
         },
         "wallet": {
@@ -2634,40 +2651,44 @@
       },
       "marketplace": {
         "owner": "main",
-        "availability": "read-only",
-        "mode": "read-only",
+        "availability": "enabled",
+        "mode": "in-app-execution",
         "featureGate": null,
         "actions": {
           "supported": [
             {
               "action": "view",
-              "mode": "read-only"
+              "mode": "in-app-execution"
             },
             {
               "action": "view-collection",
-              "mode": "read-only"
+              "mode": "in-app-execution"
             },
             {
               "action": "view-activity",
-              "mode": "read-only"
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "list",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "unlist",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "buy",
+              "mode": "in-app-execution"
+            },
+            {
+              "action": "settle",
+              "mode": "in-app-execution"
             }
           ],
           "unsupported": [
             {
-              "action": "list",
-              "reason": "Legacy random-key/replay marketplace mutations are retired and fail closed; the backend returns HTTP 410."
-            },
-            {
               "action": "update-listing",
-              "reason": "Legacy random-key/replay marketplace mutations are retired and fail closed; the backend returns HTTP 410."
-            },
-            {
-              "action": "unlist",
-              "reason": "Legacy random-key/replay marketplace mutations are retired and fail closed; the backend returns HTTP 410."
-            },
-            {
-              "action": "buy",
-              "reason": "Legacy random-key/replay marketplace mutations are retired and fail closed; the backend returns HTTP 410. The current UI can reach a broadcast step before registration fails, so buy is not declared supported."
+              "reason": "OP Names listings must be cancelled and relisted; no atomic listing update is implemented."
             },
             {
               "action": "make-offer",
@@ -2686,10 +2707,6 @@
               "reason": "OP Names has no executable offer workflow on this marketplace surface."
             },
             {
-              "action": "settle",
-              "reason": "OP Names has no executable settle authority on this marketplace surface."
-            },
-            {
               "action": "reconcile",
               "reason": "OP Names has no executable reconcile authority on this marketplace surface."
             }
@@ -2697,32 +2714,32 @@
         }
       },
       "sourceOfTruth": {
-        "orderBook": "Read-only APIV4/legacy marketplace feed",
-        "ownership": "No supported mutation authority",
-        "settlement": "No supported settlement registration",
-        "protocolState": "APIV4 OP Names API with legacy fallback"
+        "orderBook": "Universe SQL OP-20 trade orders (mode 1, OP Names)",
+        "ownership": "Listed output resolved against the OP-20 name ledger (op20_domain) row that holds exactly that name at exactly that outpoint for the seller",
+        "settlement": "The purchase transaction spends the listed name output, pays the signed seller output and the service fee, and pays the buyer at output 0",
+        "protocolState": "Universe OP-20 name ledger (bitcoinuniverse_tapwallet op20_domain)"
       },
       "indexer": {
-        "primary": "APIV4 OP Names API with legacy fallback",
+        "primary": "Universe OP-20 name ledger (bitcoinuniverse_tapwallet op20_domain)",
         "fallbacks": [
-          "Legacy API and static sample fallback data"
+          "Configured mempool/Esplora providers for UTXO and settlement reads"
         ],
-        "mutationGate": "All legacy replay-key mutations are rejected."
+        "mutationGate": "Every listing re-reads the name ledger for its exact outpoint; an unreadable ledger refuses the action."
       },
       "freshness": {
         "enforced": false,
         "maxLagBlocks": null,
         "maxObservationAgeMs": null,
-        "policy": "Read sources expose no enforced node-tip/indexer-tip lag contract."
+        "policy": "Ownership is checked per mutation against the name ledger; no numeric ledger lag threshold is enforced."
       },
       "confirmation": {
         "listingMinConfirmations": null,
-        "settlementMinConfirmations": null,
-        "policy": "No supported marketplace mutation reaches a confirmed local state."
+        "settlementMinConfirmations": 1,
+        "policy": "A buy is recorded only after the purchase transaction that spends the listed name output is confirmed."
       },
       "reorg": {
         "automaticReconciliation": false,
-        "policy": "The read-only feed has no local lifecycle reconciliation."
+        "policy": "No reconciliation worker revisits settled OP Name fills after a reorg."
       }
     },
     "op_inscriptions": {
@@ -3145,7 +3162,7 @@
         "cat",
         "cat-20"
       ],
-      "chain": "bitcoin",
+      "chain": "fractal",
       "ownershipModel": "utxo",
       "decimals": "none",
       "addressRoles": [
@@ -3274,7 +3291,7 @@
       "aliases": [
         "cat-721"
       ],
-      "chain": "bitcoin",
+      "chain": "fractal",
       "ownershipModel": "utxo",
       "decimals": "none",
       "addressRoles": [
@@ -4297,6 +4314,128 @@
         "policy": "Manual revalidation can change actionability; no automatic reorg state transition exists."
       }
     },
+    "rpow": {
+      "id": "rpow",
+      "displayName": "rpow",
+      "aliases": [
+        "rpow-cards"
+      ],
+      "chain": "bitcoin",
+      "ownershipModel": "hybrid",
+      "decimals": "none",
+      "addressRoles": [
+        "ordinals"
+      ],
+      "surfaces": {
+        "main": {
+          "label": "Core",
+          "actions": [
+            "view",
+            "discover",
+            "view-collection",
+            "view-activity",
+            "view-transaction"
+          ]
+        },
+        "wallet": {
+          "label": "Wallet",
+          "actions": [
+            "view",
+            "receive"
+          ]
+        }
+      },
+      "marketplace": {
+        "owner": "main",
+        "availability": "feature-gated",
+        "mode": "live-read-only",
+        "featureGate": "rpow",
+        "actions": {
+          "supported": [
+            {
+              "action": "view",
+              "mode": "live-read-only"
+            },
+            {
+              "action": "view-collection",
+              "mode": "live-read-only"
+            },
+            {
+              "action": "view-activity",
+              "mode": "live-read-only"
+            }
+          ],
+          "unsupported": [
+            {
+              "action": "list",
+              "reason": "rpow cards are federated registry objects; listing, purchase and settlement are owned by the rpow authority and open through Core only after that authority passes Marketplace v1 acceptance."
+            },
+            {
+              "action": "update-listing",
+              "reason": "rpow cards are federated registry objects; listing, purchase and settlement are owned by the rpow authority and open through Core only after that authority passes Marketplace v1 acceptance."
+            },
+            {
+              "action": "unlist",
+              "reason": "rpow cards are federated registry objects; listing, purchase and settlement are owned by the rpow authority and open through Core only after that authority passes Marketplace v1 acceptance."
+            },
+            {
+              "action": "buy",
+              "reason": "rpow cards are federated registry objects; listing, purchase and settlement are owned by the rpow authority and open through Core only after that authority passes Marketplace v1 acceptance."
+            },
+            {
+              "action": "make-offer",
+              "reason": "rpow cards are federated registry objects; listing, purchase and settlement are owned by the rpow authority and open through Core only after that authority passes Marketplace v1 acceptance."
+            },
+            {
+              "action": "accept-offer",
+              "reason": "rpow cards are federated registry objects; listing, purchase and settlement are owned by the rpow authority and open through Core only after that authority passes Marketplace v1 acceptance."
+            },
+            {
+              "action": "cancel-offer",
+              "reason": "rpow cards are federated registry objects; listing, purchase and settlement are owned by the rpow authority and open through Core only after that authority passes Marketplace v1 acceptance."
+            },
+            {
+              "action": "sell",
+              "reason": "rpow cards are federated registry objects; listing, purchase and settlement are owned by the rpow authority and open through Core only after that authority passes Marketplace v1 acceptance."
+            },
+            {
+              "action": "settle",
+              "reason": "rpow cards are federated registry objects; listing, purchase and settlement are owned by the rpow authority and open through Core only after that authority passes Marketplace v1 acceptance."
+            },
+            {
+              "action": "reconcile",
+              "reason": "rpow cards are federated registry objects; listing, purchase and settlement are owned by the rpow authority and open through Core only after that authority passes Marketplace v1 acceptance."
+            }
+          ]
+        }
+      },
+      "sourceOfTruth": {
+        "orderBook": "rpow API authority listings, read only through Core",
+        "ownership": "rpow federation state: index-rpow objects, custody commitment and sequence",
+        "settlement": "No Core settlement; exited cards settle through the Ordinals path after a final exit tombstone",
+        "protocolState": "index-rpow read API bound to the rpow write API authority"
+      },
+      "indexer": {
+        "primary": "index-rpow read API bound to the rpow write API authority",
+        "fallbacks": [],
+        "mutationGate": "No Core mutation port is mounted for rpow."
+      },
+      "freshness": {
+        "enforced": false,
+        "maxLagBlocks": null,
+        "maxObservationAgeMs": null,
+        "policy": "Every rpow read carries its checkpoint (epoch, batch, state root, height); Core enforces no lag ceiling."
+      },
+      "confirmation": {
+        "listingMinConfirmations": null,
+        "settlementMinConfirmations": null,
+        "policy": "No Core settlement exists for rpow."
+      },
+      "reorg": {
+        "automaticReconciliation": false,
+        "policy": "The rpow indexer keeps its own reorg journal; Core holds no rpow order state to roll back."
+      }
+    },
     "chainbloom": {
       "id": "chainbloom",
       "displayName": "ChainBloom",
@@ -4332,6 +4471,92 @@
           "label": "Inscribe",
           "actions": [
             "inscribe"
+          ]
+        }
+      },
+      "marketplace": null,
+      "sourceOfTruth": null,
+      "indexer": null,
+      "freshness": null,
+      "confirmation": null,
+      "reorg": null
+    },
+    "crc20": {
+      "id": "crc20",
+      "displayName": "CRC-20",
+      "aliases": [
+        "crc-20"
+      ],
+      "chain": "bitcoin",
+      "ownershipModel": "balance",
+      "decimals": "asset-defined",
+      "addressRoles": [
+        "payment",
+        "ordinals"
+      ],
+      "surfaces": {
+        "main": {
+          "label": "Core",
+          "actions": [
+            "view",
+            "discover",
+            "view-collection",
+            "view-activity",
+            "view-transaction"
+          ]
+        },
+        "wallet": {
+          "label": "Wallet",
+          "actions": [
+            "view",
+            "send",
+            "receive"
+          ]
+        }
+      },
+      "marketplace": null,
+      "sourceOfTruth": null,
+      "indexer": null,
+      "freshness": null,
+      "confirmation": null,
+      "reorg": null
+    },
+    "absp01": {
+      "id": "absp01",
+      "displayName": "ABSP-01",
+      "aliases": [
+        "absp-01",
+        "dbtc",
+        "absp"
+      ],
+      "chain": "bsc",
+      "ownershipModel": "account",
+      "decimals": "18",
+      "addressRoles": [
+        "payment",
+        "ordinals"
+      ],
+      "surfaces": {
+        "main": {
+          "label": "Core",
+          "actions": [
+            "view",
+            "discover",
+            "view-collection",
+            "view-activity",
+            "view-transaction"
+          ]
+        },
+        "wallet": {
+          "label": "Wallet",
+          "actions": [
+            "view"
+          ]
+        },
+        "inscribe": {
+          "label": "Inscribe",
+          "actions": [
+            "view"
           ]
         }
       },

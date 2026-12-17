@@ -8,10 +8,12 @@ import capabilitySnapshot from '../data/capability-snapshot.json' with { type: '
 import protocolData from '../data/protocols.json' with { type: 'json' };
 import productData from '../data/products.json' with { type: 'json' };
 import chainData from '../data/chains.json' with { type: 'json' };
+import feePolicyData from '../data/fee-policy.json' with { type: 'json' };
 
 export const provenance = capabilitySnapshot.provenance;
 export const chains = chainData.chains;
 export const products = productData.products;
+export const feePolicy = feePolicyData;
 
 const capabilities = capabilitySnapshot.protocols;
 
