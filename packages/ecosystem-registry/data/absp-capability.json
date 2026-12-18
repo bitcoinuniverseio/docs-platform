@@ -1,0 +1,56 @@
+{
+  "provenance": {
+    "repository": "bitcoinuniverseio/core",
+    "sourcePath": "backend/packages/ecosystem-contracts/lib/protocols.js",
+    "sourceCommit": "10dbbde8e44fe91efb3f04b7afbb531119a82c0c",
+    "registryCommit": "10dbbde8e44fe91efb3f04b7afbb531119a82c0c",
+    "registryCommittedAt": "2026-12-17T18:35:14+02:00",
+    "generatedBy": "packages/ecosystem-registry/bin/generate-capability-snapshot.mjs"
+  },
+  "protocol": {
+    "id": "absp01",
+    "displayName": "ABSP-01",
+    "aliases": [
+      "absp-01",
+      "dbtc",
+      "absp"
+    ],
+    "chain": "bsc",
+    "ownershipModel": "account",
+    "decimals": "18",
+    "addressRoles": [
+      "payment",
+      "ordinals"
+    ],
+    "surfaces": {
+      "main": {
+        "label": "Core",
+        "actions": [
+          "view",
+          "discover",
+          "view-collection",
+          "view-activity",
+          "view-transaction"
+        ]
+      },
+      "wallet": {
+        "label": "Wallet",
+        "actions": [
+          "view"
+        ]
+      },
+      "inscribe": {
+        "label": "Inscribe",
+        "actions": [
+          "view"
+        ]
+      }
+    },
+    "marketplace": null,
+    "sourceOfTruth": null,
+    "indexer": null,
+    "freshness": null,
+    "confirmation": null,
+    "reorg": null
+  }
+}

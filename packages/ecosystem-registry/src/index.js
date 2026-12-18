@@ -4,6 +4,7 @@
 // Every catalog page on the portal reads from here, so the Protocol Atlas and the
 // product pages cannot drift apart: they are two views of the same records.
 
+import absp from '../data/absp-capability.json' with { type: 'json' };
 import capabilitySnapshot from '../data/capability-snapshot.json' with { type: 'json' };
 import protocolData from '../data/protocols.json' with { type: 'json' };
 import productData from '../data/products.json' with { type: 'json' };
@@ -11,12 +12,15 @@ import chainData from '../data/chains.json' with { type: 'json' };
 import docsHealth from '../data/docs-health.json' with { type: 'json' };
 
 const healthByRepo = new Map(docsHealth.repositories.map((row) => [row.repository, row]));
+import feePolicyData from '../data/fee-policy.json' with { type: 'json' };
 
 export const provenance = capabilitySnapshot.provenance;
 export const chains = chainData.chains;
 export const products = productData.products;
+export const feePolicy = feePolicyData;
 
-const capabilities = capabilitySnapshot.protocols;
+// Keep the existing production snapshot pinned until the next full registry refresh.
+const capabilities = { [absp.protocol.id]: absp.protocol, ...capabilitySnapshot.protocols };
 
 /** Maps a capability surface key to the product name a reader recognises. */
 export const SURFACE_LABELS = {
@@ -84,6 +88,7 @@ function resolveSurfaces(capability) {
 
 
 function resolvePrimarySpecification(entry, capability) {
+  const source = capability === absp.protocol ? absp.provenance : provenance;
   const explicit = entry.primarySpecification ?? null;
   const repo = explicit?.repository ?? entry.repository ?? null;
   const healthRow = repo ? (healthByRepo.get(repo) ?? null) : null;
@@ -116,8 +121,8 @@ function resolvePrimarySpecification(entry, capability) {
     commitHash,
     commitUrl,
     lastCheckedAt,
-    capabilityCommit: capability ? provenance.sourceCommit : null,
-    capabilityCheckedAt: capability ? provenance.registryCommittedAt : null,
+    capabilityCommit: capability ? source.sourceCommit : null,
+    capabilityCheckedAt: capability ? source.registryCommittedAt : null,
   };
 }
 

@@ -12,7 +12,7 @@
     "build": "astro build && node scripts/build-social-cards.mjs",
     "preview": "astro preview",
     "typecheck": "astro check",
-    "test": "node test/style.test.mjs"
+    "test": "node test/style.test.mjs && node scripts/generate-fee-tables.mjs --check"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.41.10",
