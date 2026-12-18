@@ -65,15 +65,6 @@
       "lifecycle": "stable",
       "docsRoot": "src/content/docs"
     },
-    "bitcoinuniverseio/forked-felines-docs": {
-      "sourceRef": "main",
-      "commit": "a76a3afa81f8da1d785353f0df0717ed12b84c19",
-      "commitTimestamp": "2026-09-01T11:27:22Z",
-      "manifestSha256": "c3f31d810af7033b4d7ba6c3e3f113fd4c6619a5d82c3f012550a6d6649fae87",
-      "manifestId": "forked-felines-docs",
-      "lifecycle": "stable",
-      "docsRoot": "docs"
-    },
     "bitcoinuniverseio/drops-protocol-docs": {
       "sourceRef": "main",
       "commit": "0bca9b49d0dfd0cc912221204475902a405898e6",

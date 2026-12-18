@@ -190,29 +190,6 @@
       "statusEndpoints": []
     },
     {
-      "id": "forked-felines",
-      "name": "Forked Felines",
-      "tagline": "A collection held whole on Bitcoin with on-chain artwork and provenance.",
-      "role": "The Forked Felines collection at forkedfelines.art: on-chain artwork, traits, provenance, minting, and the collector experience around it.",
-      "category": "Collection",
-      "availability": "available",
-      "aliases": ["forked felines art", "felines"],
-      "audiences": [
-        "user",
-        "collector"
-      ],
-      "chains": [
-        "bitcoin"
-      ],
-      "capabilitySurface": null,
-      "documentationRepository": "bitcoinuniverseio/forked-felines-docs",
-      "documentationSite": "https://docs.forkedfelines.art/",
-      "sourceRepository": "bitcoinuniverseio/forked-felines",
-      "sourceVisibility": "private",
-      "liveUrl": "https://forkedfelines.art/",
-      "statusEndpoints": []
-    },
-    {
       "id": "drops",
       "name": "Drops",
       "tagline": "Permanent media and agreements on the OP_DROP carrier.",

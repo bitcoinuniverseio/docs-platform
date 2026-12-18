@@ -55,12 +55,6 @@ Bitcoin Universe builds self-custody products for exploring, creating, owning, t
         <td><a href="/products/zordinals/">Zordinals guides</a></td>
       </tr>
       <tr>
-        <th scope="row"><a href="/products/forked-felines/">Forked Felines</a></th>
-        <td>Bitcoin collection with on-chain artwork, traits, and provenance</td>
-        <td><a href="https://forkedfelines.art/">forkedfelines.art</a></td>
-        <td><a href="https://docs.forkedfelines.art/">docs.forkedfelines.art</a></td>
-      </tr>
-      <tr>
         <th scope="row"><a href="/products/drops/">Drops</a></th>
         <td>Permanent media and agreements built on the OP_DROP carrier</td>
         <td>Specification and indexers</td>

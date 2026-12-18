@@ -76,14 +76,15 @@ check('every product points at a documentation repository', () => {
 
 check('required ecosystem products are present with no retired active domains', () => {
   const ids = new Set(products.map((p) => p.id));
-  for (const required of ['core', 'wallet', 'bitmap-universe', 'inscribe', 'stampdex', 'zordinals', 'forked-felines', 'drops']) {
+  for (const required of ['core', 'wallet', 'bitmap-universe', 'inscribe', 'stampdex', 'zordinals', 'drops']) {
     assert.ok(ids.has(required), `missing required product ${required}`);
   }
+  assert.ok(!ids.has('forked-felines'), 'forked-felines is not a Bitcoin Universe product');
   for (const product of products) {
     const urls = [product.liveUrl, product.documentationSite, ...(product.statusEndpoints ?? [])].filter(Boolean);
     for (const url of urls) {
       assert.ok(!url.includes('zrunes.io'), `retired zrunes.io domain still active in ${product.id}: ${url}`);
-      assert.ok(!url.includes('forked-felines.art'), `NXDOMAIN forked-felines.art still active in ${product.id}: ${url}`);
+      assert.ok(!/forked-?felines/i.test(url), `non-Universe forked-felines URL present in ${product.id}: ${url}`);
     }
   }
   const zord = products.find((p) => p.id === 'zordinals');

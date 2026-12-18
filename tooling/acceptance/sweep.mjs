@@ -12,7 +12,7 @@ const SITES = [
     'atomicals-and-arc-20', 'tap', 'tap-on-doge', 'block-20', 'dust-20',
     'op-drop', 'ordex', 'chainbloom', 'patina', 'witness-circles', 'tandem',
     'docs-wallet', 'docs-core', 'docs-inscribe', 'docs-stampdex',
-    'forked-felines-docs', 'drops-protocol-docs',
+    'drops-protocol-docs',
   ].map((r) => [r, `https://bitcoinuniverseio.github.io/${r}/`]),
 ];
 
@@ -115,10 +115,7 @@ console.log(`not exactly one h1: ${noH1.length ? noH1.map((r) => `${r.name}(${r.
 console.log(`missing llms.txt: ${noLlms.length ? noLlms.map((r) => r.name).join(', ') : 'none'}`);
 console.log(`missing sitemap: ${noSitemap.length ? noSitemap.map((r) => r.name).join(', ') : 'none'}`);
 console.log(`404 not returning 404: ${bad404.length ? bad404.map((r) => `${r.name}(${r.notFound})`).join(', ') : 'none'}`);
-// Every URL the registry publishes must resolve. A dead one shipped for hours
-// because nothing checked it: forked-felines.art is NXDOMAIN, the real domain is
-// forkedfelines.art, and the wrong spelling came from a source document rather
-// than from anyone testing it.
+// Every URL the registry publishes must resolve live.
 console.log('\n=== REGISTRY URLS ===');
 const { products, protocols } = await import('@universe/ecosystem-registry');
 const registryUrls = [

@@ -29,7 +29,7 @@ export default defineConfig({
         alt: 'Bitcoin Universe',
       },
       description:
-        'Documentation for Bitcoin Universe products, protocols, APIs, and indexers: Core, Universe Wallet (Web, Chrome, Shielded), Bitmap Universe (Worlds, Studio, Scout), Inscribe, StampDEX, Zordinals, Forked Felines, and Drops.',
+        'Documentation for Bitcoin Universe products, protocols, APIs, and indexers: Core, Universe Wallet (Web, Chrome, Shielded), Bitmap Universe (Worlds, Studio, Scout), Inscribe, StampDEX, Zordinals, and Drops.',
       social: [
         {
           icon: 'discord',
@@ -80,7 +80,6 @@ export default defineConfig({
             { label: 'Core', link: '/products/core/' },
             { label: 'Inscribe', link: '/products/inscribe/' },
             { label: 'StampDEX', link: '/products/stampdex/' },
-            { label: 'Forked Felines', link: '/products/forked-felines/' },
             { label: 'Drops', link: '/products/drops/' },
           ],
         },
@@ -165,7 +164,6 @@ export default defineConfig({
             '/products/core/**',
             '/products/inscribe/**',
             '/products/stampdex/**',
-            '/products/forked-felines/**',
             '/products/drops/**',
             '/products/',
             '/chains/**',
