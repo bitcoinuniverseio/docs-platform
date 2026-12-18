@@ -10,7 +10,7 @@ const SITES = [
   ...[
     'brc-20', 'runes', 'src-20', 'src-101', 'op-return', 'mezcal', 'alkanes',
     'atomicals-and-arc-20', 'tap', 'tap-on-doge', 'block-20', 'dust-20',
-    'op-drop', 'ordex', 'chainbloom', 'patina', 'witness-circles', 'tandem',
+    'op-drop', 'ordex', 'chainbloom', 'witness-circles',
     'docs-wallet', 'docs-core', 'docs-inscribe', 'docs-stampdex',
     'drops-protocol-docs',
   ].map((r) => [r, `https://bitcoinuniverseio.github.io/${r}/`]),

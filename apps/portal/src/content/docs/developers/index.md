@@ -16,7 +16,7 @@ The [interface directory](/developers/interfaces/) lists every API, schema, spec
 | Protocol payloads and data models | JSON Schema | Declared under `contracts.jsonSchema` |
 | Indexer HTTP APIs | OpenAPI, route prefix `/<indexer-name>/` | The matching indexer repository |
 
-Indexer API routes follow one convention across the estate: the route prefix is the indexer repository's name with its `index-` prefix removed. Example: the Patina indexer serves under `/patina/`.
+Indexer API routes follow one convention across the estate: the route prefix is the indexer repository's name with its `index-` prefix removed. Example: the Runes indexer serves under `/runes/`.
 
 ## Ground rules for integrators
 

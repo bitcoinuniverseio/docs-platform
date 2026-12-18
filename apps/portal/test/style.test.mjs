@@ -24,6 +24,7 @@ const RETIRED_URL_PATTERNS = [
   { label: 'retired zrunes.io link', regex: /https?:\/\/(?:www\.)?zrunes\.io\b/i },
   { label: 'non-Universe Forked Felines reference', regex: /(?:forked[-_ ]?felines|forkedfelines)/i },
   { label: 'misspelled InScribe brand casing', regex: /\b[Ii]nScribe\b/ },
+  { label: 'removed ANIMA/PATINA/TANDEM protocol reference', regex: /\b(?:anima|patina|tandem)\b/i },
   { label: 'old org bitcoinuniverse.github.io link', regex: /https?:\/\/bitcoinuniverse\.github\.io\b/i },
   { label: 'retired Discord invite', regex: /(?:discord\.gg\/(?:zxdPJq68qn|Auq977wfM8)|t\.co\/kO4JjSAesO)/i },
 ];

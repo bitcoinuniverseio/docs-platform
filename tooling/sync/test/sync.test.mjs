@@ -20,7 +20,10 @@ assert.equal(code, 2, "unknown command must exit 2");
 // Registry is valid and covers the complete public estate exactly once.
 const registry = JSON.parse(readFileSync(registryPath, "utf8"));
 assert.ok(Array.isArray(registry.sources), "sources must be an array");
-assert.equal(registry.sources.length, 40, "registry must pin all 40 public repositories");
+assert.equal(registry.sources.length, 34, "registry must pin all 34 active public repositories");
+for (const s of registry.sources) {
+  assert.ok(!/forked-felines|anima|patina|tandem/i.test(s.repository), `removed repository must not be tracked: ${s.repository}`);
+}
 
 // The registry once covered 38 repositories and reported 38 of 38 ingestable,
 // which was true but incomplete: the two central repositories named in the
