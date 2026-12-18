@@ -1,7 +1,7 @@
 ---
 // Generated product landing pages for products whose primary long-form docs
 // live in dedicated sibling documentation repositories (Core, Inscribe,
-// StampDEX, Forked Felines, Drops). Products with multi-chapter first-party
+// StampDEX, Drops). Products with multi-chapter first-party
 // trees on this portal (Wallet, Bitmap Universe, Zordinals) are served directly
 // from src/content/docs/products/<id>/.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
@@ -78,18 +78,6 @@ const PRODUCT_GUIDANCE: Record<
     limitations: [
       'Uses its own settlement model separate from the Core marketplace.',
       'Availability of collection metadata and live trading depends on live Stamps indexer health.',
-    ],
-  },
-  'forked-felines': {
-    prerequisites: [
-      'A Bitcoin wallet capable of holding and protecting Ordinals inscriptions.',
-    ],
-    highlights: [
-      'On-chain Bitcoin artwork, traits, and provenance hosted at forkedfelines.art.',
-      'Dedicated collector documentation and verification guides at docs.forkedfelines.art.',
-    ],
-    limitations: [
-      'Verify the exact domain forkedfelines.art (no hyphen). The hyphenated variant does not resolve.',
     ],
   },
   drops: {

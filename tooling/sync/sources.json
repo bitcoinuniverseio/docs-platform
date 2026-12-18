@@ -30,10 +30,6 @@
       "sourceRef": "develop"
     },
     {
-      "repository": "bitcoinuniverseio/forked-felines-docs",
-      "sourceRef": "main"
-    },
-    {
       "repository": "bitcoinuniverseio/drops-protocol-docs",
       "sourceRef": "main"
     },
