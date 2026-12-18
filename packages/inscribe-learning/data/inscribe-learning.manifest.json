@@ -6841,48 +6841,6 @@
       ]
     },
     {
-      "id": "tandem",
-      "title": "Tandem shared objects",
-      "category": "protocols",
-      "surface": "app",
-      "workspace": "tandem",
-      "steps": [
-        {
-          "id": "tandem_read-the-phase-badge",
-          "title": "Read the phase badge"
-        },
-        {
-          "id": "tandem_try-the-two-key-simulator",
-          "title": "Try the two-key simulator"
-        },
-        {
-          "id": "tandem_estimate-the-cost",
-          "title": "Estimate the cost"
-        },
-        {
-          "id": "tandem_review-create-eligibility",
-          "title": "Review CREATE eligibility"
-        },
-        {
-          "id": "tandem_inspect-a-psbt",
-          "title": "Inspect a PSBT"
-        },
-        {
-          "id": "tandem_open-an-object",
-          "title": "Open an object"
-        }
-      ],
-      "protocols": [],
-      "sources": [
-        {
-          "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
-          "path": "frontend/src/features/docs/content",
-          "proves": "guide tandem"
-        }
-      ]
-    },
-    {
       "id": "atomicals-nfts",
       "title": "Atomicals digital objects",
       "category": "protocols",
@@ -7081,52 +7039,6 @@
           "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
           "path": "frontend/src/features/docs/content",
           "proves": "guide rgb"
-        }
-      ]
-    },
-    {
-      "id": "patina",
-      "title": "Patina artifacts",
-      "category": "protocols",
-      "surface": "app",
-      "workspace": "patina",
-      "steps": [
-        {
-          "id": "patina_read-the-founding-window",
-          "title": "Read the founding window"
-        },
-        {
-          "id": "patina_simulate-holding-first",
-          "title": "Simulate holding first"
-        },
-        {
-          "id": "patina_build-the-commit",
-          "title": "Build the commit"
-        },
-        {
-          "id": "patina_back-up-the-salt-immediately",
-          "title": "Back up the salt immediately"
-        },
-        {
-          "id": "patina_reveal-after-144-blocks",
-          "title": "Reveal after 144 blocks"
-        },
-        {
-          "id": "patina_broadcast-from-your-own-wallet",
-          "title": "Broadcast from your own wallet"
-        },
-        {
-          "id": "patina_hold-still",
-          "title": "Hold still"
-        }
-      ],
-      "protocols": [],
-      "sources": [
-        {
-          "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
-          "path": "frontend/src/features/docs/content",
-          "proves": "guide patina"
         }
       ]
     },

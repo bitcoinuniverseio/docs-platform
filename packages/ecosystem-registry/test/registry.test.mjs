@@ -80,6 +80,10 @@ check('required ecosystem products are present with no retired active domains', 
     assert.ok(ids.has(required), `missing required product ${required}`);
   }
   assert.ok(!ids.has('forked-felines'), 'forked-felines is not a Bitcoin Universe product');
+  const protoIds = new Set(protocols.map((p) => p.id));
+  for (const removed of ['anima', 'patina', 'tandem']) {
+    assert.ok(!protoIds.has(removed), `removed protocol ${removed} must not appear in registry`);
+  }
   for (const product of products) {
     const urls = [product.liveUrl, product.documentationSite, ...(product.statusEndpoints ?? [])].filter(Boolean);
     for (const url of urls) {

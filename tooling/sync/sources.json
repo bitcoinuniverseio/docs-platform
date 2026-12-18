@@ -98,14 +98,6 @@
       "sourceRef": "main"
     },
     {
-      "repository": "bitcoinuniverseio/tandem",
-      "sourceRef": "main"
-    },
-    {
-      "repository": "bitcoinuniverseio/patina",
-      "sourceRef": "main"
-    },
-    {
       "repository": "bitcoinuniverseio/sentry",
       "sourceRef": "main"
     },
@@ -135,18 +127,6 @@
     },
     {
       "repository": "bitcoinuniverseio/index-witness-circles",
-      "sourceRef": "main"
-    },
-    {
-      "repository": "bitcoinuniverseio/index-tandem",
-      "sourceRef": "main"
-    },
-    {
-      "repository": "bitcoinuniverseio/tandem-verifier-rs",
-      "sourceRef": "main"
-    },
-    {
-      "repository": "bitcoinuniverseio/index-patina",
       "sourceRef": "main"
     },
     {

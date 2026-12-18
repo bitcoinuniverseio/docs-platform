@@ -890,54 +890,6 @@
       "universeImplementation": "bitcoinuniverseio/index-witness-circles"
     },
     {
-      "id": "tandem",
-      "capabilityId": null,
-      "name": "Tandem",
-      "chain": "bitcoin",
-      "carrier": "An exact 20,000 satoshi native SegWit 2-of-2 P2WSH output",
-      "family": "joint-custody",
-      "origin": {
-        "kind": "universe-original",
-        "creator": "Bitcoin Universe",
-        "year": 2025
-      },
-      "purpose": "An object two people create and hold together. The active object is an exact 2-of-2 output, so both current keys are required for any cooperative action: adding a chapter, rotating one or both keys, or closing. If collaboration stops, a recovery transaction prepared in advance becomes usable once its relative lock matures.",
-      "operations": [
-        "open",
-        "chapter",
-        "rotate",
-        "close",
-        "recover"
-      ],
-      "repository": "bitcoinuniverseio/tandem",
-      "documentationSite": "https://bitcoinuniverseio.github.io/tandem/",
-      "specificationHome": "bitcoinuniverseio/tandem",
-      "universeImplementation": "bitcoinuniverseio/index-tandem and bitcoinuniverseio/tandem-verifier-rs"
-    },
-    {
-      "id": "patina",
-      "capabilityId": null,
-      "name": "Patina",
-      "chain": "bitcoin",
-      "carrier": "Provenance commitments over existing artifacts",
-      "family": "provenance",
-      "origin": {
-        "kind": "universe-original",
-        "creator": "Bitcoin Universe",
-        "year": 2025
-      },
-      "purpose": "A provenance layer that accumulates verifiable history over an existing artifact rather than creating a new asset.",
-      "operations": [
-        "attest",
-        "accrue",
-        "verify"
-      ],
-      "repository": "bitcoinuniverseio/patina",
-      "documentationSite": "https://bitcoinuniverseio.github.io/patina/",
-      "specificationHome": "bitcoinuniverseio/patina",
-      "universeImplementation": "bitcoinuniverseio/index-patina"
-    },
-    {
       "id": "bitcoin",
       "capabilityId": "bitcoin",
       "name": "Bitcoin",
