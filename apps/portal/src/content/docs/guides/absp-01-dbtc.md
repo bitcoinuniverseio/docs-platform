@@ -4,7 +4,7 @@ description: Complete user and developer reference for ABSP-01 and Hyper-Deflati
 ---
 
 **Maintainer:** Bitcoin Universe Protocol Engineering
-**Last verified:** 2026-12-17
+**Contract reference checked:** 2026-12-17
 **Protocol Atlas entry:** [ABSP-01 (DBTC)](/protocols/absp01/)
 **Ecosystem fee standard:** [Fees & Protocol Documentation Standard](/standards/fees-and-protocol-standard/)
 
@@ -219,7 +219,33 @@ All atomic token amounts are serialized as **base-10 JSON integer strings** (`18
 | `GET /dev-api/absp/dbtc/issuance` | Issuance status (`mintable: false`, `remainingMintableAtomic: "0"`, `universeMintFeeSats: 0`) | Public read-only |
 | `GET /dev-api/absp/capabilities` | Per-operation capability availability matrix and explicit reasons | Public read-only |
 | `POST /dev-api/absp/simulate-transfer` | Exact `DBTC.sol` direct vs routed fee-on-transfer simulator | Public read-only |
-| `POST /dev-api/absp/mint` (guarded) | Always returns HTTP `400` JSON with `code: "fixed_supply"` and `0` fee | Hard-denied |
+| `POST /dev-api/absp/mint` (guarded) | Controller response when reachable is HTTP `400` JSON with `code: "fixed_supply"` and `0` fee | Hard-denied |
+
+#### Check catalog freshness before using a result
+
+On December 18, 2026 the Core development gateway returned the following fields for this request.
+
+```bash
+curl -fsS 'https://dev.bitcoinuniverse.io/dev-api/absp/assets?limit=1'
+```
+
+```json
+{
+  "schemaVersion": "universe.absp-catalog/1",
+  "liveIndexed": false,
+  "indexerStatus": "unconfigured",
+  "checkpointHash": null,
+  "indexedHeight": null,
+  "dataMode": "pinned-verified-fixture",
+  "totalMatches": 1,
+  "hasMore": false,
+  "nextCursor": null
+}
+```
+
+One result here describes the pinned catalog only. It cannot establish how many tokens exist on BSC. Treat missing market prices, holders and balances as unknown. For a live scan, check the indexed height and lag, keep all filters and sorting unchanged, and pass the opaque `nextCursor` back as the URL-encoded `cursor` while `hasMore` is true. Restart from page one if the snapshot changes. Never combine pages from different snapshots.
+
+The production Core catalog and the development and production Inscribe issuance routes returned 404 during this check. A missing issuance route gives no permission to mint DBTC. Stop before approval, payment or signature.
 
 #### Sample Tested Request & Fixture-Labeled Response
 

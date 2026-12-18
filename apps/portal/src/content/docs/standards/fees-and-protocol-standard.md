@@ -6,13 +6,17 @@ description: Authoritative Bitcoin Universe fee policy (1.5% buyer / 1.5% seller
 **Policy version:** `2026-12-17.1`
 **Policy digest:** `sha256:ad383dd42e231c3f739d58fd9ae5085fa51e39661ada6c3bec0cd33c76554a05`
 **Single authoritative definition:** `bitcoinuniverseio/core/backend/packages/ecosystem-contracts/lib/fee-policy.js`
-**Last verified:** 2026-12-17
+**Policy checked:** 2026-12-18
+
+:::caution[Before signing]
+This standard defines required behavior. Production enforcement across all protocols and retry paths remains unverified. Compare the transaction preview with the amounts below. If the recipient differs, the seller payout changes after signing, or a paid mint requests another fee, stop. Save the operation ID and transaction ID and check the original payment before retrying. Never share a seed phrase.
+:::
 
 ---
 
 ## 1. Single Authoritative Mainnet Fee Recipient
 
-Bitcoin Universe defines its standard Bitcoin mainnet fee recipient **exactly once** across the ecosystem in `@bitcoinuniverse/ecosystem-contracts/lib/fee-policy.js`. All backend builders, PSBT verifiers, wallets, Inscribe services, and generated documentation tables pin the same version (`2026-12-17.1`) and SHA-256 policy digest.
+Bitcoin Universe defines its standard Bitcoin mainnet fee recipient **exactly once** across the ecosystem in `@bitcoinuniverse/ecosystem-contracts/lib/fee-policy.js`. All backend builders, PSBT verifiers, wallets, Inscribe services, and generated documentation tables must pin the same version (`2026-12-17.1`) and SHA-256 policy digest.
 
 | Network | Role | Address | ScriptPubKey (Hex) |
 | :--- | :--- | :--- | :--- |
@@ -21,15 +25,15 @@ Bitcoin Universe defines its standard Bitcoin mainnet fee recipient **exactly on
 | **Bitcoin Mainnet (Retired)** | Historical Stamps / SRC-20 only | `bc1pl0xdhr5delrk80d6s5h5qa9awsf7qzc45jl8na6ns8vp3e0vv7wqxattxy` | `5120fbccdb8e8dcfc763bdba852f4074bd7413e00b15a4be79f75381d818e5ec679c` |
 
 :::caution[Strict Policy Boundaries]
-- **No protocol exceptions:** The legacy Bitcoin Stamps / SRC-20 mainnet address (`bc1pl0xd...`) is **retired for all new operations** and rejected by transaction verifiers on new builds. It is retained strictly for historical receipt attribution and wallet recovery address exclusions.
-- **No unknown networks or client overrides:** Every resolver fails closed on unknown networks and rejects client-supplied fee recipient overrides.
+- **No protocol exceptions:** The legacy Bitcoin Stamps / SRC-20 mainnet address (`bc1pl0xd...`) is **retired for all new operations** and must be rejected by transaction verifiers on new builds. It is retained strictly for historical receipt attribution and wallet recovery address exclusions.
+- **No unknown networks or client overrides:** Every resolver must fail closed on unknown networks and reject client-supplied fee recipient overrides.
 :::
 
 ---
 
 ## 2. Trading Fee Standard (1.5% Buyer + 1.5% Seller, Half-Up)
 
-All Bitcoin marketplace settlements use exact atomic integer arithmetic in satoshis. For each accepted listing or fill with gross agreed price `P` (in sats):
+All Bitcoin marketplace settlements must use exact atomic integer arithmetic in satoshis. For each accepted listing or fill with gross agreed price `P` (in sats):
 
 ```text
 F = floor((P * 150 + 5000) / 10000)
@@ -53,18 +57,18 @@ Universe trade revenue = F + F
 | Gross Price `P` (sats) | Buyer Fee `F` (`150 bps`) | Seller Fee `F` (`150 bps`) | Buyer Trade Debit (`P + F`) | Seller PSBT Payout (`P - F`) | Aggregated Universe Output (`F + F`) | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `100,000` | `1,500` | `1,500` | `101,500` | `98,500` | `3,000` | Reference vector |
-| `10,100` | `152` | `152` | `10,252` | `9,948` | `304` | Exact half-sat tie (`151.5 -> 152`) |
+| `10,100` | `152` | `152` | `10,252` | `9,948` | `304` | Half-sat tie. Reject the standalone 304-sat P2TR output as dust. |
 | `11,000` | `165` | `165` | `11,165` | `10,835` | `330` | Exact P2TR standard minimum output |
 | `22,000` | `330` | `330` | `22,330` | `21,670` | `660` | Minimum per-side P2TR output |
 | `1,000,000` | `15,000` | `15,000` | `1,015,000` | `985,000` | `30,000` | Standard mid-value fill |
-| `2,100,000,000,000,000` | `31,500,000,000,000` | `31,500,000,000,000` | `2,131,500,000,000,000` | `2,068,500,000,000,000` | `63,000,000,000,000` | BigInt exact (`> Number.MAX_SAFE_INTEGER`) |
+| `2,100,000,000,000,000` | `31,500,000,000,000` | `31,500,000,000,000` | `2,131,500,000,000,000` | `2,068,500,000,000,000` | `63,000,000,000,000` | Use BigInt for the intermediate product |
 | Sweep `[10,100, 10,100]` | `304` (`152 + 152`) | `304` (`152 + 152`) | `20,504` | `19,896` | `608` | Per-fill rounding beats pre-sum (`606`) |
 
 ---
 
 ## 3. Mint Fee Standard (Flat 1,500 Sats per Logical Operation)
 
-Every Bitcoin mint operation executed through Universe Inscribe charges **exactly `1,500` sats flat once per logical mint operation** to `UNIVERSE_FEE_ADDRESS_MAINNET`, regardless of batch size, commit/reveal count, fan-out chunks, or protocol:
+Every Bitcoin mint operation eligible for the Universe mint fee must charge **exactly `1,500` sats flat once per logical mint operation** to `UNIVERSE_FEE_ADDRESS_MAINNET`, regardless of batch size, commit/reveal count, fan-out chunks, or protocol:
 
 | Operation Scenario | Mint Count | Total Universe Service Fee |
 | :--- | :--- | :--- |
@@ -75,12 +79,12 @@ Every Bitcoin mint operation executed through Universe Inscribe charges **exactl
 | Read, quote, estimate, transfer, or non-mint inscription | Any | `0` sats |
 | Existing `DBTC` fixed-supply check or blocked mint | Any | `0` sats (rejected with `fixed_supply`) |
 
-### Idempotency, Failure, and Recovery Guarantees
+### Idempotency, Failure, and Recovery Requirements
 
 - **One immutable plan per operation ID:** Server-issued operation IDs bind account, network, protocol, payload digest, item count, quote, and fee policy version.
 - **Zero fee on preflight failure or abandonment:** An unsigned or failed preflight plan collects `0` sats.
 - **No double charging on retries or worker restarts:** Confirmed funding payments resume downstream reveals without collecting a second `1,500`-sat fee.
-- **Prior deviations eliminated:** Flat `1,500` sats is now enforced uniformly across `dmt-bulk` (was `n * 1,500`), `op-drop` (was `5,000`), `brc20` batches (was `0` on ordinal batch), `src20` bulk fan-out (was `repeatCount * 1,500` to retired `bc1pl0xd...`), `dust20`/`block20` repeated commits (was `perCommit * repeatCount`), and `op_names` chained reveals (was `names.length * 1,500`).
+- **Batch and recovery checks** must cover dmt-bulk, op-drop, brc20, src20, dust20, block20 and op_names. Count confirmed fee outputs across every funding transaction for the same operation. A split, worker restart or second client must never create a second payment. If payment status is uncertain, reconcile the original transaction before building another.
 
 ---
 
