@@ -24,6 +24,7 @@ export function getStaticPaths() {
 }
 
 const { protocol } = Astro.props;
+const guide = protocol.id === 'absp01' ? withBase('/guides/absp-01-dbtc/') : null;
 const chain = getChain(protocol.chain);
 const availability = protocol.marketplace
   ? AVAILABILITY_LABELS[protocol.marketplace.availability]
@@ -105,14 +106,14 @@ const originLine = (() => {
         <>
           The specification and reference documentation for {protocol.name} live in{' '}
           <a href={`https://github.com/${protocol.repository}`}>{protocol.repository}</a> and are
-          published at <a href={protocol.documentationSite}>{protocol.documentationSite}</a>. That
+          published at <a href={guide ?? protocol.documentationSite}>{guide ? 'ABSP-01 and DBTC guide' : protocol.documentationSite}</a>. That
           site is the authority. This page exists so you can find it and compare it with the rest of
           the estate.
         </>
       ) : protocol.documentationSite ? (
         <>
           {protocol.specificationHome}. Related Bitcoin Universe product documentation is published
-          at <a href={protocol.documentationSite}>{protocol.documentationSite}</a>.
+          at <a href={guide ?? protocol.documentationSite}>{guide ? 'ABSP-01 and DBTC guide' : protocol.documentationSite}</a>.
         </>
       ) : (
         <>
@@ -278,7 +279,7 @@ const originLine = (() => {
               {' '}Existing <strong>DBTC</strong> is 100% issued at genesis with{' '}
               <code>mintable = false</code> and carries <strong>0 sats</strong> in Universe mint fees.
               Read the complete{' '}
-              <a href={withBase('/guides/absp-01-dbtc/')}>ABSP-01 &amp; DBTC Worked Reference</a>.
+              <a href={guide}>ABSP-01 &amp; DBTC Worked Reference</a>.
             </>
           )}
         </p>

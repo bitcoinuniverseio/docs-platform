@@ -8,9 +8,10 @@ description: Complete user and developer reference for ABSP-01 and Hyper-Deflati
 **Protocol Atlas entry:** [ABSP-01 (DBTC)](/protocols/absp01/)
 **Ecosystem fee standard:** [Fees & Protocol Documentation Standard](/standards/fees-and-protocol-standard/)
 
-:::caution[Current Environment Availability]
-- **Pinned verification, replay, and fee-on-transfer simulator:** Available in Core development (`dev.bitcoinuniverse.io/trade/absp`, `dev.bitcoinuniverse.io/index/absp`, `dev.bitcoinuniverse.io/explorer/absp`), Inscribe development (`dev.inscribe.bitcoinuniverse.io/absp`), and Wallet registry/safety modules.
-- **Live BNB Smart Chain reads, wallet signing, and on-chain execution:** **Blocked** pending a self-hosted Universe BSC full/archive node + `index-absp` indexer and a qualified EVM keyring/signer in Universe Wallet. Never treat dated regression anchors as live balances or reserves.
+:::caution[Availability checked on 18 December 2026]
+- **Development.** The Core catalog returned one pinned DBTC record without a live checkpoint. Inscribe served issuance data and validated an independent draft. Deployment planning returned HTTP 503.
+- **Production.** The ABSP index displayed OP-20. The catalog API and Inscribe issuance routes returned 404. Stop if the protocol, chain or contract differs, or if an API returns HTML.
+- **Controlled tests.** BSC test chain ID 97 and disposable accounts are separate from DBTC on BSC mainnet (56). Live balances, signing and settlement remain unverified on deployed services.
 :::
 
 ---
@@ -147,7 +148,7 @@ Always verify both the chain (`eip155:56`) and the full EIP-55 checksummed contr
    - Confirm the badge reads **Verified** on **BNB Smart Chain (`eip155:56`)** and compare the full contract address `0x7304a271349E3bC007C1D8841B5E6584d866DcCB`.
 2. **Check Issuance / Old Mint Links (`Permanently Closed, 0 Fee`)**
    - Open `dev.inscribe.bitcoinuniverse.io/absp` (or any legacy DBTC mint link).
-   - Every client returns `mintable: false`, `remainingMintable: 0`, and error code `fixed_supply` **before** any quote, approval, payment, or signature. Universe never charges a mint fee for DBTC.
+   - Clients must check for `mintable: false` and zero remaining issuance and reject mint attempts with `fixed_supply` **before** any quote, approval, payment, or signature. Universe never charges a mint fee for DBTC.
 3. **Receive, Send, Swap, and Approval Revocation (`Blocked Pending Qualified EVM Signer`)**
    - **Receive:** Requires a dedicated EVM (`0x...`) address on BNB Smart Chain (`eip155:56`). Never send DBTC to a `bc1...` Bitcoin address.
    - **Send:** Requires BNB for gas. Direct EOA-to-EOA sends incur `0%` token tax.
@@ -163,7 +164,7 @@ Always verify both the chain (`eip155:56`) and the full EIP-55 checksummed contr
 | Symptom | Cause | Fix |
 | :--- | :--- | :--- |
 | "Minting is permanently closed (`fixed_supply`)" | All 21,000 DBTC were minted at block `#136045285`; no `mint()` function exists. | Do not attempt to mint DBTC; acquire only on secondary markets or launch an independent token. |
-| Swap reverts with `K` or `INSUFFICIENT_OUTPUT_AMOUNT` | Router method did not support fee-on-transfer or slippage was below `2.25%`. | Use a fee-on-transfer-compatible swap route and account for the `2%` DBTC tax + DEX fee. |
+| Swap reverts with `K` or `INSUFFICIENT_OUTPUT_AMOUNT` | The router may lack transfer-tax support or output may have fallen below the minimum. | Use a fee-on-transfer-compatible swap route and account for the `2%` DBTC tax + DEX fee. |
 | "Insufficient BNB for gas" | Account holds DBTC or BTC but no native BNB on `eip155:56`. | Fund the BSC address with BNB before sending, approving, or revoking. |
 | "Wrong network / checksum mismatch" | Address was copied for Bitcoin or had an invalid EIP-55 checksum. | Verify `eip155:56` and EIP-55 checksum before signing. |
 
@@ -206,7 +207,7 @@ Client / Agent             Core API (/api/absp/*)             Policy & Verificat
 - **Event ordering:** Index `Transfer(from, to, value)` logs strictly in `(blockNumber, transactionIndex, logIndex)` ascending order.
 - **Finality & reorg rollback:** Maintain deterministic block checkpoints (`blockNumber`, `blockHash`, `parentHash`). On parent-hash mismatch before Parlia fast-finality, roll back ledger deltas to the common ancestor and replay forward.
 - **Supply reconciliation:** At every indexed checkpoint, verify `sum(holderBalances) == totalSupply()` and `burnedSupply == balanceOf(0x...dEaD) + (genesisSupply - totalSupply)`.
-- **Stale-data guard:** Every response carries `provenance.sourceType` and `verifiedAt`. Production UI and agent surfaces must never present fixture-backed data as live chain state.
+- **Stale-data guard:** Check data mode, verification time and checkpoint before relying on a result. Missing provenance means freshness is unknown. Production UI and agent surfaces must never present fixture-backed data as live chain state.
 
 ### Read-Only API Endpoints & Agent Tools
 
@@ -245,7 +246,11 @@ curl -fsS 'https://dev.bitcoinuniverse.io/dev-api/absp/assets?limit=1'
 
 One result here describes the pinned catalog only. It cannot establish how many tokens exist on BSC. Treat missing market prices, holders and balances as unknown. For a live scan, check the indexed height and lag, keep all filters and sorting unchanged, and pass the opaque `nextCursor` back as the URL-encoded `cursor` while `hasMore` is true. Restart from page one if the snapshot changes. Never combine pages from different snapshots.
 
-The production Core catalog and the development and production Inscribe issuance routes returned 404 during this check. A missing issuance route gives no permission to mint DBTC. Stop before approval, payment or signature.
+On development Inscribe, GET `/api/absp/issuance` and `/api/absp/dbtc/issuance` returned fixed supply. Both mint routes rejected the request with HTTP 400 without a fee or signature request. Missing issuance data never permits a DBTC mint.
+
+For an independent deployment, a validated draft is only the start. After a planning 503, retain the draft and check reservation status with the same authenticated account before retrying. Wait for persistent storage and the authenticated chain reader to be healthy. If a transaction may already have been sent, reconcile its receipt before signing again.
+
+The proposed Core tools `inspect_absp_asset` and `check_absp_mint_eligibility` are read-only. Check tool availability in the target environment. A saved watchlist entry or a cached page cannot establish a current balance or executable price.
 
 #### Sample Tested Request & Fixture-Labeled Response
 

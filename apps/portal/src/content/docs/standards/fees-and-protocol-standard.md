@@ -21,8 +21,10 @@ Bitcoin Universe defines its standard Bitcoin mainnet fee recipient **exactly on
 | Network | Role | Address | ScriptPubKey (Hex) |
 | :--- | :--- | :--- | :--- |
 | **Bitcoin Mainnet** | Active standard recipient (all protocols) | `bc1p3ns3qgpmyv4j4q00kauvf0xnpg42kf9rc5259n5g3247vhr7yqeqcca3fv` | `51208ce110203b232b2a81efb778c4bcd30a2aab24a3c51542ce888aabe65c7e2032` |
-| **Bitcoin Testnet / Signet / Regtest** | Isolated test recipient | `tb1px92c229fgrewwz2lp9s05v47rkjw4zvdm87mwc806jxpz9cckstqykx095` | `512031558528a940f2e7095f0960fa32be1da4ea898dd9fdb760efd48c111718b416` |
-| **Bitcoin Mainnet (Retired)** | Historical Stamps / SRC-20 only | `bc1pl0xdhr5delrk80d6s5h5qa9awsf7qzc45jl8na6ns8vp3e0vv7wqxattxy` | `5120fbccdb8e8dcfc763bdba852f4074bd7413e00b15a4be79f75381d818e5ec679c` |
+| **Bitcoin Testnet / Signet** | Isolated test recipient | `tb1px92c229fgrewwz2lp9s05v47rkjw4zvdm87mwc806jxpz9cckstqykx095` | `512031558528a940f2e7095f0960fa32be1da4ea898dd9fdb760efd48c111718b416` |
+| **Bitcoin Mainnet (Retired)** | Historical receipts only | `bc1pl0xdhr5delrk80d6s5h5qa9awsf7qzc45jl8na6ns8vp3e0vv7wqxattxy` | `5120fbccdb8e8dcfc763bdba852f4074bd7413e00b15a4be79f75381d818e5ec679c` |
+
+For regtest, use the test script with the network’s own address encoding (`bcrt1`).
 
 :::caution[Strict Policy Boundaries]
 - **No protocol exceptions:** The legacy Bitcoin Stamps / SRC-20 mainnet address (`bc1pl0xd...`) is **retired for all new operations** and must be rejected by transaction verifiers on new builds. It is retained strictly for historical receipt attribution and wallet recovery address exclusions.
@@ -59,10 +61,10 @@ Universe trade revenue = F + F
 | `100,000` | `1,500` | `1,500` | `101,500` | `98,500` | `3,000` | Reference vector |
 | `10,100` | `152` | `152` | `10,252` | `9,948` | `304` | Half-sat tie. Reject the standalone 304-sat P2TR output as dust. |
 | `11,000` | `165` | `165` | `11,165` | `10,835` | `330` | Exact P2TR standard minimum output |
-| `22,000` | `330` | `330` | `22,330` | `21,670` | `660` | Minimum per-side P2TR output |
-| `1,000,000` | `15,000` | `15,000` | `1,015,000` | `985,000` | `30,000` | Standard mid-value fill |
+| `22,000` | `330` | `330` | `22,330` | `21,670` | `660` | Single fill |
+| `1,000,000` | `15,000` | `15,000` | `1,015,000` | `985,000` | `30,000` | Single fill |
 | `2,100,000,000,000,000` | `31,500,000,000,000` | `31,500,000,000,000` | `2,131,500,000,000,000` | `2,068,500,000,000,000` | `63,000,000,000,000` | Use BigInt for the intermediate product |
-| Sweep `[10,100, 10,100]` | `304` (`152 + 152`) | `304` (`152 + 152`) | `20,504` | `19,896` | `608` | Per-fill rounding beats pre-sum (`606`) |
+| Sweep `[10,100, 10,100]` | `304` | `304` | `20,504` | `19,896` | `608` | Round each fill separately. Rounding the combined price would give `606`. |
 
 ---
 
@@ -72,10 +74,12 @@ Every Bitcoin mint operation eligible for the Universe mint fee must charge **ex
 
 | Operation Scenario | Mint Count | Total Universe Service Fee |
 | :--- | :--- | :--- |
-| Single mint operation | `1` mint | `1,500` sats |
-| Small batch mint operation | `2` mints | `1,500` sats |
-| Large batch mint operation | `1,000` mints | `1,500` sats |
-| Two independently authorized mint operations | `1 + 1` (2 ops) | `3,000` sats (`1,500` each) |
+| One authorized operation | `1` | `1,500` sats |
+| One authorized operation | `2` | `1,500` sats |
+| One authorized operation | `100` | `1,500` sats |
+| One authorized operation | `1,000` | `1,500` sats |
+| One authorized operation | `1,001` | `1,500` sats |
+| Two independently authorized mint operations | `1 + 1` (2 ops) | `3,000` sats |
 | Read, quote, estimate, transfer, or non-mint inscription | Any | `0` sats |
 | Existing `DBTC` fixed-supply check or blocked mint | Any | `0` sats (rejected with `fixed_supply`) |
 
@@ -101,7 +105,7 @@ Protocols running on non-Bitcoin chains (such as [ABSP-01 / DBTC on BNB Smart Ch
 
 ## 5. Universe Protocol Documentation Standard
 
-Every protocol registered in the [Protocol Atlas](/protocols/) follows one structured documentation template. Missing or unsupported capabilities must be labeled explicitly with a reason and retry condition.
+Every protocol registered in the [Protocol Atlas](/protocols/) must follow one structured documentation template. Missing or unsupported capabilities must be labeled explicitly with a reason and retry condition.
 
 ### Required Sections for Every Protocol Reference
 
