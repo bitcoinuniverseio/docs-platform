@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "policyVersion": "2026-12-17.1",
+  "policyDigest": "sha256:ad383dd42e231c3f739d58fd9ae5085fa51e39661ada6c3bec0cd33c76554a05",
+  "sourceLocation": "bitcoinuniverseio/core/backend/packages/ecosystem-contracts/lib/fee-policy.js",
+  "mainnetRecipient": {
+    "caip2": "bitcoin:mainnet",
+    "address": "bc1p3ns3qgpmyv4j4q00kauvf0xnpg42kf9rc5259n5g3247vhr7yqeqcca3fv",
+    "scriptPubKey": "51208ce110203b232b2a81efb778c4bcd30a2aab24a3c51542ce888aabe65c7e2032"
+  },
+  "testnetRecipient": {
+    "caip2": "bitcoin:testnet",
+    "address": "tb1px92c229fgrewwz2lp9s05v47rkjw4zvdm87mwc806jxpz9cckstqykx095",
+    "scriptPubKey": "512031558528a940f2e7095f0960fa32be1da4ea898dd9fdb760efd48c111718b416"
+  },
+  "historicalRecipients": [
+    {
+      "network": "bitcoin:mainnet",
+      "address": "bc1pl0xdhr5delrk80d6s5h5qa9awsf7qzc45jl8na6ns8vp3e0vv7wqxattxy",
+      "scriptPubKey": "5120fbccdb8e8dcfc763bdba852f4074bd7413e00b15a4be79f75381d818e5ec679c",
+      "formerScope": [
+        "stamps",
+        "src20"
+      ],
+      "retiredAt": "2026-12-17",
+      "note": "Retired Stamps/SRC-20 exception; retained only for historical receipt attribution and recovery exclusion."
+    }
+  ],
+  "trade": {
+    "buyerBps": 150,
+    "sellerBps": 150,
+    "denominator": 10000,
+    "rounding": "half-up",
+    "formula": "F = floor((P * 150 + 5000) / 10000)",
+    "protocolExceptions": []
+  },
+  "mint": {
+    "flatFeeSatsPerOperation": 1500,
+    "appliesPerLogicalOperation": true,
+    "multipliesByBatchCount": false,
+    "protocolExceptions": []
+  },
+  "goldenVectors": {
+    "trade": [
+      {
+        "grossPriceSats": "100000",
+        "buyerServiceFeeSats": "1500",
+        "sellerServiceFeeSats": "1500",
+        "totalBuyerPaysSats": "101500",
+        "netSellerProceedsSats": "98500",
+        "universeTradeRevenueSats": "3000"
+      },
+      {
+        "grossPriceSats": "10100",
+        "buyerServiceFeeSats": "152",
+        "sellerServiceFeeSats": "152",
+        "totalBuyerPaysSats": "10252",
+        "netSellerProceedsSats": "9948",
+        "universeTradeRevenueSats": "304"
+      },
+      {
+        "grossPriceSats": "11000",
+        "buyerServiceFeeSats": "165",
+        "sellerServiceFeeSats": "165",
+        "totalBuyerPaysSats": "11165",
+        "netSellerProceedsSats": "10835",
+        "universeTradeRevenueSats": "330"
+      },
+      {
+        "grossPriceSats": "22000",
+        "buyerServiceFeeSats": "330",
+        "sellerServiceFeeSats": "330",
+        "totalBuyerPaysSats": "22330",
+        "netSellerProceedsSats": "21670",
+        "universeTradeRevenueSats": "660"
+      },
+      {
+        "grossPriceSats": "1000000",
+        "buyerServiceFeeSats": "15000",
+        "sellerServiceFeeSats": "15000",
+        "totalBuyerPaysSats": "1015000",
+        "netSellerProceedsSats": "985000",
+        "universeTradeRevenueSats": "30000"
+      },
+      {
+        "grossPriceSats": "2100000000000000",
+        "buyerServiceFeeSats": "31500000000000",
+        "sellerServiceFeeSats": "31500000000000",
+        "totalBuyerPaysSats": "2131500000000000",
+        "netSellerProceedsSats": "2068500000000000",
+        "universeTradeRevenueSats": "63000000000000"
+      }
+    ],
+    "mint": [
+      {
+        "operation": "single_mint",
+        "mintCount": 1,
+        "universeFeeSats": "1500"
+      },
+      {
+        "operation": "batch_2_mints",
+        "mintCount": 2,
+        "universeFeeSats": "1500"
+      },
+      {
+        "operation": "batch_1000_mints",
+        "mintCount": 1000,
+        "universeFeeSats": "1500"
+      },
+      {
+        "operation": "two_independent_ops",
+        "operations": 2,
+        "universeFeeSats": "3000"
+      },
+      {
+        "operation": "dbtc_fixed_supply_mint",
+        "mintCount": 1,
+        "universeFeeSats": "0",
+        "rejectedCode": "fixed_supply"
+      }
+    ]
+  }
+}

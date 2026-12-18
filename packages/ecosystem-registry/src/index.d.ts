@@ -137,10 +137,46 @@ export interface Provenance {
   [key: string]: unknown;
 }
 
+export interface FeePolicy {
+  schemaVersion: number;
+  policyVersion: string;
+  policyDigest: string;
+  sourceLocation: string;
+  mainnetRecipient: { caip2: string; address: string; scriptPubKey: string };
+  testnetRecipient: { caip2: string; address: string; scriptPubKey: string };
+  historicalRecipients: Array<{
+    network: string;
+    address: string;
+    scriptPubKey: string;
+    formerScope: string[];
+    retiredAt: string;
+    note: string;
+  }>;
+  trade: {
+    buyerBps: number;
+    sellerBps: number;
+    denominator: number;
+    rounding: string;
+    formula: string;
+    protocolExceptions: string[];
+  };
+  mint: {
+    flatFeeSatsPerOperation: number;
+    appliesPerLogicalOperation: boolean;
+    multipliesByBatchCount: boolean;
+    protocolExceptions: string[];
+  };
+  goldenVectors: {
+    trade: Array<Record<string, string>>;
+    mint: Array<Record<string, unknown>>;
+  };
+}
+
 export const provenance: Provenance;
 export const chains: Chain[];
 export const products: Product[];
 export const protocols: Protocol[];
+export const feePolicy: FeePolicy;
 
 export const SURFACE_LABELS: {
   readonly main: 'Core';
