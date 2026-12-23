@@ -55,7 +55,7 @@ export const GET: APIRoute = ({ site }) => {
   lines.push(`- [Universe Bitcoin Wallet Chrome Extension](${SITE}/products/wallet/chrome-extension/)`);
   lines.push(`- [Universe Shielded Wallet](${SITE}/products/wallet/shielded-wallet/)`);
   lines.push(`- [Wallet Security and Recovery](${SITE}/products/wallet/security-and-recovery/)`);
-  lines.push(`- [Wallet Version and Availability Matrix](${SITE}/products/wallet/versions/)`);
+  lines.push(`- [Wallet Versions](${SITE}/products/wallet/versions/)`);
   lines.push('');
   lines.push('### Bitmap Universe guides');
   lines.push(`- [Bitmap Universe Overview](${SITE}/products/bitmap-universe/)`);

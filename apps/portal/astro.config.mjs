@@ -22,6 +22,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [
     starlight({
+      favicon: '/favicon.png',
       expressiveCode: { plugins: [codeBlockAccessibility()] },
       title: 'Bitcoin Universe Docs',
       logo: {
@@ -86,12 +87,12 @@ export default defineConfig({
         {
           label: 'Universe Wallet',
           items: [
-            { label: 'Overview and choosing a wallet', slug: 'products/wallet' },
-            { label: 'Universe Web Wallet', slug: 'products/wallet/web-wallet' },
-            { label: 'Universe Bitcoin Wallet (Chrome)', slug: 'products/wallet/chrome-extension' },
-            { label: 'Universe Shielded Wallet', slug: 'products/wallet/shielded-wallet' },
-            { label: 'Security, recovery and troubleshooting', slug: 'products/wallet/security-and-recovery' },
-            { label: 'Version and availability matrix', slug: 'products/wallet/versions' },
+            { label: 'Choose a wallet', slug: 'products/wallet' },
+            { label: 'Web wallet', slug: 'products/wallet/web-wallet' },
+            { label: 'Chrome extension', slug: 'products/wallet/chrome-extension' },
+            { label: 'Shielded wallet', slug: 'products/wallet/shielded-wallet' },
+            { label: 'Stay safe and get help', slug: 'products/wallet/security-and-recovery' },
+            { label: 'Versions', slug: 'products/wallet/versions' },
           ],
         },
         {

@@ -10,6 +10,9 @@ RewriteEngine On
 RewriteRule ^universe-wallet-api\.md$ /developers/wallet-provider-api/ [R=301,L]
 RewriteRule ^universe-wallet-api/?$ /developers/wallet-provider-api/ [R=301,L]
 
+# People type the short address.
+RewriteRule ^wallet/?$ /products/wallet/ [R=301,L]
+
 # Zordinals brand and domain migration: preserve legacy /products/zerdinals-and-zrunes/
 # paths and deep links as permanent redirects without redirect loops.
 RewriteRule ^products/zerdinals-and-zrunes/?$ /products/zordinals/ [R=301,L]
