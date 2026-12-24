@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-09-26T12:40:33.806Z",
+  "generatedAt": "2026-12-24T11:07:30.651Z",
   "generatorVersion": "1.0.0",
   "sourceCommits": {
-    "inscribe": "8da87e559675903cf6254400e7d14efe6dd51812",
-    "docs-platform": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
-    "docs-inscribe": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea"
+    "inscribe": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
+    "docs-platform": "b41844485efe889166d6e4f7114b8609dbf8e360",
+    "docs-inscribe": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa"
   },
   "chain": "bitcoin",
   "network": "mainnet",
@@ -126,19 +126,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "inscribe support for ordinals"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for ordinals"
         }
@@ -269,19 +269,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "transfer support for ordinals"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for ordinals"
         }
@@ -373,19 +373,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "inscribe support for stamps"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for stamps"
         }
@@ -477,19 +477,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "inscribe support for stamps"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for stamps"
         }
@@ -588,19 +588,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "deploy support for brc20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for brc20"
         }
@@ -699,19 +699,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "mint support for brc20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for brc20"
         }
@@ -815,19 +815,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "transfer support for brc20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for brc20"
         }
@@ -919,19 +919,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "deploy support for src20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for src20"
         }
@@ -1023,19 +1023,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "mint support for src20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for src20"
         }
@@ -1127,19 +1127,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "transfer support for src20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for src20"
         }
@@ -1237,19 +1237,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "etch support for runes"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for runes"
         }
@@ -1346,19 +1346,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "mint support for runes"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for runes"
         }
@@ -1455,19 +1455,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "transfer support for runes"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for runes"
         }
@@ -1563,19 +1563,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "etch support for mezcal"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for mezcal"
         }
@@ -1671,19 +1671,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "mint support for mezcal"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for mezcal"
         }
@@ -1785,19 +1785,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "transfer support for mezcal"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for mezcal"
         }
@@ -1894,19 +1894,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "deploy support for tap"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for tap"
         }
@@ -2003,19 +2003,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "mint support for tap"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for tap"
         }
@@ -2118,19 +2118,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "transfer support for tap"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for tap"
         }
@@ -2211,19 +2211,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "inscribe support for op_return"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for op_return"
         }
@@ -2309,19 +2309,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "inscribe support for op_return"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for op_return"
         }
@@ -2405,19 +2405,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "deploy support for op_return"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for op_return"
         }
@@ -2501,19 +2501,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "mint support for op_return"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for op_return"
         }
@@ -2597,19 +2597,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "transfer support for op_return"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for op_return"
         }
@@ -2705,19 +2705,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "deploy support for op_drop"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for op_drop"
         }
@@ -2813,19 +2813,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "mint support for op_drop"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for op_drop"
         }
@@ -2917,19 +2917,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "mint support for alkanes"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for alkanes"
         }
@@ -3014,19 +3014,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "deploy support for arc20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for arc20"
         }
@@ -3111,19 +3111,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "mint support for arc20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for arc20"
         }
@@ -3208,19 +3208,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "transfer support for arc20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for arc20"
         }
@@ -3316,19 +3316,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "deploy support for block20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for block20"
         }
@@ -3424,19 +3424,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "mint support for block20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for block20"
         }
@@ -3538,19 +3538,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "transfer support for block20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for block20"
         }
@@ -3646,19 +3646,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "deploy support for dust20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for dust20"
         }
@@ -3754,19 +3754,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "mint support for dust20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for dust20"
         }
@@ -3892,19 +3892,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "inscribe support for ordinals"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for ordinals"
         }
@@ -4031,19 +4031,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "inscribe support for ordinals"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee model and safety facts"
         },
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "backend/data/production-protocol-contract.json",
           "proves": "deployment state for ordinals"
         }
@@ -4101,7 +4101,7 @@
       "sources": [
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/learning-config.json",
           "proves": "practice-first learning route"
         }
@@ -4146,19 +4146,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for ordinals"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for ordinals"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee, batch, and collection facts for ordinals"
         }
@@ -4202,19 +4202,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for stamps"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for stamps"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee, batch, and collection facts for stamps"
         }
@@ -4259,19 +4259,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for brc20"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for brc20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee, batch, and collection facts for brc20"
         }
@@ -4316,19 +4316,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for src20"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for src20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee, batch, and collection facts for src20"
         }
@@ -4372,19 +4372,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for runes"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for runes"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee, batch, and collection facts for runes"
         }
@@ -4426,19 +4426,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for mezcal"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for mezcal"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee, batch, and collection facts for mezcal"
         }
@@ -4482,19 +4482,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for tap"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for tap"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee, batch, and collection facts for tap"
         }
@@ -4538,19 +4538,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for op_return"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for op_return"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee, batch, and collection facts for op_return"
         }
@@ -4594,19 +4594,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for op_drop"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for op_drop"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee, batch, and collection facts for op_drop"
         }
@@ -4648,19 +4648,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for alkanes"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for alkanes"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee, batch, and collection facts for alkanes"
         }
@@ -4706,19 +4706,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for arc20"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for arc20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee, batch, and collection facts for arc20"
         }
@@ -4762,19 +4762,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for block20"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for block20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee, batch, and collection facts for block20"
         }
@@ -4817,19 +4817,19 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for dust20"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for dust20"
         },
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "data/protocol-facts.json",
           "proves": "fee, batch, and collection facts for dust20"
         }
@@ -4863,13 +4863,13 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for src101"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for src101"
         }
@@ -4904,13 +4904,13 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for atomicals"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for atomicals"
         }
@@ -4945,13 +4945,13 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for atomicals_nft"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for atomicals_nft"
         }
@@ -4986,13 +4986,13 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for realms"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for realms"
         }
@@ -5028,13 +5028,13 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for avm"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for avm"
         }
@@ -5070,13 +5070,13 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for tap_doge"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for tap_doge"
         }
@@ -5111,13 +5111,13 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for drops"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for drops"
         }
@@ -5153,13 +5153,13 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for cat20"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for cat20"
         }
@@ -5193,13 +5193,13 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for cat721"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for cat721"
         }
@@ -5233,13 +5233,13 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for bitmap"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for bitmap"
         }
@@ -5274,13 +5274,13 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for unat"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for unat"
         }
@@ -5314,13 +5314,13 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for doginals"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for doginals"
         }
@@ -5354,13 +5354,13 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for drc20"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for drc20"
         }
@@ -5395,13 +5395,13 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/utils/ecosystemInboundIntent.ts",
           "proves": "creation operations for chainbloom"
         },
         {
           "repository": "docs-platform",
-          "commit": "a7a11fe17306273ef7fd25bbd7cdf9005fe70a1a",
+          "commit": "b41844485efe889166d6e4f7114b8609dbf8e360",
           "path": "packages/ecosystem-registry/data/capability-snapshot.json",
           "proves": "identity and chain for chainbloom"
         }
@@ -5421,16 +5421,16 @@
           "title": "Open the home hub"
         },
         {
-          "id": "getting-started_paste-anything-into-smart-paste",
-          "title": "Paste anything into Smart paste"
+          "id": "getting-started_type-or-drop-to-start",
+          "title": "Type or drop to start"
         },
         {
-          "id": "getting-started_reopen-recent-work",
-          "title": "Reopen recent work"
+          "id": "getting-started_browse-collections-tokens-and-communities",
+          "title": "Browse collections, tokens and communities"
         },
         {
-          "id": "getting-started_browse-all-workflows",
-          "title": "Browse all workflows"
+          "id": "getting-started_open-tools-and-more",
+          "title": "Open tools and more"
         },
         {
           "id": "getting-started_learn-the-top-bar",
@@ -5449,7 +5449,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide getting-started"
         }
@@ -5491,7 +5491,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide connect-wallet"
         }
@@ -5540,7 +5540,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide navigation-and-search"
         }
@@ -5588,7 +5588,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide first-inscription"
         }
@@ -5622,8 +5622,8 @@
           "title": "Enter the receiver"
         },
         {
-          "id": "inscribe-basics_pick-the-inscription-utxo-size",
-          "title": "Pick the Inscription UTXO Size"
+          "id": "inscribe-basics_pick-the-inscription-value",
+          "title": "Pick the Inscription value"
         },
         {
           "id": "inscribe-basics_choose-a-fee-tier",
@@ -5640,7 +5640,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide inscribe-basics"
         }
@@ -5690,7 +5690,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide inscribe-text"
         }
@@ -5731,7 +5731,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide inscribe-files"
         }
@@ -5767,7 +5767,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide inscribe-names"
         }
@@ -5803,7 +5803,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide inscribe-parent-child"
         }
@@ -5839,7 +5839,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide inscribe-delegate"
         }
@@ -5875,7 +5875,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide inscribe-gallery"
         }
@@ -5886,15 +5886,19 @@
       "title": "Bitcoin Stamps",
       "category": "create",
       "surface": "app",
-      "workspace": "inscribe",
+      "workspace": "stamps",
       "steps": [
         {
-          "id": "inscribe-stamps_upload-an-image",
-          "title": "Upload an image"
+          "id": "inscribe-stamps_connect-your-wallet",
+          "title": "Connect your wallet"
         },
         {
-          "id": "inscribe-stamps_receiver-fee-confirm",
-          "title": "Receiver, fee, confirm"
+          "id": "inscribe-stamps_choose-an-image",
+          "title": "Choose an image"
+        },
+        {
+          "id": "inscribe-stamps_check-and-sign",
+          "title": "Check and sign"
         }
       ],
       "protocols": [
@@ -5903,7 +5907,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide inscribe-stamps"
         }
@@ -5949,7 +5953,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide inscribe-data-lab"
         }
@@ -5997,7 +6001,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide ord-studio"
         }
@@ -6049,7 +6053,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide avm-studio"
         }
@@ -6083,7 +6087,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide recursive-apps"
         }
@@ -6133,7 +6137,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide protocols-overview"
         }
@@ -6182,7 +6186,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide brc20"
         }
@@ -6230,7 +6234,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide runes"
         }
@@ -6275,7 +6279,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide src20"
         }
@@ -6319,7 +6323,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide tap"
         }
@@ -6359,7 +6363,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide tap-doge"
         }
@@ -6403,7 +6407,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide cat20"
         }
@@ -6439,7 +6443,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide alkanes"
         }
@@ -6480,7 +6484,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide arc20"
         }
@@ -6520,7 +6524,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide src101"
         }
@@ -6566,7 +6570,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide mezcal"
         }
@@ -6611,7 +6615,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide op-return"
         }
@@ -6659,7 +6663,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide drops"
         }
@@ -6711,7 +6715,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide drop-pacts"
         }
@@ -6756,7 +6760,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide op-drop"
         }
@@ -6797,7 +6801,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide block20"
         }
@@ -6834,7 +6838,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide dust20"
         }
@@ -6870,7 +6874,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide atomicals-nfts"
         }
@@ -6906,7 +6910,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide atomicals-realms"
         }
@@ -6938,7 +6942,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide atomicals-containers"
         }
@@ -6980,7 +6984,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide witness-circles"
         }
@@ -7010,7 +7014,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide taproot-assets"
         }
@@ -7036,7 +7040,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide rgb"
         }
@@ -7078,7 +7082,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide chainbloom"
         }
@@ -7104,7 +7108,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide spark"
         }
@@ -7130,7 +7134,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide rgbpp-fiber"
         }
@@ -7156,9 +7160,39 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide nostr"
+        }
+      ]
+    },
+    {
+      "id": "absp",
+      "title": "BNB Smart Chain tokens (ABSP and DBTC)",
+      "category": "protocols",
+      "surface": "app",
+      "workspace": "absp",
+      "steps": [
+        {
+          "id": "absp_check-a-token",
+          "title": "Check a token"
+        },
+        {
+          "id": "absp_create-your-own",
+          "title": "Create your own"
+        },
+        {
+          "id": "absp_mint-your-token",
+          "title": "Mint your token"
+        }
+      ],
+      "protocols": [],
+      "sources": [
+        {
+          "repository": "inscribe",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
+          "path": "frontend/src/features/docs/content",
+          "proves": "guide absp"
         }
       ]
     },
@@ -7208,7 +7242,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide portfolio"
         }
@@ -7254,7 +7288,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide explore-address"
         }
@@ -7262,45 +7296,33 @@
     },
     {
       "id": "watchlist",
-      "title": "Watchlist: track wallets without connecting them",
+      "title": "Watchlist: follow any wallet",
       "category": "wallet",
       "surface": "app",
       "workspace": "watchlist",
       "steps": [
         {
-          "id": "watchlist_add-a-wallet",
-          "title": "Add a wallet"
+          "id": "watchlist_add-an-address",
+          "title": "Add an address"
         },
         {
-          "id": "watchlist_read-balances",
-          "title": "Read balances"
+          "id": "watchlist_read-the-balances",
+          "title": "Read the balances"
         },
         {
-          "id": "watchlist_refresh-on-demand",
-          "title": "Refresh on demand"
+          "id": "watchlist_check-wallets",
+          "title": "Check wallets"
         },
         {
-          "id": "watchlist_jump-to-explore",
-          "title": "Jump to Explore"
-        },
-        {
-          "id": "watchlist_remove-a-wallet",
-          "title": "Remove a wallet"
-        },
-        {
-          "id": "watchlist_run-the-intelligence-scan",
-          "title": "Run the intelligence scan"
-        },
-        {
-          "id": "watchlist_export-the-report",
-          "title": "Export the report"
+          "id": "watchlist_back-up-or-restore",
+          "title": "Back up or restore"
         }
       ],
       "protocols": [],
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide watchlist"
         }
@@ -7334,23 +7356,15 @@
           "title": "Refresh and page"
         },
         {
-          "id": "activity-orders_run-a-recovery-scan",
-          "title": "Run a recovery scan"
-        },
-        {
-          "id": "activity-orders_work-the-recovery-queue",
-          "title": "Work the recovery queue"
-        },
-        {
-          "id": "activity-orders_export-the-report",
-          "title": "Export the report"
+          "id": "activity-orders_finish-open-orders",
+          "title": "Finish open orders"
         }
       ],
       "protocols": [],
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide activity-orders"
         }
@@ -7383,7 +7397,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide address-book"
         }
@@ -7439,7 +7453,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide mempool-map"
         }
@@ -7481,7 +7495,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide pending-tx-scanner"
         }
@@ -7515,7 +7529,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide ecosystem-hub"
         }
@@ -7554,7 +7568,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide tools-hub"
         }
@@ -7596,7 +7610,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide analytics"
         }
@@ -7634,7 +7648,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide meme-map"
         }
@@ -7674,7 +7688,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide text-search"
         }
@@ -7682,7 +7696,7 @@
     },
     {
       "id": "custom-tx",
-      "title": "Advanced TX Builder",
+      "title": "Transaction builder",
       "category": "advanced",
       "surface": "app",
       "workspace": "customtx",
@@ -7723,7 +7737,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide custom-tx"
         }
@@ -7731,34 +7745,26 @@
     },
     {
       "id": "send-inscriptions",
-      "title": "Send Inscriptions or UTXOs",
+      "title": "Send inscriptions and tokens",
       "category": "advanced",
       "surface": "app",
       "workspace": "inscription-transfer",
       "steps": [
         {
-          "id": "send-inscriptions_connect-a-wallet",
-          "title": "Connect a wallet"
+          "id": "send-inscriptions_pick-what-to-send",
+          "title": "Pick what to send"
         },
         {
-          "id": "send-inscriptions_filter-and-load-items",
-          "title": "Filter and load items"
+          "id": "send-inscriptions_add-the-address",
+          "title": "Add the address"
         },
         {
-          "id": "send-inscriptions_select-items",
-          "title": "Select items"
+          "id": "send-inscriptions_choose-one-or-many-transactions",
+          "title": "Choose one or many transactions"
         },
         {
-          "id": "send-inscriptions_choose-a-transfer-mode",
-          "title": "Choose a transfer mode"
-        },
-        {
-          "id": "send-inscriptions_set-the-recipient",
-          "title": "Set the recipient"
-        },
-        {
-          "id": "send-inscriptions_pick-a-fee-and-send",
-          "title": "Pick a fee and send"
+          "id": "send-inscriptions_check-the-total-and-send",
+          "title": "Check the total and send"
         }
       ],
       "protocols": [
@@ -7767,7 +7773,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide send-inscriptions"
         }
@@ -7775,41 +7781,29 @@
     },
     {
       "id": "utxo-split",
-      "title": "UTXO Split",
+      "title": "Split coins",
       "category": "advanced",
       "surface": "app",
       "workspace": "utxo-split",
       "steps": [
         {
-          "id": "utxo-split_connect-and-pick-a-utxo",
-          "title": "Connect and pick a UTXO"
+          "id": "utxo-split_pick-a-coin",
+          "title": "Pick a coin"
         },
         {
-          "id": "utxo-split_review-the-asset-preflight",
-          "title": "Review the asset preflight"
+          "id": "utxo-split_choose-how-many-pieces",
+          "title": "Choose how many pieces"
         },
         {
-          "id": "utxo-split_set-the-output-count",
-          "title": "Set the output count"
-        },
-        {
-          "id": "utxo-split_pick-the-fee",
-          "title": "Pick the fee"
-        },
-        {
-          "id": "utxo-split_check-the-split-estimate",
-          "title": "Check the split estimate"
-        },
-        {
-          "id": "utxo-split_sign-and-broadcast",
-          "title": "Sign and broadcast"
+          "id": "utxo-split_pick-a-fee-and-split",
+          "title": "Pick a fee and split"
         }
       ],
       "protocols": [],
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide utxo-split"
         }
@@ -7817,7 +7811,7 @@
     },
     {
       "id": "bump-stuck-tx",
-      "title": "Bump Stuck TX",
+      "title": "Speed up a stuck payment",
       "category": "advanced",
       "surface": "app",
       "workspace": "tx-replace",
@@ -7851,7 +7845,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide bump-stuck-tx"
         }
@@ -7896,9 +7890,71 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide asset-recovery"
+        }
+      ]
+    },
+    {
+      "id": "api-reference",
+      "title": "REST API and PSBT reference",
+      "category": "developers",
+      "surface": "app",
+      "steps": [
+        {
+          "id": "api-reference_estimate-fees-without-a-wallet",
+          "title": "Estimate fees without a wallet"
+        },
+        {
+          "id": "api-reference_follow-an-order",
+          "title": "Follow an order"
+        },
+        {
+          "id": "api-reference_review-a-partially-signed-bitcoin-transaction-psbt",
+          "title": "Review a partially signed Bitcoin transaction (PSBT)"
+        },
+        {
+          "id": "api-reference_discover-agent-tools",
+          "title": "Discover agent tools"
+        }
+      ],
+      "protocols": [],
+      "sources": [
+        {
+          "repository": "inscribe",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
+          "path": "frontend/src/features/docs/content",
+          "proves": "guide api-reference"
+        }
+      ]
+    },
+    {
+      "id": "authenticity",
+      "title": "Content Authenticity and C2PA",
+      "category": "safety",
+      "surface": "app",
+      "steps": [
+        {
+          "id": "authenticity_choose-media-you-can-share",
+          "title": "Choose media you can share"
+        },
+        {
+          "id": "authenticity_inspect-the-original",
+          "title": "Inspect the original"
+        },
+        {
+          "id": "authenticity_read-each-result",
+          "title": "Read each result"
+        }
+      ],
+      "protocols": [],
+      "sources": [
+        {
+          "repository": "inscribe",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
+          "path": "frontend/src/features/docs/content",
+          "proves": "guide authenticity"
         }
       ]
     },
@@ -7917,8 +7973,8 @@
           "title": "Know what sat/vB means"
         },
         {
-          "id": "fees-and-costs_use-sub-1-only-when-you-can-wait",
-          "title": "Use \"Sub 1\" only when you can wait"
+          "id": "fees-and-costs_use-lowest-fee-only-when-you-can-wait",
+          "title": "Use \"Lowest fee\" only when you can wait"
         },
         {
           "id": "fees-and-costs_separate-fee-from-postage",
@@ -7937,7 +7993,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide fees-and-costs"
         }
@@ -7988,7 +8044,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide payments-and-confirmations"
         }
@@ -8025,7 +8081,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide fix-stuck-payment"
         }
@@ -8050,10 +8106,6 @@
           "title": "Opt in only on purpose"
         },
         {
-          "id": "wallet-safety_read-the-asset-preflight",
-          "title": "Read the asset preflight"
-        },
-        {
           "id": "wallet-safety_verify-the-address-and-network",
           "title": "Verify the address and network"
         }
@@ -8065,7 +8117,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide wallet-safety"
         }
@@ -8106,7 +8158,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide security-checklist"
         }
@@ -8150,7 +8202,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide workflow-deploy-token"
         }
@@ -8192,7 +8244,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide workflow-mint-token"
         }
@@ -8234,7 +8286,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide workflow-launch-collection"
         }
@@ -8278,7 +8330,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide workflow-send-assets"
         }
@@ -8292,8 +8344,8 @@
       "workspace": "activity",
       "steps": [
         {
-          "id": "workflow-recover-anything_run-the-activity-recovery-scan",
-          "title": "Run the Activity recovery scan"
+          "id": "workflow-recover-anything_check-for-unfinished-orders",
+          "title": "Check for unfinished orders"
         },
         {
           "id": "workflow-recover-anything_unpaid-order-pay-or-resume-it",
@@ -8320,7 +8372,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide workflow-recover-anything"
         }
@@ -8360,7 +8412,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide workflow-research-before-mint"
         }
@@ -8394,7 +8446,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide faq-general"
         }
@@ -8428,7 +8480,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide faq-orders-payments"
         }
@@ -8458,7 +8510,7 @@
       "sources": [
         {
           "repository": "inscribe",
-          "commit": "8da87e559675903cf6254400e7d14efe6dd51812",
+          "commit": "4ae1113dc894288995b95478e2a6e8b59f7b9c84",
           "path": "frontend/src/features/docs/content",
           "proves": "guide troubleshooting-errors"
         }
@@ -8475,7 +8527,7 @@
       "sources": [
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "src/content/docs/order-recovery.md",
           "proves": "public page"
         }
@@ -8492,7 +8544,7 @@
       "sources": [
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "src/content/docs/protocol-data-status.md",
           "proves": "public page"
         }
@@ -8509,7 +8561,7 @@
       "sources": [
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "src/content/docs/what-it-costs.md",
           "proves": "public page"
         }
@@ -8526,7 +8578,7 @@
       "sources": [
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "src/content/docs/asset-safety.md",
           "proves": "public page"
         }
@@ -8543,7 +8595,7 @@
       "sources": [
         {
           "repository": "docs-inscribe",
-          "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+          "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
           "path": "src/content/docs/workspaces.md",
           "proves": "public page"
         }
@@ -9428,13 +9480,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
@@ -9460,13 +9512,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
@@ -9493,13 +9545,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
@@ -9525,13 +9577,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
@@ -9559,13 +9611,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
@@ -9593,13 +9645,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
@@ -9627,13 +9679,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
@@ -9660,13 +9712,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
@@ -9694,13 +9746,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
@@ -9728,13 +9780,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
@@ -9760,13 +9812,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
@@ -9794,13 +9846,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
@@ -9828,13 +9880,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
@@ -9860,13 +9912,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
@@ -9895,13 +9947,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
@@ -9928,13 +9980,13 @@
         "sources": [
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "data/recovery-decision-table.json",
             "proves": "diagnostic outcomes"
           },
           {
             "repository": "docs-inscribe",
-            "commit": "1aca48388e6fa9ae03d98e5c2d0dd2e65cff49ea",
+            "commit": "7f3fa1616e7bc5ec682773d4934fcb027ebe41aa",
             "path": "src/content/docs/protocol-data-status.md",
             "proves": "order lifecycle and recovery semantics"
           }
