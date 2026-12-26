@@ -732,3 +732,37 @@ h1[data-page-title],
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Portal home: one question box, then every app by its own picture. */
+.bu-ask { display: flex; gap: 0.5rem; width: min(100%, 36rem); margin: 0 auto 2.5rem; padding: 0.4rem; border: 1px solid var(--bu-border-strong); border-radius: 999px; background: var(--bu-surface-card); }
+.bu-ask:focus-within { outline: 3px solid var(--sl-color-text-accent); outline-offset: 2px; }
+.bu-ask > * { margin: 0 !important; }
+.bu-ask input { flex: 1; min-width: 0; min-height: 48px; padding: 0 1rem; border: 0; outline: 0; background: transparent; color: var(--sl-color-white); font-size: 1.0625rem; }
+.bu-ask input::placeholder { color: var(--sl-color-gray-2); opacity: 1; }
+.bu-ask button { min-height: 48px; padding: 0 1.5rem; border: 0; border-radius: 999px !important; background: #c2410c; color: #fff; font-size: 1.0625rem; font-weight: 650; cursor: pointer; }
+.bu-ask button:hover { background: #9a3412; }
+.sl-markdown-content :is(.bu-apps, .bu-help) { display: grid; gap: 1.5rem; margin: 1.25rem 0 3rem; padding: 0; list-style: none; }
+.sl-markdown-content .bu-apps { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.sl-markdown-content :is(.bu-apps, .bu-help) > li { margin: 0; }
+.bu-apps > li { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--sl-color-hairline); border-radius: 20px; background: var(--bu-surface-card); }
+.sl-markdown-content .bu-apps > li > * { margin: 0; }
+.sl-markdown-content .bu-apps img { width: 100%; height: auto; border-bottom: 1px solid var(--sl-color-hairline); }
+.sl-markdown-content .bu-apps h3 { padding: 1rem 1.25rem 0; font-size: 1.25rem; }
+.sl-markdown-content .bu-apps p { flex: 1; padding: 0.15rem 1.25rem 0; }
+.bu-apps__links { display: flex; gap: 0.5rem; padding: 1rem 1.25rem 1.25rem; }
+.sl-markdown-content .bu-apps__links a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0 1.1rem; border: 1px solid var(--bu-border-strong); border-radius: 999px; color: var(--sl-color-white); font-weight: 600; text-decoration: none; }
+.sl-markdown-content .bu-apps__links a:hover { border-color: var(--sl-color-text-accent); }
+.sl-markdown-content .bu-help { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.sl-markdown-content .bu-help a { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 5.5rem; padding: 1rem 1.25rem; border: 1px solid var(--sl-color-hairline); border-radius: 16px; color: var(--sl-color-text); text-decoration: none; }
+.sl-markdown-content .bu-help a:hover { border-color: var(--sl-color-text-accent); }
+.bu-help strong { color: var(--sl-color-white); font-size: 1.125rem; }
+@media (min-width: 50rem) {
+  .bu-ask { margin-left: 0; }
+}
+/* Three apps, then four: seven tiles without a lone one. */
+@media (min-width: 72rem) {
+  .sl-markdown-content .bu-apps { grid-template-columns: repeat(12, 1fr); }
+  .bu-apps > li { grid-column: span 3; }
+  .bu-apps > li:nth-child(-n + 3) { grid-column: span 4; }
+  .sl-markdown-content .bu-help { grid-template-columns: repeat(5, 1fr); }
+}

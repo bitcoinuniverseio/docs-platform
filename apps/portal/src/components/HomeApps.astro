@@ -1,0 +1,39 @@
+---
+// The apps, each shown by its own front page. Names and app addresses come from the registry.
+import { products } from '@universe/ecosystem-registry';
+import { withBase } from '../lib/paths';
+
+const live = (id: string) => products.find((p) => p.id === id)?.liveUrl;
+const apps = [
+  { name: 'Core', picture: 'core', does: 'Buy, sell and look things up', docs: '/products/core/', app: live('core') },
+  { name: 'Universe Wallet', picture: 'wallet', does: 'Keep Bitcoin, art and tokens', docs: '/products/wallet/', app: live('wallet') },
+  { name: 'Inscribe', picture: 'inscribe', does: 'Put art, text or a token on Bitcoin', docs: '/products/inscribe/', app: live('inscribe') },
+  { name: 'Explorer', picture: 'explorer', does: 'See blocks, payments and collections', docs: null, app: 'https://explorer.bitcoinuniverse.io/' },
+  { name: 'StampDEX', picture: 'stampdex', does: 'Trade SRC-20 tokens and Stamps', docs: '/products/stampdex/', app: live('stampdex') },
+  { name: 'Bitmap World', picture: 'bitmap', does: 'Walk through Bitcoin land in 3D', docs: '/products/bitmap-universe/', app: 'https://bitmapworld.run/' },
+  { name: 'Zordinals', picture: 'zordinals', does: 'Make and collect art on Zcash', docs: '/products/zordinals/', app: live('zordinals') },
+];
+---
+
+<ul class="bu-apps">
+  {
+    apps.map((app, index) => (
+      <li>
+        <img
+          src={withBase(`/images/products/home/${app.picture}.webp`)}
+          width="960"
+          height="533"
+          alt="Front page of this app"
+          loading={index < 3 ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+        <h3>{app.name}</h3>
+        <p>{app.does}</p>
+        <div class="bu-apps__links">
+          {app.docs && <a href={withBase(app.docs)} aria-label={`Guide to ${app.name}`}>Guide</a>}
+          <a href={app.app} aria-label={`Open ${app.name}`}>Open app</a>
+        </div>
+      </li>
+    ))
+  }
+</ul>
