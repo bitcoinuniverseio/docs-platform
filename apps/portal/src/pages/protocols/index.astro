@@ -1,13 +1,9 @@
 ---
-// The Protocol Atlas index. One row per protocol, grouped by chain, with the
-// support state that the Core protocol registry actually records.
+// Every protocol we cover, found by its mark or by typing its name. Built from the
+// ecosystem registry.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { Aside } from '@astrojs/starlight/components';
-import { protocols, chains, provenance, AVAILABILITY_LABELS } from '@universe/ecosystem-registry';
-import type { Protocol } from '@universe/ecosystem-registry';
-import { withBase } from '../../lib/paths';
-
-const shortCommit = provenance.sourceCommit.slice(0, 12);
+import { protocols, chains } from '@universe/ecosystem-registry';
+import ProtocolList from '../../components/ProtocolList.astro';
 
 const byChain = chains.map((chain) => ({
   chain,
@@ -15,144 +11,65 @@ const byChain = chains.map((chain) => ({
     .filter((p) => p.chain === chain.id)
     .sort((a, b) => a.name.localeCompare(b.name)),
 }));
-
-function supportCell(protocol: Protocol) {
-  if (!protocol.marketplace) {
-    return protocol.universeImplementation ? 'Indexed, no trade path' : 'Documented only';
-  }
-  return AVAILABILITY_LABELS[protocol.marketplace.availability]?.label
-    ?? protocol.marketplace.availability;
-}
 ---
 
 <StarlightPage
   frontmatter={{
-    title: 'Protocol Atlas',
+    title: 'Protocols',
     description:
-      'Every protocol Bitcoin Universe authors, implements, or indexes, with its carrier, origin, and the support our products actually implement.',
-    tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 },
+      'Every protocol Bitcoin Universe covers, what it is in one sentence, and what you can do with it in our apps.',
+    tableOfContents: false,
   }}
 >
-  <p class="lede">
-    {protocols.length} protocols across {chains.length} chains. Each row links to a dossier built from
-    the same registry our products run on, so the support column is a statement about code that
-    exists, not a marketing claim.
-  </p>
-
-  <Aside type="caution" title="Implemented is not the same as available">
-    <p>
-      This Atlas records what our products implement. Whether a protocol is switched on in
-      production right now is a separate question answered by <a href={withBase("/status/")}>status</a>. A
-      protocol can be fully implemented and still be gated off, and a read-only protocol is one we
-      deliberately do not let you trade.
-    </p>
-  </Aside>
+  <div class="bu-find" id="find" hidden>
+    <label for="find-protocol" class="sr-only">Find a protocol</label>
+    <input id="find-protocol" type="search" placeholder="Find a protocol" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+  </div>
+  <p id="find-none" class="bu-none" role="status" hidden></p>
 
   {
     byChain.map(({ chain, entries }) => (
-      <>
+      <section data-chain>
         <h2 id={chain.id}>{chain.name}</h2>
-        <p class="chain-note">{chain.note}</p>
-        <div
-          class="bu-table-wrap bu-table-compact"
-          tabindex="0"
-          role="region"
-          aria-label={`${chain.name} protocols table`}
-        >
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Protocol</th>
-                <th scope="col">Carrier</th>
-                <th scope="col">Origin</th>
-                <th scope="col">Primary spec &amp; revision</th>
-                <th scope="col">In our products</th>
-              </tr>
-            </thead>
-            <tbody>
-              {entries.map((protocol) => (
-                <tr>
-                  <th scope="row">
-                    <a href={withBase(`/protocols/${protocol.id}/`)}>{protocol.name}</a>
-                  </th>
-                  <td>{protocol.carrier}</td>
-                  <td>
-                    {protocol.origin.kind === 'universe-original'
-                      ? 'Bitcoin Universe'
-                      : protocol.origin.kind === 'universe-view'
-                        ? 'Universe read path'
-                        : (protocol.origin.creator ?? 'External')}
-                  </td>
-                  <td>
-                    <a href={protocol.primarySpecification.url}>{protocol.primarySpecification.title}</a>
-                    <br />
-                    {protocol.primarySpecification.commitUrl ? (
-                      <a href={protocol.primarySpecification.commitUrl}>
-                        <code>{protocol.primarySpecification.specRevision}</code>
-                      </a>
-                    ) : (
-                      <code>{protocol.primarySpecification.specRevision}</code>
-                    )}
-                    {' · '}
-                    <time datetime={protocol.primarySpecification.lastCheckedAt}>
-                      {protocol.primarySpecification.lastCheckedAt.slice(0, 10)}
-                    </time>
-                  </td>
-                  <td>{supportCell(protocol)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </>
+        <ProtocolList protocols={entries} />
+      </section>
     ))
   }
-
-  <h2 id="how-to-read-this">How to read this table</h2>
-  <dl>
-    <dt>Enabled</dt>
-    <dd>{AVAILABILITY_LABELS.enabled.summary}</dd>
-    <dt>Read only</dt>
-    <dd>{AVAILABILITY_LABELS['read-only'].summary}</dd>
-    <dt>Feature gated</dt>
-    <dd>{AVAILABILITY_LABELS['feature-gated'].summary}</dd>
-    <dt>Indexed, no trade path</dt>
-    <dd>
-      A Universe indexer covers this protocol, but no product implements buying or selling it.
-    </dd>
-    <dt>Documented only</dt>
-    <dd>
-      We publish a specification or reference for it. No Universe indexer or product surface
-      implements it today.
-    </dd>
-  </dl>
-
-  <p class="provenance">
-    Support states generated from <code>{provenance.sourcePath}</code> in{' '}
-    <a href={`https://github.com/${provenance.repository}/commit/${provenance.sourceCommit}`}>
-      {provenance.repository} at {shortCommit}
-    </a>.
-  </p>
 </StarlightPage>
 
-<style>
-  .lede {
-    font-size: var(--sl-text-lg);
-    color: var(--sl-color-white);
+<script>
+  const box = document.querySelector<HTMLElement>('#find')!;
+  const input = document.querySelector<HTMLInputElement>('#find-protocol')!;
+  const none = document.querySelector<HTMLElement>('#find-none')!;
+  const plain = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-find]')].map((row) => ({
+    row,
+    words: plain(row.dataset.find ?? ''),
+  }));
+
+  function find() {
+    // "BRC 20" and "zcash names" both work: the text as one word, or each word on its own.
+    const wanted = plain(input.value);
+    const each = input.value.split(/\s+/).map(plain);
+    let found = 0;
+    for (const { row, words } of rows) {
+      row.hidden = !(words.includes(wanted) || each.every((word) => words.includes(word)));
+      if (!row.hidden) found += 1;
+    }
+    for (const section of document.querySelectorAll<HTMLElement>('[data-chain]')) {
+      section.hidden = !section.querySelector('[data-find]:not([hidden])');
+    }
+    none.hidden = found > 0;
+    none.textContent = found > 0 ? '' : `Nothing called "${input.value.trim()}".`;
   }
-  .chain-note {
-    color: var(--sl-color-gray-2);
-  }
-  .provenance {
-    font-size: var(--sl-text-sm);
-    color: var(--sl-color-gray-2);
-  }
-  dl dt {
-    font-weight: 600;
-    margin-top: 0.75rem;
-  }
-  dl dd {
-    margin: 0.15rem 0 0;
-    color: var(--sl-color-gray-2);
-  }
-</style>
+
+  box.hidden = false;
+  input.addEventListener('input', find);
+  input.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    const visible = rows.filter(({ row }) => !row.hidden);
+    if (input.value.trim() && visible.length > 0) visible[0].row.querySelector('a')!.click();
+  });
+  // The browser may bring back what was typed when someone returns with Back.
+  window.addEventListener('pageshow', find);
+</script>

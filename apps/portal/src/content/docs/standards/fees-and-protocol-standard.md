@@ -105,7 +105,7 @@ Protocols running on non-Bitcoin chains (such as [ABSP-01 / DBTC on BNB Smart Ch
 
 ## 5. Universe Protocol Documentation Standard
 
-Every protocol registered in the [Protocol Atlas](/protocols/) must follow one structured documentation template. Missing or unsupported capabilities must be labeled explicitly with a reason and retry condition.
+Every protocol registered in the [protocol list](/protocols/) must follow one structured documentation template. Missing or unsupported capabilities must be labeled explicitly with a reason and retry condition.
 
 ### Required Sections for Every Protocol Reference
 

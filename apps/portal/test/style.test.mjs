@@ -10,6 +10,7 @@
 //     non-empty alt text.
 //  6. Permanent Zordinals redirect rules remain present in public/.htaccess and
 //     fallback page src/pages/products/zerdinals-and-zrunes.astro.
+//  7. Every protocol in the registry has a plain sentence and a mark on disk.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -100,6 +101,23 @@ if (!existsSync(htaccessPath)) {
 const fallbackRedirect = path.join(portalRoot, 'src', 'pages', 'products', 'zerdinals-and-zrunes.astro');
 if (!existsSync(fallbackRedirect)) {
   problems.push('src/pages/products/zerdinals-and-zrunes.astro fallback redirect page is missing');
+}
+
+// Verify every protocol can be drawn and described.
+const registry = JSON.parse(
+  readFileSync(path.join(portalRoot, '..', '..', 'packages', 'ecosystem-registry', 'data', 'protocols.json'), 'utf8')
+).protocols;
+const looks = readFileSync(path.join(portalRoot, 'src', 'lib', 'protocol-looks.ts'), 'utf8');
+for (const { id, chain } of registry) {
+  const look = looks.match(new RegExp(`^  '?${id}'?: \\{(.*)\\},$`, 'm'))?.[1];
+  if (!look || !/says: (['"]).{8,}\1/.test(look)) {
+    problems.push(`src/lib/protocol-looks.ts has no sentence for ${id}`);
+    continue;
+  }
+  const mark = look.match(/mark: '([^']+)'/)?.[1] ?? `chain-${chain}.svg`;
+  if (!existsSync(path.join(portalRoot, 'public', 'images', 'protocols', mark))) {
+    problems.push(`${id} has no mark: public/images/protocols/${mark} is missing`);
+  }
 }
 
 if (problems.length > 0) {

@@ -28,6 +28,6 @@ Indexer API routes follow one convention across the estate: the route prefix is 
 ## Repository map
 
 - Product source and documentation repositories: see the [product catalog](/products/).
-- Protocol specifications and vectors: see the [Protocol Atlas](/protocols/).
+- Protocol specifications and vectors: see the [protocol list](/protocols/).
 - Shared CI actions used by every repository: [universe-ci-actions](https://github.com/bitcoinuniverseio/universe-ci-actions).
 - This portal itself: [docs-platform](https://github.com/bitcoinuniverseio/docs-platform). Its manifest schema, source pinning, and build tooling are public; documentation issues and content requests are welcome on any repository.

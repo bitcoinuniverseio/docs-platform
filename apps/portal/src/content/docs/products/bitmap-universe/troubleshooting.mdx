@@ -9,7 +9,7 @@ description: Diagnose unavailable indexers, ownership gate blocks, expired BIP-3
 
 | Problem | Root cause | Recommended action |
 | --- | --- | --- |
-| **My Bitmaps or owner tools show unavailable** | Production `/bitmap-universe/v1/ready` reports `ownershipGate: "not_met"` while `index-bitmap` and `index-ordinals` complete qualification | Normal today. Public exploration and Genesis Observatory work without owner tools. Check [Live status](/status/live/) or `/bitmap-universe/v1/ready` for updates. |
+| **My Bitmaps or owner tools show unavailable** | Production `/bitmap-universe/v1/ready` reports `ownershipGate: "not_met"` while `index-bitmap` and `index-ordinals` complete qualification | Normal today. Public exploration and Genesis Observatory work without owner tools. Check `/bitmap-universe/v1/ready` for updates. |
 | **Wallet connect asks me to sign a transaction while browsing** | Normal exploration never requires a signature | **Reject the prompt immediately.** Verify the address bar is exactly `https://bitmap.bitcoinuniverse.io/` and disconnect any suspicious origin. |
 | **BIP-322 challenge rejected or expired** | Challenges expire after **5 minutes** and verified proofs expire after **24 hours**, or your wallet is switched to a non-mainnet network | Switch your wallet to Bitcoin mainnet, request a fresh challenge, and verify you are signing with the exact address holding the district inscription. |
 | **Studio cannot find Blender or build fails** | Blender is missing from PATH, or the `.blend` file contains forbidden text datablocks, external linked libraries, drivers, or `>150,000` triangles | Install official signed Blender 5.0.1, run `blender_detect` and `blender_run_test_scene`, pack all textures internally (`<= 2048px`), remove scripts/drivers, and reduce triangle count. |
@@ -20,5 +20,5 @@ description: Diagnose unavailable indexers, ownership gate blocks, expired BIP-3
 
 ## Official support
 
-- Check live public telemetry at [Live status](/status/live/) and `https://bitmap.bitcoinuniverse.io/bitmap-universe/v1/ready`.
+- Check `https://bitmapworld.run/bitmap-universe/v1/ready`.
 - Reach the community via [Getting help and community](/support/) (Discord, Telegram, X) or `https://bitmap.bitcoinuniverse.io/support`.

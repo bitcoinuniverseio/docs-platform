@@ -18,13 +18,19 @@ interface Props {
 
 const { marketplace } = Astro.props;
 const { supported, unsupported } = marketplace.actions;
+
+// Many actions share one reason. Say each reason once, with the actions it covers.
+const reasons = [...new Set(unsupported.map((entry) => entry.reason))].map((reason) => ({
+  reason,
+  actions: unsupported.filter((entry) => entry.reason === reason).map((entry) => entry.action),
+}));
 ---
 
 <div class="capability">
   {
     supported.length > 0 && (
       <>
-        <h3 id="supported-actions">Implemented</h3>
+        <h4 id="supported-actions">Implemented</h4>
         <ul class="cap-list cap-yes">
           {supported.map((entry) => (
             <li>
@@ -40,14 +46,16 @@ const { supported, unsupported } = marketplace.actions;
   {
     unsupported.length > 0 && (
       <>
-        <h3 id="not-implemented">Not implemented, and why</h3>
+        <h4 id="not-implemented">Not implemented, and why</h4>
         <dl class="cap-reasons">
-          {unsupported.map((entry) => (
+          {reasons.map(({ reason, actions }) => (
             <>
               <dt>
-                <code>{entry.action}</code>
+                {actions.map((action) => (
+                  <code>{action}</code>
+                ))}
               </dt>
-              <dd>{entry.reason}</dd>
+              <dd>{reason}</dd>
             </>
           ))}
         </dl>

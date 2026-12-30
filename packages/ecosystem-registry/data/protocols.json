@@ -689,7 +689,7 @@
       "capabilityId": "doginals",
       "name": "Doginals",
       "chain": "dogecoin",
-      "carrier": "Witness-data inscription envelope on Dogecoin",
+      "carrier": "Inscription data in the input script (scriptSig) on Dogecoin",
       "family": "inscription",
       "origin": {
         "kind": "external",

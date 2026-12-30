@@ -1,0 +1,19 @@
+---
+// The official mark of a protocol, or of its chain when it has none. Decorative:
+// the name always stands next to it.
+import { LOOKS } from '../lib/protocol-looks';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  id: string;
+  chain: string;
+  size?: 'small' | 'large';
+}
+const { id, chain, size = 'small' } = Astro.props;
+const look = LOOKS[id];
+const file = look?.mark ?? `chain-${chain}.svg`;
+---
+
+<span class:list={['bu-mark', `bu-mark--${size}`, look?.light && 'bu-mark--light', look?.full && 'bu-mark--full', !look?.mark && 'bu-mark--chain']} aria-hidden="true">
+  <img src={withBase(`/images/protocols/${file}`)} alt="Protocol mark" loading="lazy" decoding="async" />
+</span>

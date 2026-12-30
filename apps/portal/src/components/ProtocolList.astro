@@ -1,0 +1,30 @@
+---
+// Protocols as marks and names, each a link to its own page.
+import type { Protocol } from '@universe/ecosystem-registry';
+import ProtocolMark from './ProtocolMark.astro';
+import { LOOKS } from '../lib/protocol-looks';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  protocols: Protocol[];
+  /** Leave the sentence out where the names are enough. */
+  short?: boolean;
+}
+const { protocols, short = false } = Astro.props;
+---
+
+<ul class:list={['bu-protocols', short && 'bu-protocols--short']}>
+  {
+    protocols.map((protocol) => (
+      <li data-find={[protocol.name, protocol.id, protocol.chain, ...protocol.aliases, LOOKS[protocol.id].says].join(' ').toLowerCase()}>
+        <a href={withBase(`/protocols/${protocol.id}/`)}>
+          <ProtocolMark id={protocol.id} chain={protocol.chain} />
+          <span>
+            <strong>{protocol.name}</strong>
+            {!short && <span>{LOOKS[protocol.id].says}</span>}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

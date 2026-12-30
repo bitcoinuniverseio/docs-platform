@@ -37,8 +37,8 @@ export const GET: APIRoute = ({ site }) => {
   lines.push('## Start');
   lines.push('');
   lines.push(`- [What Bitcoin Universe is](${SITE}/start/what-bitcoin-universe-is/)`);
-  lines.push(`- [Safety in sixty seconds](${SITE}/start/safety/)`);
-  lines.push(`- [Choose your path](${SITE}/start/choose-your-path/)`);
+  lines.push(`- [Stay safe](${SITE}/start/safety/)`);
+  lines.push(`- [Where do I start?](${SITE}/start/choose-your-path/)`);
   lines.push('');
 
   lines.push('## Products and first-party portal sections');

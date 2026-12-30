@@ -33,8 +33,8 @@ Every availability claim in Universe products and documentation uses the same sm
 1. **Unavailable is never empty.** If a source is down, you see that the source is down, not a blank list.
 2. **Unknown is never zero.** A balance we cannot read shows as unreadable, not as 0.
 3. **Code presence is never availability.** A capability is claimed only when release evidence backs it: a released version, a capability manifest, and a validated contract.
-4. **Freshness is measured, not asserted.** Live status cards derive from bounded public endpoints, and each shows when it last updated.
+4. **Freshness is measured, not asserted.** Each service reports when it last updated.
 
-## Live status
+## Right now
 
-Each product's documentation links its own live status sources. Public status endpoints are declared per repository in `docs.manifest.json` under `statusSources`, and the aggregated status experience on this portal is built only from those declared public endpoints.
+[This page](/status/live/) shows which apps are online. Each service's own report is declared per repository in `docs.manifest.json` under `statusSources`.

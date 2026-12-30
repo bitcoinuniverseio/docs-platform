@@ -1,23 +1,16 @@
 ---
-title: Safety in sixty seconds
-description: The rules that keep your assets safe across every Bitcoin Universe product, stated before anything else.
+title: Stay safe
+description: Six rules that keep your Bitcoin, art and tokens yours.
+tableOfContents: false
 ---
 
-Everything documented here operates on real chains. These rules apply everywhere, in every product, on every page of this documentation.
+1. **Never share your 12 words.** Nobody from Universe will ever ask for them, or for your private keys. Anyone who asks is stealing.
+2. **Sent is sent.** Nobody can undo a confirmed payment. We can't either.
+3. **Check the address.** Fake sites and lookalike addresses are the most common way people lose money. Open our apps from [these links](/products/), not from search results or messages.
+4. **Fees are spent either way.** If something fails after it reaches the chain, the network fee is gone.
+5. **Use a wallet that knows what you own.** An ordinary Bitcoin wallet can spend a coin that holds your art or tokens by mistake.
+6. **Something missing? Wait.** It may only be slow to load. Look at [which apps are online](/status/live/) before you send anything again.
 
-## The rules
+Before you confirm, check the network, the address and the fee. On mainnet it is real money.
 
-1. **Nobody legitimate ever asks for your seed phrase or private keys.** Not our products, not our support, not this documentation, not our tools. Any prompt for a seed phrase outside your own wallet is an attack.
-2. **Transactions are irreversible.** There is no undo, no chargeback, and no support action that can reverse a confirmed transaction.
-3. **Fees are spent even when an action fails.** A failed mint, a rejected inscription, or an invalid protocol operation still pays its network fee.
-4. **Asset-bearing outputs are fragile.** Spending an output that carries an inscription, stamp, or token balance with an ordinary wallet can destroy or transfer the asset unintentionally. Use a wallet that understands the protocol you hold.
-5. **Verify addresses and URLs character by character.** Fake sites and lookalike addresses are the most common cause of loss. Our live products are linked from this portal and from [github.com/bitcoinuniverseio](https://github.com/bitcoinuniverseio); trust those routes, not search results or messages.
-6. **Unavailable is not empty.** When a data source is down we say so. If a balance or asset unexpectedly shows as missing, check [status](/status/) before acting; never "re-send" because a display looked empty.
-
-## Before any transaction
-
-- Know the network you are on (mainnet, testnet, signet). Mainnet spends real money.
-- Know the fee before signing. Our products show the fee anatomy before asking for a signature.
-- Know the recovery story. Every transaction workflow in this documentation has a "what can go wrong" section; read it first.
-
-If a page anywhere in this documentation tells you to do something that violates these rules, the page is wrong: [report it](https://github.com/bitcoinuniverseio/.github/blob/main/SUPPORT.md).
+Think something went wrong? [Talk to us](/support/).
