@@ -84,6 +84,8 @@ export default defineConfig({
             { label: 'Busy blocks, low fees', slug: 'guides/busiest-day-low-fees' },
             { label: 'What a picture costs', slug: 'guides/what-it-costs-to-inscribe-a-picture' },
             { label: 'Keep a Zordinal safe', slug: 'guides/lose-a-zordinal-by-accident' },
+            { label: 'New to Zcash art', slug: 'guides/new-to-zcash-art' },
+            { label: 'Zcash Sapling pause', slug: 'guides/zcash-sapling-pause' },
           ],
         },
         {

@@ -50,6 +50,8 @@ export const GET: APIRoute = ({ site }) => {
   lines.push(`- [Busiest Bitcoin day, low fees](${SITE}/guides/busiest-day-low-fees/)`);
   lines.push(`- [What it costs to inscribe a picture](${SITE}/guides/what-it-costs-to-inscribe-a-picture/)`);
   lines.push(`- [Can I lose a Zordinal by accident](${SITE}/guides/lose-a-zordinal-by-accident/)`);
+  lines.push(`- [New to Zcash? Yes, there is art here](${SITE}/guides/new-to-zcash-art/)`);
+  lines.push(`- [Zcash may pause Sapling withdrawals](${SITE}/guides/zcash-sapling-pause/)`);
   lines.push('');
 
   lines.push('## Products and first-party portal sections');
@@ -117,6 +119,7 @@ export const GET: APIRoute = ({ site }) => {
   lines.push(`- [How to read our status](${SITE}/status/)`);
   lines.push(`- [Source provenance](${SITE}/status/provenance/)`);
   lines.push(`- [Developer overview](${SITE}/developers/)`);
+  lines.push(`- [Link to one asset in every app](${SITE}/developers/asset-links/)`);
   lines.push(`- [Support](${SITE}/support/)`);
   lines.push('');
 

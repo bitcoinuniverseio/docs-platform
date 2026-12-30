@@ -31,6 +31,14 @@ Trust Wallet announced its change in March 2026.
 
 We have more detail for [Leather](/guides/leather-dropped-ordinals-runes-stamps/) and [Phantom](/guides/ordinals-left-in-phantom/).
 
+## What about Magic Eden's wallet?
+
+Magic Eden announced that its wallet would shut down on 1 May 2026 ([Decrypt](https://decrypt.co/362979/if-you-hold-solana-magic-eden-wallet-time-to-move)). That ends the app, not your address. What you own is still on Bitcoin, and what you saved decides what you can do.
+
+- **You have the recovery phrase.** It may bring back your Bitcoin addresses in another wallet. Compare them with an address you used before, for example in an old payment. If they differ or look empty, stop and send nothing.
+- **You only have a private key.** It opens the one address it belongs to. Your Ordinals may sit at another one.
+- **You have neither.** Look for old backups, and keep any phone or computer that had the wallet on it. We know of no other way back. Be wary of anyone who offers one, above all if they ask for money or your phrase.
+
 ## I already sent $BTC. What now?
 
 Open that payment in a block explorer and look at which coins it spent. If one of them held your Ordinal, it moved to one of the addresses in that payment, or was spent as a fee. A payment cannot be undone. If it went to an address you control, you still have it.
