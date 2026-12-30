@@ -22,7 +22,7 @@
       "networks": ["mainnet", "testnet"],
       "blockTargetMinutes": 1,
       "finality": "Probabilistic, with a one-minute block target, so the same confirmation count represents much less elapsed work than on Bitcoin.",
-      "dataCarriers": ["Witness data, used by Doginals inscription envelopes"],
+      "dataCarriers": ["Input scripts (scriptSig), used by Doginals inscriptions"],
       "note": "The inscription model carries over from Bitcoin, but the faster block target and different fee market change practical guidance about waiting for confirmations."
     },
     {
