@@ -23,7 +23,7 @@ None of these needs a wallet or an account.
 
 Zcash is known for privacy, so this surprises people: **Zordinals are public.** Everyone can see the file, the address that holds it and every transfer.
 
-| | Your ZEC | Your art |
+| What to know | Your ZEC | Your art |
 |---|---|---|
 | Where it sits | A shielded address keeps it private | A public address, starting with **t** |
 | Should you shield it? | That is what Zcash is for | No. Nobody can track the art after that |
