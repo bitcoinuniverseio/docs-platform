@@ -143,6 +143,7 @@ export default defineConfig({
           label: 'Developers',
           items: [
             { label: 'Overview', slug: 'developers' },
+            { label: 'Link to one asset', slug: 'developers/asset-links' },
             { label: 'Wallet provider API', slug: 'developers/wallet-provider-api' },
             { label: 'Interface directory', link: '/developers/interfaces/' },
           ],
