@@ -46,7 +46,8 @@ Neither help page mentions inscriptions, so assume the wallet cannot see your ar
 
 1. Paste your t address into [Scan](https://zordinals.run/scan) and see what it holds. ZkMaps are listed separately, under "zkMaps and full portfolio".
 2. If it holds art, tokens or ZkMaps, do not tap Shield for that address.
-3. Do not restore that recovery phrase in a wallet that shields by itself.
+3. Do not combine small coins at that address while you tidy up. Art usually sits on a very small coin.
+4. Do not restore that recovery phrase in a wallet that shields by itself.
 
 More on [keeping a Zordinal safe](/guides/lose-a-zordinal-by-accident/).
 
