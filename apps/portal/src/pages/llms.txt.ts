@@ -41,6 +41,17 @@ export const GET: APIRoute = ({ site }) => {
   lines.push(`- [Choose your path](${SITE}/start/choose-your-path/)`);
   lines.push('');
 
+  lines.push('## Help guides');
+  lines.push('');
+  lines.push(`- [Ordinals or Runes on a Ledger](${SITE}/guides/ordinals-on-a-ledger/)`);
+  lines.push(`- [My wallet stopped showing my Ordinals](${SITE}/guides/my-wallet-stopped-showing-my-ordinals/)`);
+  lines.push(`- [Ordinals left in Phantom](${SITE}/guides/ordinals-left-in-phantom/)`);
+  lines.push(`- [Leather and Ordinals, Runes or Stamps](${SITE}/guides/leather-dropped-ordinals-runes-stamps/)`);
+  lines.push(`- [Busiest Bitcoin day, low fees](${SITE}/guides/busiest-day-low-fees/)`);
+  lines.push(`- [What it costs to inscribe a picture](${SITE}/guides/what-it-costs-to-inscribe-a-picture/)`);
+  lines.push(`- [Can I lose a Zordinal by accident](${SITE}/guides/lose-a-zordinal-by-accident/)`);
+  lines.push('');
+
   lines.push('## Products and first-party portal sections');
   lines.push('');
   for (const product of products) {
