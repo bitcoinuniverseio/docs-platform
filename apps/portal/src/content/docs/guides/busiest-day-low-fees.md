@@ -21,7 +21,7 @@ One Rune explains much of the recent traffic: [$UNCOMMON•GOODS](https://explor
 
 Open [block 980072](https://explorer.bitcoinuniverse.io/block/980072) from 14 December.
 
-| In this block | |
+| In this block | Figure |
 |---|---:|
 | Transactions | 11,423 |
 | With a Runes message | 11,400 |
