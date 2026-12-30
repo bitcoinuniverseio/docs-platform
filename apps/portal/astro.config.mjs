@@ -85,6 +85,21 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Help guides',
+          collapsed: true,
+          items: [
+            { label: 'Ordinals on a Ledger', slug: 'guides/ordinals-on-a-ledger' },
+            { label: 'My Ordinals disappeared', slug: 'guides/my-wallet-stopped-showing-my-ordinals' },
+            { label: 'Ordinals left in Phantom', slug: 'guides/ordinals-left-in-phantom' },
+            { label: 'Leather and Ordinals', slug: 'guides/leather-dropped-ordinals-runes-stamps' },
+            { label: 'Busy blocks, low fees', slug: 'guides/busiest-day-low-fees' },
+            { label: 'What a picture costs', slug: 'guides/what-it-costs-to-inscribe-a-picture' },
+            { label: 'Keep a Zordinal safe', slug: 'guides/lose-a-zordinal-by-accident' },
+            { label: 'New to Zcash art', slug: 'guides/new-to-zcash-art' },
+            { label: 'Zcash Sapling pause', slug: 'guides/zcash-sapling-pause' },
+          ],
+        },
+        {
           label: 'Wallet',
           collapsed: true,
           items: [
@@ -136,6 +151,7 @@ export default defineConfig({
           collapsed: true,
           items: [
             { label: 'Overview', slug: 'developers' },
+            { label: 'Link to one asset', slug: 'developers/asset-links' },
             { label: 'Wallet provider API', slug: 'developers/wallet-provider-api' },
             { label: 'All interfaces', link: '/developers/interfaces/' },
           ],
