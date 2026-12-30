@@ -43,6 +43,9 @@ export const GET: APIRoute = ({ site }) => {
 
   lines.push('## Help guides');
   lines.push('');
+  lines.push(`- [How to move Bitcoin off an exchange](${SITE}/guides/move-bitcoin-off-an-exchange/) (Portuguese: ${SITE}/guides/tirar-bitcoin-da-corretora/)`);
+  lines.push(`- [Ordinals and quantum computers](${SITE}/guides/ordinals-and-quantum/)`);
+  lines.push(`- [Why a wallet does not show a Zcash NFT](${SITE}/guides/zcash-nft-not-in-wallet/)`);
   lines.push(`- [Ordinals or Runes on a Ledger](${SITE}/guides/ordinals-on-a-ledger/)`);
   lines.push(`- [My wallet stopped showing my Ordinals](${SITE}/guides/my-wallet-stopped-showing-my-ordinals/)`);
   lines.push(`- [Ordinals left in Phantom](${SITE}/guides/ordinals-left-in-phantom/)`);

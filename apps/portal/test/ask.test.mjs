@@ -35,6 +35,9 @@ says('my transaction is stuck', 'Look it up in Explorer.', ['explorer']);
 says('are my ordinals on a ledger safe', 'Ledger fixed a flaw in December 2026.');
 says('ordinals stuck in phantom', 'Phantom no longer shows Ordinals.');
 says('my ordinals disappeared', 'It is probably still there.');
+says('are my ordinals safe from quantum computers', 'No need to move your Ordinals yet.');
+says('move bitcoin off an exchange', 'Send a small amount first.');
+says('my wallet does not show my zcash nft', 'Zcash has two kinds of collectibles.');
 says('I lost my 12 words', 'Never share your 12 words.');
 assert.equal(ask('qwerty zxcvb'), null);
 
@@ -57,7 +60,7 @@ const exists = (link) => {
     || ['.astro', '/index.astro'].some((end) => existsSync(path.join(root, 'src/pages', page + end)))
     || (/^products\/[^/]+$/.test(page) && existsSync(path.join(root, 'src/pages/products/[id].astro')));
 };
-const questions = ['shielded', 'ledger', 'phantom', 'leather', 'sapling', 'missing', 'scout', 'studio', 'chrome', 'safe', 'down', 'api', 'fees', 'help', 'universe', ...askFacts.apps.map((app) => app.name), ...askFacts.protocols.map((p) => p.name)];
+const questions = ['shielded', 'ledger', 'phantom', 'leather', 'sapling', 'missing', 'quantum', 'exchange', 'corretora', 'zcash nft', 'scout', 'studio', 'chrome', 'safe', 'down', 'api', 'fees', 'help', 'universe', ...askFacts.apps.map((app) => app.name), ...askFacts.protocols.map((p) => p.name)];
 for (const question of questions) {
   for (const { path: link } of ask(question)?.links ?? []) assert.ok(exists(link), `${question} links to a missing page: ${link}`);
 }

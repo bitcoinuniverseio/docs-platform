@@ -31,6 +31,8 @@ Move it inside your own wallet, to Ironwood. ZecHub keeps a [list of wallets tha
 
 **Do not wait if your key was exported from zcashd, or does not come from a recovery phrase you still have.** The planned recovery may not cover it. Start with ZecHub's [recovery guide](https://zechub.wiki/using-zcash/recovering-funds).
 
+Zcash's next big upgrade may ask for a [key switch](/guides/new-to-zcash-art/#do-i-need-to-switch-my-zcash-keys) later. Ironwood is designed to stay recoverable with a normal recovery phrase, so keep yours safe.
+
 ## If you miss the date
 
 If the pause goes ahead, your ZEC stays where it is. Nobody can move it, including you, until Sapling opens again. Keep your recovery phrase safe, because you will need it.

@@ -37,8 +37,25 @@ Do it soon, in this order. Follow [Ledger's own steps for Ordinals and Runes](ht
 6. **Move one low-value item first.** Send it to the new Taproot address, the one that starts with bc1p. Check it on the Ledger's own screen. When the item arrives, move the rest one by one. Each has its own network fee.
 7. **Move the remaining Bitcoin last.** Then stop using the old account.
 
+## If your items already moved
+
+**Check first that it was not you.** Open the item in a [block explorer](https://explorer.bitcoinuniverse.io) and look at its owner address. If that address is in one of your own accounts, you still have it. Looking needs no wallet connection and no recovery phrase.
+
+If the address is not yours:
+
+1. **Protect what is left.** Follow the steps above for anything still in that account.
+2. **Write it down.** Keep your old address, the transaction IDs and dates, the inscription numbers, your Ledger model and the version of its Bitcoin app.
+3. **Contact [Ledger Support](https://support.ledger.com/contact-us).** Open the page yourself, never through a link in a message. Ledger says it is working with investigators to follow the affected funds, and will try to freeze them [when feasible](https://www.ledger.com/blog-os-randomness-signatures-technical-report).
+4. **Consider a police report,** and keep a copy.
+
+A Bitcoin payment cannot be reversed. As of 30 December we have found no announced payout from Ledger, and no programme that returns Ordinals taken this way.
+
+**Be careful with anyone who says they rescued your items.** Never pay a fee, share your 24 words, or sign anything to get them back.
+
 ## Watch out for fake help
 
 Nobody needs your 24 words to check this. Ledger says it will never call, send a private message or ask for them. The same goes for us. Update only inside Ledger Wallet.
+
+Heard about quantum computers? That is a [separate question](/guides/ordinals-and-quantum/).
 
 We make Bitcoin Universe and have no ties to Ledger or Xverse. This page sums up Ledger's instructions. For your own case, ask [Ledger Support](https://support.ledger.com/contact-us).
