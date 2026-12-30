@@ -57,6 +57,37 @@
       "universeImplementation": "bitcoinuniverseio/index-brc20"
     },
     {
+      "id": "crc20",
+      "capabilityId": "crc20",
+      "name": "CRC-20",
+      "chain": "bitcoin",
+      "carrier": "Bitcoin fungible token balance ledger indexed via Universe Core",
+      "family": "fungible",
+      "origin": {
+        "kind": "external",
+        "creator": "CRC-20 community",
+        "year": 2024
+      },
+      "purpose": "Account-style fungible token standard indexed on Bitcoin with asset-defined decimal precision and wallet balance tracking.",
+      "operations": [
+        "view",
+        "send",
+        "receive"
+      ],
+      "repository": null,
+      "documentationSite": null,
+      "specificationHome": "Maintained upstream",
+      "universeImplementation": "bitcoinuniverseio/core and bitcoinuniverseio/wallet",
+      "primarySpecification": {
+        "title": "CRC-20 index in Core",
+        "url": "https://bitcoinuniverse.io/index/crc20",
+        "repository": null,
+        "specRevision": "not published",
+        "commitHash": null,
+        "lastCheckedAt": "2026-12-30T20:50:00Z"
+      }
+    },
+    {
       "id": "runes",
       "capabilityId": "runes",
       "name": "Runes",
@@ -1030,8 +1061,8 @@
       "specificationHome": "ABSP-01 specification and verified Sourcify contract 0x7304a271349E3bC007C1D8841B5E6584d866DcCB on BNB Smart Chain",
       "universeImplementation": "bitcoinuniverseio/core, bitcoinuniverseio/inscribe, bitcoinuniverseio/wallet",
       "primarySpecification": {
-        "title": "ABSP-01 Core registry",
-        "url": "https://github.com/bitcoinuniverseio/core/blob/10dbbde8e44fe91efb3f04b7afbb531119a82c0c/backend/packages/ecosystem-contracts/lib/protocols.js",
+        "title": "ABSP-01 and DBTC guide",
+        "url": "https://docs.bitcoinuniverse.io/guides/absp-01-dbtc/",
         "repository": "bitcoinuniverseio/core",
         "commitHash": "10dbbde8e44fe91efb3f04b7afbb531119a82c0c",
         "specRevision": "10dbbde8e44f",

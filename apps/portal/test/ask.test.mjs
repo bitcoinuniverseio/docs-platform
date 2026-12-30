@@ -20,7 +20,8 @@ says('can I trade stamps', 'You can buy Bitcoin Stamps in StampDEX.', ['stampdex
 says('make an offer on a realm', 'You can make offers on Realms in Core.', ['core']);
 says('mint runes', 'You can make Runes in Inscribe.', ['inscribe']);
 says('How do I send bitcoin?', 'You can send and receive Bitcoin in Universe Wallet.', ['wallet']);
-says('Can I sell a Rune in Core?', "You can't sell Runes in our apps.");
+says('Can I sell a Rune in Core?', 'You can sell Runes in Core.', ['core']);
+says('sell dust-20', "You can't sell DUST-20 in our apps.");
 says('What are Runes?', 'Runes');
 says('what is zordinals', 'Zordinals', ['zordinals']);
 says('how do I set up a wallet', 'Universe Wallet', ['wallet']);

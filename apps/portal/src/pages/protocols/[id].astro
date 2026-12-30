@@ -14,6 +14,7 @@ import {
   provenance,
   feePolicy,
   getChain,
+  repositoryUrl,
   AVAILABILITY_LABELS,
   MODE_LABELS,
 } from '@universe/ecosystem-registry';
@@ -34,6 +35,9 @@ const availability = protocol.marketplace
   : null;
 const capabilityCommit = protocol.primarySpecification.capabilityCommit ?? provenance.sourceCommit;
 const shortCommit = capabilityCommit.slice(0, 12);
+// Core's code is closed, so its commits are named here and only linked if that changes.
+const commitPage = repositoryUrl(provenance.repository, capabilityCommit);
+const repositoryPage = repositoryUrl(protocol.repository);
 const spec = protocol.primarySpecification;
 const shortSpecCommit = spec.commitHash ? spec.commitHash.slice(0, 12) : null;
 const specCheckedDate = spec.lastCheckedAt.slice(0, 10);
@@ -185,13 +189,11 @@ const originLine = (() => {
       </dd>
     </div>
     {
-      spec.commitHash && spec.commitUrl && (
+      spec.commitHash && (
         <div>
           <dt>Pinned commit</dt>
           <dd>
-            <a href={spec.commitUrl}>
-              <code>{shortSpecCommit}</code>
-            </a>
+            {spec.commitUrl ? <a href={spec.commitUrl}><code>{shortSpecCommit}</code></a> : <code>{shortSpecCommit}</code>}
           </dd>
         </div>
       )
@@ -207,9 +209,7 @@ const originLine = (() => {
         <div>
           <dt>Core rules commit</dt>
           <dd>
-            <a href={`https://github.com/${provenance.repository}/commit/${spec.capabilityCommit}`}>
-              <code>{shortCommit}</code>
-            </a>
+            {commitPage ? <a href={commitPage}><code>{shortCommit}</code></a> : <code>{shortCommit}</code>}
           </dd>
         </div>
       )
@@ -220,7 +220,7 @@ const originLine = (() => {
       protocol.documentationSite && protocol.repository ? (
         <>
           The specification and reference documentation for {protocol.name} live in{' '}
-          <a href={`https://github.com/${protocol.repository}`}>{protocol.repository}</a> and are
+          {repositoryPage ? <a href={repositoryPage}>{protocol.repository}</a> : protocol.repository} and are
           published at <a href={guide ?? protocol.documentationSite}>{guide ? 'ABSP-01 and DBTC guide' : protocol.documentationSite}</a>. That
           site is the authority. This page exists so you can verify the pinned revision and compare
           it with the rest of the estate.
@@ -280,9 +280,11 @@ const originLine = (() => {
       <>
         <h3 id="support-in-universe-products">Support in Bitcoin Universe products</h3>
         <p>
-          {protocol.name} has no marketplace entry in the Core protocol registry, so no Bitcoin
-          Universe product implements a trade path for it. Where a Universe indexer exists, the data
-          is available through that indexer rather than through a product surface.
+          {
+            own === 'zordinals'
+              ? `Zordinals has its own market for ${protocol.name}. Core does not trade it.`
+              : `Core does not trade ${protocol.name}.`
+          }
         </p>
       </>
     )
@@ -414,10 +416,7 @@ const originLine = (() => {
   <p class="provenance">
     Capability facts on this page were generated from{' '}
     <code>{provenance.sourcePath}</code> in{' '}
-    <a href={`https://github.com/${provenance.repository}/commit/${capabilityCommit}`}>
-      {provenance.repository} at {shortCommit}
-    </a>
-    . Implemented behaviour is not the same as production availability: see{' '}
+    {commitPage ? <a href={commitPage}>{provenance.repository} at {shortCommit}</a> : `${provenance.repository} at ${shortCommit}`}. Implemented behaviour is not the same as production availability: see{' '}
     <a href={withBase("/status/")}>how to read our status</a>.
   </p>
   </details>

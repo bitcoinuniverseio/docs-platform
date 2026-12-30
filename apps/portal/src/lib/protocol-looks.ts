@@ -17,6 +17,7 @@ export const LOOKS: Record<string, Look> = {
   bitcoin: { says: 'The coin and the network everything else here is built on.' },
   ordinals: { mark: 'ordinals.svg', says: 'Art, text and files kept on Bitcoin for good.' },
   brc20: { mark: 'brc20.webp', light: true, says: 'Tokens written on Bitcoin as short text notes.' },
+  crc20: { mark: 'crc20.svg', says: 'Tokens on Bitcoin that you hold as a balance.' },
   runes: { mark: 'runes.webp', light: true, says: 'Bitcoin tokens that move like ordinary bitcoin.' },
   runes_native: { mark: 'runes.webp', light: true, says: 'Runes, read straight from our own servers.' },
   stamps: { mark: 'stamps.webp', light: true, says: 'Pictures stored inside Bitcoin for good.' },
