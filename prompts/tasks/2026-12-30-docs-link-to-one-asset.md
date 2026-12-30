@@ -1,10 +1,10 @@
 # Tell builders how to link to one asset in every Universe app
 
-STATUS: active
+STATUS: completed
 OWNER: UNIVERSE-CODING-CREATE
-UPDATED: 2026-12-30T09:12:00Z
-DONE: Page developers/asset-links written. Every example, and every address its helper builds, was opened on the live sites on a phone on 30 December.
-NEXT: Merge, then check the live page on a phone and a desktop.
+UPDATED: 2026-12-30T10:44:51Z
+DONE: Page developers/asset-links written. Every example, and every address its helper builds, was opened on the live sites on a phone on 30 December.  docs-platform#68 is live: the page, the sitemap and llms.txt (line for developers/asset-links) checked on 30 December, 10:45 UTC, on phone and desktop.
+NEXT: None.
 BLOCKER: none
 REF: apps/portal/src/content/docs/developers/asset-links.md
 
