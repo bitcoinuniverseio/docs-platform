@@ -16,6 +16,7 @@ description: How a Zordinal can be spent like ordinary ZEC, and how to avoid it.
 ## How to avoid it
 
 - **Keep two addresses.** One for things you collect, one for money you spend.
+- **Leave tiny coins alone.** Combining small coins into one payment is how the lost ZGODS we traced first left their own coins.
 - **Look before you pay.** Check what an address holds in [Scan](https://zordinals.run/scan).
 - **Pay only from a wallet that understands inscriptions.** If you are not sure yours does, assume it does not.
 
