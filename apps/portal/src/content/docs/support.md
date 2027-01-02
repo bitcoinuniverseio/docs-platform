@@ -1,18 +1,24 @@
 ---
-title: Getting help and community
-description: Where to ask product questions, join official Bitcoin Universe channels, report documentation bugs, check availability, and report vulnerabilities.
+title: Talk to us
+description: Ask the team on Discord, Telegram or X, and what to do when something is stuck.
+tableOfContents: false
 ---
 
-**Official community and links**: join the [Bitcoin Universe Discord](https://discord.gg/Tza3V9aNBx) for product help, protocol discussions, release updates, and events. You can also connect on [Telegram](https://t.me/bitcoinunified), follow updates on [X](https://x.com/bitcoinunified), or browse every verified first-party destination in the [Bitcoin Universe directory](https://bitcoinuniverse.io/links/). Genuine team members will never ask for seed phrases, recovery words, private keys, passwords, or authentication codes.
+<ul class="bu-uses">
+  <li><strong>Discord</strong><span>Ask anything. Best for help</span><a href="https://discord.gg/Tza3V9aNBx" aria-label="Open Discord">Open</a></li>
+  <li><strong>Telegram</strong><span>Chat with us and other people</span><a href="https://t.me/bitcoinunified" aria-label="Open Telegram">Open</a></li>
+  <li><strong>X</strong><span>News and releases</span><a href="https://x.com/bitcoinunified" aria-label="Open X">Open</a></li>
+  <li><strong>All our links</strong><span>Check that a site or account is really ours</span><a href="https://bitcoinuniverse.io/links/" aria-label="Open all our links">Open</a></li>
+</ul>
 
-**Product questions** (what something means, how to do something): start with the matching guide in the [product catalog](/products/), [Universe Wallet](/products/wallet/), [Bitmap Universe](/products/bitmap-universe/), or [Zordinals](/products/zordinals/). If the documentation does not answer you, open an issue on the owning repository describing what you were trying to do.
+We never ask for your 12 words, private keys, passwords or codes. Anyone who offers to recover your money for a fee is a scammer.
 
-**Availability questions** (is something down, why is a flow gated): [How to read our status](/status/) explains the availability vocabulary, and [Live status](/status/live/) reads public health and readiness endpoints directly in your browser.
+## Something wrong?
 
-**Developer questions** (APIs, schemas, protocol rules): the [developer overview](/developers/) and [interface directory](/developers/interfaces/) map where each contract lives. When a contract and prose disagree, the contract wins until the fix lands.
+<ul class="bu-uses">
+  <li><strong>Not loading</strong><span>See which apps are online</span><a href="/status/live/" aria-label="Open live status">Open</a></li>
+  <li><strong>Art or tokens missing</strong><span>Read this before you send anything</span><a href="/guides/my-wallet-stopped-showing-my-ordinals/" aria-label="Open the guide for missing art or tokens">Open</a></li>
+  <li><strong>Security problem</strong><span>Tell us in private, never in public</span><a href="https://github.com/bitcoinuniverseio/.github/blob/main/SECURITY.md" aria-label="Open the security policy">Open</a></li>
+</ul>
 
-**Lost or stuck assets**: read the [Wallet security and recovery guide](/products/wallet/security-and-recovery/) before taking any further action. Chain-level outcomes cannot be reversed by support, and anyone claiming they can recover funds for a fee or a seed phrase is running a scam.
-
-**Security problems**: use GitHub private vulnerability reporting on the affected repository, never a public issue. Full policy: [SECURITY.md](https://github.com/bitcoinuniverseio/.github/blob/main/SECURITY.md).
-
-**Documentation feedback**: every page includes an edit link; focused pull requests are welcome. For larger changes, use the [content request templates](https://github.com/bitcoinuniverseio/.github/tree/main/.github/ISSUE_TEMPLATE).
+See a mistake on a page? Use the edit link at the bottom of it.

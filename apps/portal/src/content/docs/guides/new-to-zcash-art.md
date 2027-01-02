@@ -17,7 +17,7 @@ A picture, text or other file written into Zcash. It rides on a small amount of 
 - [Learn](https://zordinals.run/learn) explains each kind in a few lines.
 - [Scan](https://zordinals.run/scan) shows what any public address holds.
 
-None of these needs a wallet or an account.
+None of these needs a wallet or an account. Bought something that does not show up? See [why](/guides/zcash-nft-not-in-wallet/).
 
 ## Private money, public art
 
@@ -49,6 +49,14 @@ You only need this to collect, not to look. On 30 December, Zordinals offered:
 - **Watch an address**, which is read only and needs no keys.
 
 Whichever you choose, write the recovery phrase on paper and never type it into a site that asks for it out of the blue. Nobody helping you needs it.
+
+## Do I need to switch my Zcash keys?
+
+**Almost certainly not today.** Zcash's next upgrade may ask some holders of private ZEC to do a key switch. Its makers aim for mid-January 2027, but on 30 December it had no fixed date. When it is ready, do it inside your own wallet app, after the wallet's makers explain how.
+
+**The exception is a FROST shared wallet,** where several people approve each payment. The Zcash Foundation asks those holders to [move their ZEC now](https://forum.zcashcommunity.com/t/60479).
+
+This is about private ZEC. Zordinals sit on public addresses, so keep them apart from any ZEC you move. If someone messages you about it first, do not answer.
 
 ## No rush
 

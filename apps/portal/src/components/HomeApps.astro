@@ -1,0 +1,36 @@
+---
+// The apps, each shown by its own front page.
+import { APPS } from '../lib/apps';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  /** Use h3 when the list sits under a section heading of its own. */
+  heading?: 'h2' | 'h3';
+}
+const { heading: Heading = 'h2' } = Astro.props;
+---
+
+<ul class="bu-apps">
+  {
+    APPS.map((app, index) => (
+      <li>
+        <a class="bu-apps__picture" href={withBase(app.docs ?? app.url)} tabindex="-1" aria-hidden="true">
+          <img
+            src={withBase(`/images/products/home/${app.picture}.webp`)}
+            width="960"
+            height="533"
+            alt="Front page of this app"
+            loading={index < 3 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        </a>
+        <Heading>{app.name}</Heading>
+        <p>{app.does}</p>
+        <div class="bu-apps__links">
+          {app.docs && <a href={withBase(app.docs)} aria-label={`Guide to ${app.name}`}>Guide</a>}
+          <a href={app.url} aria-label={`Open ${app.name}`}>Open app</a>
+        </div>
+      </li>
+    ))
+  }
+</ul>

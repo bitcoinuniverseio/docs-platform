@@ -5,14 +5,18 @@
 // trees on this portal (Wallet, Bitmap Universe, Zordinals) are served directly
 // from src/content/docs/products/<id>/.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { Aside } from '@astrojs/starlight/components';
+import ProtocolList from '../../components/ProtocolList.astro';
+import ProtocolMark from '../../components/ProtocolMark.astro';
 import {
   products,
   provenance,
   protocolsForProduct,
   getChain,
+  repositoryUrl,
 } from '@universe/ecosystem-registry';
+import { APPS } from '../../lib/apps';
 import { withBase } from '../../lib/paths';
+import { LOOKS } from '../../lib/protocol-looks';
 
 export function getStaticPaths() {
   const portalHubIds = new Set(['wallet', 'bitmap-universe', 'zordinals']);
@@ -28,109 +32,126 @@ const { product } = Astro.props;
 const supported = protocolsForProduct(product.id);
 const chainNames = product.chains.map((c) => getChain(c)?.name ?? c);
 const shortCommit = provenance.sourceCommit.slice(0, 12);
+const commitPage = repositoryUrl(provenance.repository, provenance.sourceCommit);
 
-const PRODUCT_GUIDANCE: Record<
-  string,
-  {
-    prerequisites: string[];
-    highlights: string[];
-    limitations: string[];
-  }
-> = {
+// Short, in the order someone needs it. What each protocol allows is never written
+// here: it comes from the registry.
+const GUIDANCE: Record<string, { can: string[]; before: string[]; know: string[] }> = {
   core: {
-    prerequisites: [
-      'A modern desktop or mobile browser. No wallet is required to explore blocks, collections, tokens, or market data.',
-      'To connect a wallet for portfolio actions or trading, use Universe Web Wallet at wallet.bitcoinuniverse.io or the Universe Bitcoin Wallet Chrome extension.',
+    can: [
+      'Look up any block, collection, token or address.',
+      'See what you own in one portfolio.',
+      'Buy and sell art and tokens.',
     ],
-    highlights: [
-      'Self-hosted blockchain indexing across supported Bitcoin and Dogecoin metaprotocols.',
-      'Unified explorer, portfolio, activity views, and marketplace with explicit protocol support boundaries.',
-      'Official verified ecosystem links directory at bitcoinuniverse.io/links/.',
+    before: [
+      'You can look around without a wallet.',
+      'To buy or sell, connect Universe Wallet on the web or in Chrome.',
     ],
-    limitations: [
-      'Implemented protocol support in the Atlas is distinct from live production enablement. Check live status and marketplaceProfile before assuming a trade action is switched on.',
-      'Read-only protocols such as Runes intentionally expose no trade execution path in Core.',
-    ],
+    know: ['Not every protocol can be traded. Each protocol page says what you can do with it.'],
   },
   inscribe: {
-    prerequisites: [
-      'A connected Bitcoin or Dogecoin wallet funded with spendable balance separate from protected digital artifacts.',
-      'Review fee estimates, postage outputs, and confirmation expectations before committing.',
+    can: [
+      'Put a picture, text or file on Bitcoin or Dogecoin.',
+      'Make a token, a name or a whole collection.',
+      'See the full cost before you sign.',
     ],
-    highlights: [
-      'Guided creation flows for files, text, tokens, names, parent-child provenance, and collections.',
-      'Transparent cost breakdown shown before signing so you can inspect network fees and output structure.',
-    ],
-    limitations: [
-      'On-chain inscriptions and mints are permanent and irreversible once confirmed.',
-      'Chain congestion and fee spikes affect confirmation time; failed or under-priced broadcasts still consume miner fees.',
+    before: ['Connect a wallet with some spare bitcoin or dogecoin in it. Keep it apart from your art.'],
+    know: [
+      'What you put on the chain stays there. It cannot be changed or taken back.',
+      'When the network is busy, a low fee means a long wait.',
     ],
   },
   stampdex: {
-    prerequisites: [
-      'A Bitcoin wallet compatible with Bitcoin Stamps and SRC-20 order flows.',
-      'Read the StampDEX fee and settlement documentation before listing or buying.',
-    ],
-    highlights: [
-      'Dedicated orderbook and settlement venue built specifically for Bitcoin Stamps and SRC-20 assets.',
-      'Independent public API health and indexer status telemetry.',
-    ],
-    limitations: [
-      'Uses its own settlement model separate from the Core marketplace.',
-      'Availability of collection metadata and live trading depends on live Stamps indexer health.',
-    ],
+    can: ['Trade SRC-20 tokens and Bitcoin Stamps.', 'Follow prices, listings and past sales.'],
+    before: ['Connect a Bitcoin wallet that works with Stamps.'],
+    know: ['StampDEX settles trades in its own way, separate from Core. Read the fee guide before your first trade.'],
   },
   drops: {
-    prerequisites: [
-      'Familiarity with Bitcoin UTXO handling and the OP_DROP witness carrier specification.',
-    ],
-    highlights: [
-      'Media-first Bitcoin artifacts and Drop Pacts built on the OP_DROP carrier.',
-      'Public protocol specification and test references published in drops-protocol-docs.',
-    ],
-    limitations: [
-      'Currently documented at protocol and specification level without a separate hosted consumer web URL.',
-    ],
+    can: [],
+    before: [],
+    know: ['Drops is a protocol. It has no app of its own.'],
   },
 };
 
-const guidance = PRODUCT_GUIDANCE[product.id];
+const guidance = GUIDANCE[product.id];
+const app = APPS.find((entry) => entry.id === product.id);
+const says = (app?.does ?? LOOKS[product.id]?.says ?? product.tagline).replace(/\.$/, '');
 ---
 
 <StarlightPage
   frontmatter={{
     title: product.name,
     description: product.tagline,
-    tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 },
+    tableOfContents: false,
   }}
 >
-  <p class="lede">{product.tagline}</p>
-  <p>{product.role}</p>
+  <div class="bu-says">
+    {!app && LOOKS[product.id] && <ProtocolMark id={product.id} chain="bitcoin" size="large" />}
+    <p>{says}.</p>
+  </div>
 
   <div class="product-cta-row">
     {
       product.liveUrl && (
-        <a
-          class="sl-link-button primary"
-          href={product.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a class="sl-link-button primary" href={product.liveUrl}>
           Open {product.name}
         </a>
       )
     }
-    <a
-      class="sl-link-button secondary"
-      href={product.documentationSite}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Full product documentation
+    <a class="sl-link-button secondary" href={product.documentationSite}>
+      Full guide
     </a>
-    <a class="sl-link-button minimal" href={withBase('/products/')}>All products</a>
   </div>
 
+  {
+    app && (
+      <img
+        class="bu-front"
+        src={withBase(`/images/products/home/${app.picture}.webp`)}
+        width="960"
+        height="533"
+        alt="Front page of this app"
+        decoding="async"
+      />
+    )
+  }
+
+  {
+    guidance && (
+      <>
+        {guidance.can.length > 0 && (
+          <>
+            <h2 id="overview">What you can do</h2>
+            <ul>{guidance.can.map((item) => <li>{item}</li>)}</ul>
+          </>
+        )}
+
+        {guidance.before.length > 0 && (
+          <>
+            <h2 id="prerequisites">Before you start</h2>
+            <ul>{guidance.before.map((item) => <li>{item}</li>)}</ul>
+          </>
+        )}
+
+        <h2 id="limitations">Good to know</h2>
+        <ul>{guidance.know.map((item) => <li>{item}</li>)}</ul>
+      </>
+    )
+  }
+
+  {
+    supported.length > 0 && (
+      <>
+        <h2 id="protocols">What it works with</h2>
+        <ProtocolList protocols={supported.map(({ protocol }) => protocol)} short />
+      </>
+    )
+  }
+
+  <p>Stuck? <a href={withBase('/support/')}>Get help</a>.</p>
+
+  <details class="bu-details">
+    <summary>Technical details</summary>
   <dl class="bu-facts">
     <div>
       <dt>Chains</dt>
@@ -174,52 +195,10 @@ const guidance = PRODUCT_GUIDANCE[product.id];
     }
   </dl>
 
-  <Aside type="tip" title="Owning product documentation">
-    <p>
-      This portal page places {product.name} inside the wider Bitcoin Universe ecosystem and links
-      its verified capability matrix. Complete step-by-step guides and release notes live at{' '}
-      <a href={product.documentationSite}>{product.documentationSite}</a> (maintained in{' '}
-      <a href={`https://github.com/${product.documentationRepository}`}>
-        {product.documentationRepository}
-      </a>).
-    </p>
-  </Aside>
-
   {
-    guidance && (
+    supported.length > 0 && (
       <>
-        <h2 id="overview">What you can do</h2>
-        <ul>
-          {guidance.highlights.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-
-        <h2 id="prerequisites">Prerequisites</h2>
-        <ul>
-          {guidance.prerequisites.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-
-        <h2 id="limitations">Known limitations and safety notes</h2>
-        <ul>
-          {guidance.limitations.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-      </>
-    )
-  }
-
-  {
-    supported.length > 0 ? (
-      <>
-        <h2 id="protocols">Protocols implemented here</h2>
-        <p>
-          Derived from the product protocol registry. Each protocol links to its Atlas dossier,
-          where unimplemented actions are listed with their recorded reasons.
-        </p>
+        <h3 id="actions">Actions by protocol</h3>
         <div
           class="bu-table-wrap bu-table-compact"
           tabindex="0"
@@ -247,18 +226,7 @@ const guidance = PRODUCT_GUIDANCE[product.id];
         </div>
         <p class="provenance">
           Generated from <code>{provenance.sourcePath}</code> in{' '}
-          <a href={`https://github.com/${provenance.repository}/commit/${provenance.sourceCommit}`}>
-            {provenance.repository} at {shortCommit}
-          </a>.
-        </p>
-      </>
-    ) : (
-      <>
-        <h2 id="protocols">Protocol coverage</h2>
-        <p>
-          {product.name} maintains its own protocol specification and documentation outside the
-          shared Core marketplace capability matrix. Read{' '}
-          <a href={product.documentationSite}>its documentation site</a> for exact release scope.
+          {commitPage ? <a href={commitPage}>{provenance.repository} at {shortCommit}</a> : `${provenance.repository} at ${shortCommit}`}.
         </p>
       </>
     )
@@ -267,7 +235,7 @@ const guidance = PRODUCT_GUIDANCE[product.id];
   {
     product.statusEndpoints.length > 0 && (
       <>
-        <h2 id="status">Public status endpoints</h2>
+        <h3 id="status">Status addresses</h3>
         <p>These public read-only endpoints report live service state:</p>
         <ul>
           {product.statusEndpoints.map((endpoint) => (
@@ -279,33 +247,16 @@ const guidance = PRODUCT_GUIDANCE[product.id];
           ))}
         </ul>
         <p>
-          Read <a href={withBase('/status/')}>how to read our status</a> or check{' '}
-          <a href={withBase('/status/live/')}>live status</a> before drawing conclusions from a
-          health response.
+          Read <a href={withBase('/status/')}>how to read our status</a> before drawing conclusions
+          from a health response.
         </p>
       </>
     )
   }
-
-  <h2 id="support">Support and official channels</h2>
-  <p>
-    For questions, bug reports, or verified links, visit{' '}
-    <a href={withBase('/support/')}>Getting help and community</a> or the{' '}
-    <a href="https://bitcoinuniverse.io/links/">Bitcoin Universe links directory</a>.
-  </p>
+  </details>
 </StarlightPage>
 
 <style>
-  .lede {
-    font-size: var(--sl-text-lg);
-    color: var(--sl-color-white);
-  }
-  .product-cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin: 1.25rem 0 1.5rem;
-  }
   .provenance {
     font-size: var(--sl-text-sm);
     color: var(--sl-color-gray-2);

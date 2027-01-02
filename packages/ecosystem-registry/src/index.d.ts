@@ -60,6 +60,7 @@ export interface Protocol {
   carrier: string;
   purpose: string;
   operations: string[];
+  repository?: string | null;
   documentationSite?: string | null;
   primarySpecification: PrimarySpecification;
   universeImplementation?: string | null;
@@ -192,6 +193,8 @@ export const AVAILABILITY_LABELS: Record<
 
 export const MODE_LABELS: Record<MarketplaceMode, string>;
 
+export const NOT_PUBLIC: Readonly<Record<string, string>>;
+export function repositoryUrl(repository: string | null | undefined, commit?: string | null): string | null;
 export function getProtocol(id: string): Protocol | null;
 export function protocolsByChain(chainId: string): Protocol[];
 export function getProduct(id: string): Product | null;

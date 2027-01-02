@@ -13,7 +13,7 @@ The portal builds from content in the docs-platform repository and its local eco
 
 ## Verifying a claim
 
-1. Find the source repository (linked from the page or catalogued in the [product catalog](/products/) and [Protocol Atlas](/protocols/)).
+1. Find the source repository (linked from the page or catalogued in the [product catalog](/products/) and [protocol list](/protocols/)).
 2. Follow the page's references and, where a commit is recorded, inspect that version of the source.
 3. If a claim is unsupported or a reference is missing, [report it](https://github.com/bitcoinuniverseio/.github/blob/main/SUPPORT.md).
 

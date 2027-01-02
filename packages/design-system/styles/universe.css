@@ -597,9 +597,7 @@ h1[data-page-title],
   border-inline-start-width: 3px;
 }
 .starlight-aside__title {
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-size: var(--sl-text-xs);
+  font-size: var(--sl-text-base);
 }
 :root[data-theme='dark'] .starlight-aside--caution {
   --sl-color-asides-text-accent: #fcd34d;
@@ -731,4 +729,109 @@ h1[data-page-title],
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Portal: one question box, then every app by its own picture. Pictures and
+   words carry these pages, so nothing sits in a box. */
+.bu-ask,
+.bu-find { display: flex; gap: 0.5rem; width: min(100%, 36rem); margin: 0 auto 2.5rem; padding: 0.4rem; border: 1px solid var(--sl-color-gray-4); border-radius: 999px; background: var(--bu-surface-card); }
+.bu-find { margin-inline: 0; }
+.bu-find[hidden] { display: none; }
+:is(.bu-ask, .bu-find):focus-within { outline: 3px solid var(--sl-color-text-accent); outline-offset: 2px; }
+:is(.bu-ask, .bu-find) > * { margin: 0 !important; }
+:is(.bu-ask, .bu-find) input { flex: 1; min-width: 0; min-height: 48px; padding: 0 1rem; border: 0; outline: 0; background: transparent; color: var(--sl-color-white); font-size: 1.0625rem; }
+:is(.bu-ask, .bu-find) input::placeholder { color: var(--sl-color-gray-2); opacity: 1; }
+.bu-ask button { min-height: 48px; padding: 0 1.5rem; border: 0; border-radius: 999px !important; background: #c2410c; color: #fff; font-size: 1.0625rem; font-weight: 650; cursor: pointer; }
+.bu-ask button:hover { background: #9a3412; }
+.bu-ask--page { margin-left: 0; }
+.sl-markdown-content .bu-answer { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1.5rem; }
+.sl-markdown-content .bu-answer a { display: inline-flex; align-items: center; min-height: 48px; margin: 0; font-weight: 600; text-decoration: none; }
+.sl-markdown-content .bu-answer a:not(.sl-link-button):hover { text-decoration: underline; }
+.sl-markdown-content .bu-answer .sl-link-button { padding: 0 1.5rem; }
+#ask-answer > .bu-mark { margin-bottom: 1rem; }
+#ask-answer .bu-help span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.bu-help mark { background: none; color: var(--sl-color-white); font-weight: 600; }
+.sl-markdown-content .bu-questions { margin: 0; padding: 0; list-style: none; }
+.sl-markdown-content .bu-questions > li { margin: 0; }
+.sl-markdown-content .bu-questions a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.0625rem; text-decoration: none; }
+.sl-markdown-content .bu-questions a:hover { text-decoration: underline; }
+
+/* The menu button is a plain icon, not a white tile. */
+starlight-menu-button button { width: 44px !important; height: 44px !important; border: 0 !important; background: transparent !important; color: var(--sl-color-white) !important; }
+
+.sl-markdown-content :is(.bu-apps, .bu-help, .bu-protocols, .bu-uses) { margin: 1.25rem 0 3rem; padding: 0; list-style: none; }
+.sl-markdown-content :is(.bu-apps, .bu-help, .bu-protocols, .bu-uses) > li { margin: 0; }
+.sl-markdown-content .bu-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.5rem 1.75rem; }
+.sl-markdown-content .bu-apps > li > * { margin: 0; }
+.sl-markdown-content .bu-apps img,
+.sl-markdown-content .bu-front { display: block; width: 100%; height: auto; margin: 0; border-radius: 14px; }
+.bu-apps__picture { display: block; overflow: hidden; border-radius: 14px; }
+.sl-markdown-content .bu-apps img { transition: transform 240ms ease; }
+.sl-markdown-content .bu-apps li:hover img { transform: scale(1.02); }
+.sl-markdown-content .bu-apps :is(h2, h3) { padding-top: 0.9rem; font-size: 1.25rem; }
+.bu-apps__links { display: flex; gap: 1.5rem; }
+.sl-markdown-content .bu-apps__links a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; color: var(--sl-color-text-accent); font-weight: 600; text-decoration: none; }
+.sl-markdown-content .bu-apps__links a:hover { text-decoration: underline; }
+.sl-markdown-content .bu-front { margin-block: 1.75rem 0; max-width: 60rem; }
+
+.sl-markdown-content .bu-help { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.5rem 1.75rem; }
+.sl-markdown-content .bu-help a { display: flex; flex-direction: column; padding: 0.75rem 0; color: var(--sl-color-text); text-decoration: none; }
+.bu-help strong { color: var(--sl-color-white); font-size: 1.125rem; }
+.bu-help a:hover strong { color: var(--sl-color-text-accent); }
+
+.sl-markdown-content .bu-says p { margin: 0; color: var(--sl-color-white); font-size: 1.25rem; line-height: 1.45; }
+.bu-says { display: flex; align-items: center; gap: 1.1rem; }
+
+/* A mark on its own tile, so a dark mark never vanishes on the dark theme. */
+.bu-mark { display: inline-grid; flex: none; place-items: center; width: 44px; height: 44px; overflow: hidden; border-radius: 11px; background: #16181b; }
+.bu-mark--large { width: 72px; height: 72px; border-radius: 18px; }
+.bu-mark--light { background: #fff; box-shadow: inset 0 0 0 1px var(--sl-color-hairline); }
+.sl-markdown-content .bu-mark img { display: block; width: 100%; height: 100%; margin: 0; padding: 12%; object-fit: contain; }
+.sl-markdown-content .bu-mark--full img { padding: 0; object-fit: cover; }
+
+.sl-markdown-content .bu-protocols { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0.25rem 1.75rem; }
+.sl-markdown-content .bu-protocols a { display: flex; align-items: center; gap: 0.9rem; min-height: 64px; padding: 0.5rem 0; color: var(--sl-color-text); line-height: 1.4; text-decoration: none; }
+.bu-protocols a > span:last-child { display: grid; min-width: 0; }
+.bu-protocols strong { color: var(--sl-color-white); font-size: 1.0625rem; }
+.bu-protocols a:hover strong { color: var(--sl-color-text-accent); }
+.sl-markdown-content .bu-protocols--short { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: 0 1rem; }
+.sl-markdown-content .bu-none { font-size: 1.0625rem; }
+
+.sl-markdown-content .bu-uses { max-width: 44rem; margin-bottom: 1rem; }
+.bu-uses > li { display: grid; grid-template-columns: 9.5rem 1fr auto; align-items: center; gap: 0.25rem 1.25rem; min-height: 56px; }
+.bu-uses > li + li { border-top: 1px solid var(--sl-color-hairline-light); }
+.bu-uses strong { color: var(--sl-color-white); }
+.sl-markdown-content .bu-uses a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0.5rem; font-weight: 600; text-decoration: none; }
+.sl-markdown-content .bu-uses a:hover { text-decoration: underline; }
+@media (max-width: 40rem) {
+  .bu-uses > li { grid-template-columns: 1fr auto; padding-block: 0.5rem; }
+  .bu-uses strong { grid-column: 1; }
+  .bu-uses span { grid-column: 1; }
+  .bu-uses a { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+.sl-markdown-content .bu-status > li { grid-template-columns: 44px 9.5rem 1fr auto; min-height: 68px; }
+.bu-status [data-state='open'] [role='status'] { color: var(--bu-green); font-weight: 600; }
+.bu-status [data-state='closed'] [role='status'] { color: var(--bu-amber-text); }
+.sl-markdown-content .bu-status .bu-mark img { padding: 0; object-fit: cover; }
+@media (max-width: 40rem) {
+  .sl-markdown-content .bu-status > li { grid-template-columns: 44px 1fr auto; }
+  .bu-status .bu-mark { grid-column: 1; grid-row: 1 / span 2; }
+  .bu-status :is(strong, [role='status']) { grid-column: 2; }
+  .bu-status a { grid-column: 3; }
+}
+
+.sl-markdown-content .bu-details { margin-top: 2.5rem; border: 0; padding: 0; }
+.sl-markdown-content .bu-details > summary { min-height: 44px; margin: 0; padding: 0.6rem 0; color: var(--sl-color-white); font-weight: 600; cursor: pointer; }
+.sl-markdown-content .bu-details .facts,
+.sl-markdown-content .bu-details .bu-facts { padding: 0; border: 0; background: none; }
+
+@media (min-width: 50rem) {
+  .bu-ask { margin-left: 0; }
+}
+/* On the home page, three apps then four: seven pictures without a lone one. */
+@media (min-width: 72rem) {
+  :root:not([data-has-sidebar]) .sl-markdown-content .bu-apps { grid-template-columns: repeat(12, 1fr); }
+  :root:not([data-has-sidebar]) .bu-apps > li { grid-column: span 3; }
+  :root:not([data-has-sidebar]) .bu-apps > li:nth-child(-n + 3) { grid-column: span 4; }
 }

@@ -6,11 +6,15 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { Aside } from '@astrojs/starlight/components';
 import CapabilityTable from '../../components/CapabilityTable.astro';
+import ProtocolMark from '../../components/ProtocolMark.astro';
+import { LOOKS, verbsFor } from '../../lib/protocol-looks';
+import { APPS, appForSurface } from '../../lib/apps';
 import {
   protocols,
   provenance,
   feePolicy,
   getChain,
+  repositoryUrl,
   AVAILABILITY_LABELS,
   MODE_LABELS,
 } from '@universe/ecosystem-registry';
@@ -31,9 +35,32 @@ const availability = protocol.marketplace
   : null;
 const capabilityCommit = protocol.primarySpecification.capabilityCommit ?? provenance.sourceCommit;
 const shortCommit = capabilityCommit.slice(0, 12);
+// Core's code is closed, so its commits are named here and only linked if that changes.
+const commitPage = repositoryUrl(provenance.repository, capabilityCommit);
+const repositoryPage = repositoryUrl(protocol.repository);
 const spec = protocol.primarySpecification;
 const shortSpecCommit = spec.commitHash ? spec.commitHash.slice(0, 12) : null;
 const specCheckedDate = spec.lastCheckedAt.slice(0, 10);
+
+// What each app offers for this protocol, from the registry. Two protocols also have
+// an app of their own, listed first.
+const own = protocol.chain === 'zcash' ? 'zordinals' : protocol.id === 'bitmap' ? 'bitmap-universe' : null;
+const uses = [
+  ...APPS.filter((app) => app.id === own).map((app) => ({ app: app.name, does: app.does, url: app.url })),
+  ...protocol.surfaces.flatMap((surface) => {
+    const app = appForSurface(surface.label);
+    const verbs = verbsFor(surface.actions);
+    return app && verbs.length > 0 ? [{ app: app.name, does: verbs.map((verb, i) => (i === 0 ? verb : verb.toLowerCase())).join(', '), url: app.url }] : [];
+  }),
+];
+const every = protocol.surfaces.flatMap((surface) => surface.actions);
+const trades = every.includes('buy') || every.includes('list');
+const mints = protocol.surfaces.some((s) => s.label === 'Inscribe' && verbsFor(s.actions).includes('Make new'));
+const takesFees = protocol.chain === 'bitcoin' && (trades || mints);
+const tradeNote =
+  protocol.marketplace?.availability === 'feature-gated' && trades
+    ? 'Buying and selling is built, but it may be switched off right now.'
+    : null;
 
 const originLine = (() => {
   const o = protocol.origin;
@@ -50,11 +77,55 @@ const originLine = (() => {
 <StarlightPage
   frontmatter={{
     title: protocol.name,
-    description: protocol.purpose,
-    tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
+    description: LOOKS[protocol.id].says,
+    tableOfContents: false,
   }}
 >
-  <p class="lede">{protocol.purpose}</p>
+  <div class="bu-says">
+    <ProtocolMark id={protocol.id} chain={protocol.chain} size="large" />
+    <p>{LOOKS[protocol.id].says}</p>
+  </div>
+
+  <h2 id="what-you-can-do">What you can do</h2>
+  {
+    uses.length > 0 ? (
+      <ul class="bu-uses">
+        {uses.map((use) => (
+          <li>
+            <strong>{use.app}</strong>
+            <span>{use.does}</span>
+            <a href={use.url} aria-label={`Open ${use.app}`}>Open</a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>None of our apps use {protocol.name} yet.</p>
+    )
+  }
+  {tradeNote && <p>{tradeNote}</p>}
+
+  {
+    takesFees && (
+      <>
+        <h2 id="fees">Our fees</h2>
+        <p>
+          {trades && <>Trading costs {feePolicy.trade.buyerBps / 100}% for the buyer and {feePolicy.trade.sellerBps / 100}% for the seller. </>}
+          {mints && <>Making one costs {feePolicy.mint.flatFeeSatsPerOperation.toLocaleString('en-US')} sats, however many you make at once. </>}
+          The network fee is extra.
+        </p>
+      </>
+    )
+  }
+
+  <h2 id="read-more">Read more</h2>
+  <ul>
+    <li><a href={guide ?? spec.url}>{guide ? 'ABSP-01 and DBTC guide' : spec.title}</a></li>
+    {!guide && protocol.documentationSite && <li><a href={protocol.documentationSite}>{`${protocol.name} documentation`}</a></li>}
+  </ul>
+
+  <details class="bu-details">
+    <summary>Technical details</summary>
+    <p>{protocol.purpose}</p>
 
   <dl class="facts">
     <div>
@@ -99,11 +170,11 @@ const originLine = (() => {
     }
   </dl>
 
-  <h2 id="where-it-came-from">Where it came from</h2>
+  <h3 id="where-it-came-from">Where it came from</h3>
   <p>{originLine}</p>
   {protocol.origin.note && <p>{protocol.origin.note}</p>}
 
-  <h2 id="where-the-specification-lives">Primary specification and freshness</h2>
+  <h3 id="where-the-specification-lives">Specification</h3>
   <dl class="facts">
     <div>
       <dt>Primary specification</dt>
@@ -118,13 +189,11 @@ const originLine = (() => {
       </dd>
     </div>
     {
-      spec.commitHash && spec.commitUrl && (
+      spec.commitHash && (
         <div>
           <dt>Pinned commit</dt>
           <dd>
-            <a href={spec.commitUrl}>
-              <code>{shortSpecCommit}</code>
-            </a>
+            {spec.commitUrl ? <a href={spec.commitUrl}><code>{shortSpecCommit}</code></a> : <code>{shortSpecCommit}</code>}
           </dd>
         </div>
       )
@@ -140,9 +209,7 @@ const originLine = (() => {
         <div>
           <dt>Core rules commit</dt>
           <dd>
-            <a href={`https://github.com/${provenance.repository}/commit/${spec.capabilityCommit}`}>
-              <code>{shortCommit}</code>
-            </a>
+            {commitPage ? <a href={commitPage}><code>{shortCommit}</code></a> : <code>{shortCommit}</code>}
           </dd>
         </div>
       )
@@ -153,7 +220,7 @@ const originLine = (() => {
       protocol.documentationSite && protocol.repository ? (
         <>
           The specification and reference documentation for {protocol.name} live in{' '}
-          <a href={`https://github.com/${protocol.repository}`}>{protocol.repository}</a> and are
+          {repositoryPage ? <a href={repositoryPage}>{protocol.repository}</a> : protocol.repository} and are
           published at <a href={guide ?? protocol.documentationSite}>{guide ? 'ABSP-01 and DBTC guide' : protocol.documentationSite}</a>. That
           site is the authority. This page exists so you can verify the pinned revision and compare
           it with the rest of the estate.
@@ -183,7 +250,7 @@ const originLine = (() => {
   {
     protocol.marketplace ? (
       <>
-        <h2 id="support-in-universe-products">Support in Bitcoin Universe products</h2>
+        <h3 id="support-in-universe-products">Support in Bitcoin Universe products</h3>
         <Aside type={protocol.marketplace.availability === 'enabled' ? 'note' : 'caution'} title={availability?.label ?? protocol.marketplace.availability}>
           <p>{availability?.summary}</p>
           <p>
@@ -196,7 +263,7 @@ const originLine = (() => {
 
         {protocol.surfaces.length > 0 && (
           <>
-            <h3 id="where-it-appears">Where it appears</h3>
+            <h4 id="where-it-appears">Where it appears</h4>
             <ul>
               {protocol.surfaces.map((surface) => (
                 <li>
@@ -211,11 +278,13 @@ const originLine = (() => {
       </>
     ) : (
       <>
-        <h2 id="support-in-universe-products">Support in Bitcoin Universe products</h2>
+        <h3 id="support-in-universe-products">Support in Bitcoin Universe products</h3>
         <p>
-          {protocol.name} has no marketplace entry in the Core protocol registry, so no Bitcoin
-          Universe product implements a trade path for it. Where a Universe indexer exists, the data
-          is available through that indexer rather than through a product surface.
+          {
+            own === 'zordinals'
+              ? `Zordinals has its own market for ${protocol.name}. Core does not trade it.`
+              : `Core does not trade ${protocol.name}.`
+          }
         </p>
       </>
     )
@@ -224,10 +293,10 @@ const originLine = (() => {
   {
     (protocol.indexer || protocol.confirmation || protocol.reorg) && (
       <>
-        <h2 id="operational-behaviour">Operational behaviour</h2>
+        <h3 id="operational-behaviour">How it runs</h3>
         {protocol.indexer && (
           <>
-            <h3 id="indexing">Indexing</h3>
+            <h4 id="indexing">Indexing</h4>
             <p>
               State is read from <strong>{protocol.indexer.primary}</strong>.
               {protocol.indexer.fallbacks?.length > 0 && (
@@ -244,7 +313,7 @@ const originLine = (() => {
         )}
         {protocol.confirmation && (
           <>
-            <h3 id="confirmation">Confirmation</h3>
+            <h4 id="confirmation">Confirmation</h4>
             <p>{protocol.confirmation.policy}</p>
             {protocol.confirmation.settlementMinConfirmations != null && (
               <p>
@@ -257,13 +326,13 @@ const originLine = (() => {
         )}
         {protocol.reorg && (
           <>
-            <h3 id="reorganisation">Reorganisation</h3>
+            <h4 id="reorganisation">Reorganisation</h4>
             <p>{protocol.reorg.policy}</p>
           </>
         )}
         {protocol.freshness && (
           <>
-            <h3 id="freshness">Freshness</h3>
+            <h4 id="freshness">Freshness</h4>
             <p>{protocol.freshness.policy}</p>
           </>
         )}
@@ -271,7 +340,7 @@ const originLine = (() => {
     )
   }
 
-  <h2 id="fees-and-settlement">Fees and settlement policy</h2>
+  <h3 id="fees-and-settlement">How fees are worked out</h3>
   {
     protocol.chain === 'bitcoin' ? (
       <>
@@ -343,23 +412,17 @@ const originLine = (() => {
     )
   }
 
-  <h2 id="provenance">Provenance</h2>
+  <h3 id="provenance">Provenance</h3>
   <p class="provenance">
     Capability facts on this page were generated from{' '}
     <code>{provenance.sourcePath}</code> in{' '}
-    <a href={`https://github.com/${provenance.repository}/commit/${capabilityCommit}`}>
-      {provenance.repository} at {shortCommit}
-    </a>
-    . Implemented behaviour is not the same as production availability: see{' '}
+    {commitPage ? <a href={commitPage}>{provenance.repository} at {shortCommit}</a> : `${provenance.repository} at ${shortCommit}`}. Implemented behaviour is not the same as production availability: see{' '}
     <a href={withBase("/status/")}>how to read our status</a>.
   </p>
+  </details>
 </StarlightPage>
 
 <style>
-  .lede {
-    font-size: var(--sl-text-lg);
-    color: var(--sl-color-white);
-  }
   .facts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));

@@ -5291,7 +5291,7 @@
       "label": "Doginals",
       "chain": "dogecoin",
       "family": "inscription",
-      "carrier": "Witness-data inscription envelope on Dogecoin",
+      "carrier": "Inscription data in the input script (scriptSig) on Dogecoin",
       "operations": [],
       "workspace": "tap-doge",
       "state": {

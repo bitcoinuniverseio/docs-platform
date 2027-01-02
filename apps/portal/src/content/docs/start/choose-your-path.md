@@ -1,19 +1,17 @@
 ---
-title: Choose your path
-description: Entry points by audience, whether you explore, hold assets, tour 3D Bitcoin worlds, create, trade, build, or verify.
+title: Where do I start?
+description: What you want to do, and the app that does it.
+tableOfContents: false
 ---
 
-Pick the row that matches what you want to do. Every path starts with the guide written for that job.
+<ul class="bu-uses">
+  <li><strong>Get a wallet</strong><span>Use it in your browser or add it to Chrome</span><a href="/products/wallet/" aria-label="Guide to Universe Wallet">Guide</a></li>
+  <li><strong>Buy or sell</strong><span>Art, names and tokens in Core</span><a href="/products/core/" aria-label="Guide to Core">Guide</a></li>
+  <li><strong>Trade Stamps</strong><span>Stamps and SRC-20 tokens in StampDEX</span><a href="/products/stampdex/" aria-label="Guide to StampDEX">Guide</a></li>
+  <li><strong>Make something</strong><span>Put art, text or a token on Bitcoin with Inscribe</span><a href="/products/inscribe/" aria-label="Guide to Inscribe">Guide</a></li>
+  <li><strong>Walk around</strong><span>Bitcoin land in 3D in Bitmap World</span><a href="/products/bitmap-universe/" aria-label="Guide to Bitmap World">Guide</a></li>
+  <li><strong>Use Zcash</strong><span>Art and tokens on Zcash in Zordinals</span><a href="/products/zordinals/" aria-label="Guide to Zordinals">Guide</a></li>
+  <li><strong>Build an app</strong><span>APIs, wallet connection and AI agents</span><a href="/developers/" aria-label="Guide for developers">Guide</a></li>
+</ul>
 
-| You want to | Start at |
-| --- | --- |
-| **Choose or set up a wallet** (browser, Chrome extension, or shielded mode) | [Universe Wallet overview](/products/wallet/) and [Universe Web Wallet](/products/wallet/web-wallet/) |
-| **Explore on-chain assets** on Bitcoin and Dogecoin | [Core](/products/core/) and the [Protocol Atlas](/protocols/) |
-| **Explore Bitcoin districts, 3D land, and Worlds** | [Bitmap Universe](/products/bitmap-universe/), [Worlds gallery](/products/bitmap-universe/worlds-gallery/), and [Studio](/products/bitmap-universe/studio/) |
-| **Create** inscriptions, tokens, names, or collections | [Inscribe](/products/inscribe/) for Bitcoin and Dogecoin, or [Zordinals](/products/zordinals/) for Zcash |
-| **Trade** digital artifacts or Bitcoin Stamps | [Core](/products/core/) for multi-protocol markets, [StampDEX](/products/stampdex/) for Stamps and SRC-20 |
-| **Use Zcash artifacts, ZRunes, or ZRC-20** | [Zordinals overview](/products/zordinals/) and [ZordiScan and shielded boundaries](/products/zordinals/explorer-and-shielded/) |
-| **Build an application or agent integration** | [Developer overview](/developers/), [Wallet provider API](/developers/wallet-provider-api/), and [Interface directory](/developers/interfaces/) |
-| **Verify a claim or check live health** | [Live status](/status/live/), [How to read our status](/status/), and [Source provenance](/status/provenance/) |
-
-Whatever your path, read [Safety in sixty seconds](/start/safety/) first. It is short on purpose.
+New here? [Stay safe](/start/safety/) takes one minute.

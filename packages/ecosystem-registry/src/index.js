@@ -4,7 +4,6 @@
 // Every catalog page on the portal reads from here, so the Protocol Atlas and the
 // product pages cannot drift apart: they are two views of the same records.
 
-import absp from '../data/absp-capability.json' with { type: 'json' };
 import capabilitySnapshot from '../data/capability-snapshot.json' with { type: 'json' };
 import protocolData from '../data/protocols.json' with { type: 'json' };
 import productData from '../data/products.json' with { type: 'json' };
@@ -19,8 +18,22 @@ export const chains = chainData.chains;
 export const products = productData.products;
 export const feePolicy = feePolicyData;
 
-// Keep the existing production snapshot pinned until the next full registry refresh.
-const capabilities = { [absp.protocol.id]: absp.protocol, ...capabilitySnapshot.protocols };
+const capabilities = capabilitySnapshot.protocols;
+
+/** In the Core registry, but shown to nobody yet. The docs leave them out until an app has them. */
+export const NOT_PUBLIC = {
+  rpow: 'Switched off in Core, and no app has a page for it (checked 30 December 2026).',
+};
+
+const closed = new Set(
+  productData.products.filter((p) => p.sourceVisibility === 'private').map((p) => p.sourceRepository),
+);
+
+/** Link to a repository, or null when visitors would get an error page there. */
+export function repositoryUrl(repository, commit) {
+  if (!repository || closed.has(repository)) return null;
+  return `https://github.com/${repository}${commit ? `/commit/${commit}` : ''}`;
+}
 
 /** Maps a capability surface key to the product name a reader recognises. */
 export const SURFACE_LABELS = {
@@ -62,7 +75,7 @@ export const MODE_LABELS = {
 
 /**
  * A protocol declares a broad action list per surface, but the marketplace policy
- * is the authority on which of those actions are actually implemented. Runes, for
+ * is the authority on which of those actions are actually implemented. DUST-20, for
  * example, declares the full marketplace action list on the Core surface while its
  * policy marks every trade action unsupported. Publishing the declared list would
  * claim a capability the same page then denies, so the marketplace surface is
@@ -88,7 +101,6 @@ function resolveSurfaces(capability) {
 
 
 function resolvePrimarySpecification(entry, capability) {
-  const source = capability === absp.protocol ? absp.provenance : provenance;
   const explicit = entry.primarySpecification ?? null;
   const repo = explicit?.repository ?? entry.repository ?? null;
   const healthRow = repo ? (healthByRepo.get(repo) ?? null) : null;
@@ -104,8 +116,7 @@ function resolvePrimarySpecification(entry, capability) {
     entry.documentationSite ??
     healthRow?.documentationUrl ??
     (repo ? `https://github.com/${repo}` : null);
-  const commitUrl =
-    commitHash && repo ? `https://github.com/${repo}/commit/${commitHash}` : null;
+  const commitUrl = commitHash ? repositoryUrl(repo, commitHash) : null;
   const lastCheckedAt =
     explicit?.lastCheckedAt ??
     healthRow?.lastVerified ??
@@ -121,8 +132,8 @@ function resolvePrimarySpecification(entry, capability) {
     commitHash,
     commitUrl,
     lastCheckedAt,
-    capabilityCommit: capability ? source.sourceCommit : null,
-    capabilityCheckedAt: capability ? source.registryCommittedAt : null,
+    capabilityCommit: capability ? provenance.sourceCommit : null,
+    capabilityCheckedAt: capability ? provenance.registryCommittedAt : null,
   };
 }
 
@@ -226,7 +237,8 @@ export function validateRegistry() {
       if (!/^[0-9a-f]{40}$/.test(spec.commitHash)) {
         problems.push(`protocol ${p.id} has malformed primarySpecification.commitHash`);
       }
-      if (!spec.commitUrl || !spec.commitUrl.endsWith(`/commit/${spec.commitHash}`)) {
+      const closedSource = closed.has(spec.repository) && spec.commitUrl === null;
+      if (!closedSource && !spec.commitUrl?.endsWith(`/commit/${spec.commitHash}`)) {
         problems.push(`protocol ${p.id} has missing or mismatched primarySpecification.commitUrl`);
       }
     }
@@ -235,7 +247,7 @@ export function validateRegistry() {
   // Every capability in the snapshot must be represented in the Atlas, or the
   // Atlas is silently hiding something the product supports.
   for (const id of Object.keys(capabilities)) {
-    if (!protocols.some((p) => p.capabilityId === id)) {
+    if (!NOT_PUBLIC[id] && !protocols.some((p) => p.capabilityId === id)) {
       problems.push(`capability ${id} exists in Core but has no Atlas entry`);
     }
   }

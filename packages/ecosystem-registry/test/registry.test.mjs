@@ -10,6 +10,7 @@ import {
   validateRegistry,
   protocolsForProduct,
   getProtocol,
+  repositoryUrl,
 } from '../src/index.js';
 
 let failures = 0;
@@ -106,9 +107,22 @@ check('read-only protocols never claim a trade action', () => {
   }
 });
 
-check('Runes is recorded as read only, matching the first-party read path', () => {
+// The docs once told people for months that Runes could not be traded.
+check('Runes can be bought and sold, as in the released Core', () => {
   const runes = getProtocol('runes');
-  assert.equal(runes.marketplace.availability, 'read-only');
+  assert.equal(runes.marketplace.availability, 'enabled');
+  const core = runes.surfaces.find((surface) => surface.label === 'Core');
+  assert.ok(core.actions.includes('buy') && core.actions.includes('list'));
+});
+
+check('no protocol links to a repository that visitors cannot open', () => {
+  assert.equal(repositoryUrl('bitcoinuniverseio/core', 'abc'), null);
+  assert.equal(repositoryUrl('bitcoinuniverseio/runes'), 'https://github.com/bitcoinuniverseio/runes');
+  for (const p of protocols) {
+    for (const url of [p.primarySpecification.url, p.primarySpecification.commitUrl]) {
+      assert.ok(!url?.includes('github.com/bitcoinuniverseio/core/'), `${p.id} links to ${url}`);
+    }
+  }
 });
 
 // The registry declares a broad action list per surface while the marketplace
@@ -182,7 +196,8 @@ check('every protocol publishes a primarySpecification with revision and lastChe
     if (p.primarySpecification.commitHash) {
       pinnedCommitCount += 1;
       assert.match(p.primarySpecification.commitHash, /^[0-9a-f]{40}$/, `${p.id} invalid commitHash`);
-      assert.ok(p.primarySpecification.commitUrl?.includes(p.primarySpecification.commitHash), `${p.id} missing commitUrl`);
+      const url = repositoryUrl(p.primarySpecification.repository, p.primarySpecification.commitHash);
+      assert.equal(p.primarySpecification.commitUrl, url, `${p.id} has the wrong commitUrl`);
     }
   }
   assert.ok(pinnedCommitCount >= 35, `expected >=35 commit-pinned specs, got ${pinnedCommitCount}`);
@@ -211,7 +226,7 @@ check('ABSP-01 is registered on bsc and linked to its Core capability snapshot',
   assert.ok(absp, 'missing absp01 protocol in registry');
   assert.equal(absp.chain, 'bsc');
   assert.equal(absp.capability?.id, 'absp01');
-  assert.equal(absp.primarySpecification.capabilityCommit, '10dbbde8e44fe91efb3f04b7afbb531119a82c0c');
+  assert.equal(absp.primarySpecification.capabilityCommit, provenance.sourceCommit);
   assert.equal(absp.marketplace, null);
 });
 

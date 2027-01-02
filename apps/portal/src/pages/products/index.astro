@@ -1,134 +1,20 @@
 ---
-// The product catalog. Derived from the shared ecosystem registry so product
-// names, chains, live origins, and documentation homes cannot drift.
+// Every app by its own front page, then the parts that have no app.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import ProductGrid from '../../components/ProductGrid.astro';
-import { products, protocolsForProduct, getChain } from '@universe/ecosystem-registry';
+import HomeApps from '../../components/HomeApps.astro';
 import { withBase } from '../../lib/paths';
-
-const rows = products.map((product) => ({
-  product,
-  protocolCount: protocolsForProduct(product.id).length,
-  chainNames: product.chains.map((c) => getChain(c)?.name ?? c).join(', '),
-}));
-
-const audienceGroups = [
-  {
-    id: 'holding-and-using',
-    title: 'Holding assets and connecting wallets',
-    ids: ['wallet', 'core'],
-    note: 'Start with Universe Web Wallet or the Chrome extension, then connect to Core to explore and manage your portfolio.',
-  },
-  {
-    id: 'worlds-and-land',
-    title: 'Exploring Bitcoin districts and 3D worlds',
-    ids: ['bitmap-universe'],
-    note: 'Explore authentic Bitcoin parcel geometry, tour Genesis Observatory, author .bmu worlds locally in Studio, and inspect Bitmap Scout.',
-  },
-  {
-    id: 'creating',
-    title: 'Creating artifacts, tokens, and collections',
-    ids: ['inscribe', 'drops'],
-    note: 'Creation studios and permanent media carriers.',
-  },
-  {
-    id: 'trading',
-    title: 'Trading digital artifacts',
-    ids: ['core', 'stampdex'],
-    note: 'Two venues with distinct settlement models. Review fee and custody behavior for each before placing an order.',
-  },
-  {
-    id: 'zcash',
-    title: 'Using Zcash artifacts and tokens',
-    ids: ['zordinals'],
-    note: 'Zordinals at zordinals.run covers Zcash inscriptions, ZRunes, dual-reading ZRC-20, ZKMap, and ZordiScan with strict transparent-versus-shielded rules.',
-  },
-];
 ---
 
 <StarlightPage
   frontmatter={{
-    title: 'Product catalog',
-    description:
-      'Every Bitcoin Universe product, what it does, which chains it covers, its live destination, and where its documentation lives.',
-    tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 },
+    title: 'Apps',
+    description: 'Every Bitcoin Universe app, what it is for, and its guide.',
+    tableOfContents: false,
   }}
 >
-  <p class="lede">
-    {products.length} products across the Bitcoin Universe ecosystem. Browse by card below or
-    compare chains, protocol coverage, and live origins in the summary table.
+  <HomeApps />
+  <p>
+    Looking for a token or an art standard? See <a href={withBase('/protocols/')}>all protocols</a>, including our own{' '}
+    <a href={withBase('/products/drops/')}>Drops</a>.
   </p>
-
-  <h2 id="product-directory">Product directory</h2>
-  <ProductGrid />
-
-  <h2 id="all-products">All products comparison</h2>
-  <div
-    class="bu-table-wrap bu-table-compact"
-    tabindex="0"
-    role="region"
-    aria-label="All products comparison table"
-  >
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Product</th>
-          <th scope="col">What it is for</th>
-          <th scope="col">Chains</th>
-          <th scope="col">Live app</th>
-          <th scope="col">Protocols</th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          rows.map(({ product, protocolCount, chainNames }) => (
-            <tr>
-              <th scope="row">
-                <a href={withBase(`/products/${product.id}/`)}>{product.name}</a>
-              </th>
-              <td>{product.tagline}</td>
-              <td>{chainNames}</td>
-              <td>
-                {product.liveUrl ? (
-                  <a href={product.liveUrl} target="_blank" rel="noopener noreferrer">
-                    {product.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-                  </a>
-                ) : (
-                  'Docs and specs'
-                )}
-              </td>
-              <td class="num">{protocolCount > 0 ? protocolCount : 'Product docs'}</td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
-  </div>
-
-  <h2 id="by-what-you-are-doing">By what you are doing</h2>
-  {
-    audienceGroups.map((group) => (
-      <>
-        <h3 id={group.id}>{group.title}</h3>
-        <p>{group.note}</p>
-        <ul>
-          {group.ids.map((id) => {
-            const product = products.find((p) => p.id === id);
-            return product ? (
-              <li>
-                <a href={withBase(`/products/${product.id}/`)}>{product.name}</a>: {product.tagline}
-              </li>
-            ) : null;
-          })}
-        </ul>
-      </>
-    ))
-  }
 </StarlightPage>
-
-<style>
-  .lede {
-    font-size: var(--sl-text-lg);
-    color: var(--sl-color-white);
-  }
-</style>

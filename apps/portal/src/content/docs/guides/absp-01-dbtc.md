@@ -5,7 +5,7 @@ description: Complete user and developer reference for ABSP-01 and Hyper-Deflati
 
 **Maintainer:** Bitcoin Universe Protocol Engineering
 **Contract reference checked:** 2026-12-17
-**Protocol Atlas entry:** [ABSP-01 (DBTC)](/protocols/absp01/)
+**Protocol page:** [ABSP-01 (DBTC)](/protocols/absp01/)
 **Ecosystem fee standard:** [Fees & Protocol Documentation Standard](/standards/fees-and-protocol-standard/)
 
 :::caution[Availability checked on 18 December 2026]
@@ -310,4 +310,4 @@ Project prose is treated as unverified claims until checked against deployed byt
 
 ### Release Changelog
 
-- **2026-12-17:** Published complete ABSP-01 & DBTC worked reference, added `bsc` chain and `absp01` to the Ecosystem Registry and Protocol Atlas, verified zero Universe mint fee (`0 sats`) for DBTC, and cross-linked from Core, Inscribe, and Wallet.
+- **2026-12-17:** Published complete ABSP-01 & DBTC worked reference, added `bsc` chain and `absp01` to the Ecosystem Registry and protocol list, verified zero Universe mint fee (`0 sats`) for DBTC, and cross-linked from Core, Inscribe, and Wallet.
