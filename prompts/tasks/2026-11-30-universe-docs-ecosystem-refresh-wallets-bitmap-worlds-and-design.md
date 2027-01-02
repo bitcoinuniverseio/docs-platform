@@ -64,7 +64,7 @@ Start with:
 
 Build an inventory ledger with stable ID, current display name, actual live origin, documentation home, route, owner, audience, chains, implementation status, production availability, release evidence and last verification date. Record deprecated aliases and their replacements. Identify gaps and contradictory claims. Do not expose private repository contents, internal endpoints, credentials, infrastructure topology or personal data on the public site or in this public task.
 
-Audit all first-party docs repositories, not only the portal. Include docs-core, docs-wallet, docs-inscribe, docs-stampdex, docs-zerdinals-and-zrunes, forked-felines-docs, drops-protocol-docs, and protocol documentation that is verified and intended for public readers. Inspect other ecosystem documentation repositories for relevant corrections; do not make private repositories public. Private operator/developer docs remain access-controlled and use their own release workflow.
+Audit all first-party docs repositories, not only the portal. Include docs-core, docs-wallet, docs-inscribe, docs-stampdex, docs-zerdinals-and-zrunes, drops-protocol-docs, and protocol documentation that is verified and intended for public readers. Inspect other ecosystem documentation repositories for relevant corrections; do not make private repositories public. Private operator/developer docs remain access-controlled and use their own release workflow.
 
 Avoid duplicate hand-maintained product lists. Use the shared registry to generate catalog pages, homepage product cards, audience paths, product navigation, related documentation, machine-readable outputs and relevant status listings. Coordinate with the current Core links-directory work rather than inventing a competing list. Distinguish products, protocol specifications, projects, desktop tools and extensions. A protocol is not automatically a product, and an implemented action is not automatically authorized.
 
@@ -162,13 +162,12 @@ Current architecture is local-first and owner-powered. Browsing, mining or conne
 
 ## 6. Refresh all remaining product, protocol and developer documentation
 
-Update Core, InScribe, StampDEX, Forked Felines, Drops and every additional genuine product surfaced by the current directory. Verify actual product domains; do not infer ownership or alternate domains based on similar names. Check obsolete variants such as forked-felines.art versus forkedfelines.art before changing them. Include direct app and documentation CTAs, prerequisites, examples, supported features, limitations and current support routes.
+Update Core, InScribe, StampDEX, Drops and every additional genuine product surfaced by the current directory. Verify actual product domains; do not infer ownership or alternate domains based on similar names. Include direct app and documentation CTAs, prerequisites, examples, supported features, limitations and current support routes.
 
 References:
 - https://github.com/bitcoinuniverseio/docs-core
 - https://github.com/bitcoinuniverseio/docs-inscribe
 - https://github.com/bitcoinuniverseio/docs-stampdex
-- https://github.com/bitcoinuniverseio/forked-felines-docs
 - https://github.com/bitcoinuniverseio/drops-protocol-docs
 - https://inscribe.bitcoinuniverse.io/
 - https://stampdex.fun/
@@ -318,7 +317,7 @@ Maximum accuracy. Maximum visual quality. Maximum discoverability. Minimum frict
 - Permanent redirects verified (`HTTP/2 301`):
   - `/products/zerdinals-and-zrunes/` -> `https://docs.bitcoinuniverse.io/products/zordinals/`
   - `/products/zerdinals-and-zrunes/protocols/` -> `https://docs.bitcoinuniverse.io/products/zordinals/protocols/`
-- All 30 checked live routes, `/ecosystem.json`, `/llms.txt`, `/sitemap-index.xml`, `/pagefind/pagefind.js`, and 4 live WebP product screenshots returned `HTTP 200`; zero active `zrunes.io` or `forked-felines.art` references across live outputs.
+- All 30 checked live routes, `/ecosystem.json`, `/llms.txt`, `/sitemap-index.xml`, `/pagefind/pagefind.js`, and 4 live WebP product screenshots returned `HTTP 200`; zero active `zrunes.io` references across live outputs.
 - Live 1200x630 per-page social card verified (`https://docs.bitcoinuniverse.io/social-cards/products-bitmap-universe.db52d1610eb7.png`, `HTTP/2 200`, `cross-origin-resource-policy: cross-origin`).
 - Before vs after computed table padding (Chromium 1440px):
   - Before (`55f2547`): `minPad = { left: 0, right: 0, top: 8, bottom: 8 }` (8-72 border-touching cells per page; 368px table overflow on `/products/`).
